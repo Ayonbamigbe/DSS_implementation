@@ -21,6 +21,7 @@ import { PolicyRepository } from "@/components/admin/PolicyRepository";
 import { HitlWorkbench } from "@/components/admin/HitlWorkbench";
 import { AdminAuthModal } from "@/components/auth/AdminAuthModal";
 import { SystemAuditPortal } from "@/components/audit/SystemAuditPortal";
+import { FirstTimeGuideModal } from "@/components/help/FirstTimeGuideModal";
 
 import {
   Institution,
@@ -33,6 +34,7 @@ import {
   PendingRuleItem,
   ChatMessage,
   CandidateChatProfile,
+  AssessmentUserRole,
 } from "@/types/admission";
 
 const getApiBase = () => {
@@ -40,7 +42,8 @@ const getApiBase = () => {
     return process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, "");
   }
   if (typeof window !== "undefined") {
-    return `http://${window.location.hostname}:8000/api/v1`;
+    const host = window.location.hostname === "localhost" ? "127.0.0.1" : window.location.hostname;
+    return `http://${host}:8000/api/v1`;
   }
   return "http://127.0.0.1:8000/api/v1";
 };
@@ -106,6 +109,7 @@ export default function Home() {
   });
 
   const [showAuthModal, setShowAuthModal] = useState<boolean>(false);
+  const [showFirstTimeModal, setShowFirstTimeModal] = useState<boolean>(false);
   const [apiConnected, setApiConnected] = useState<boolean>(false);
 
   // Catalogs
@@ -137,6 +141,10 @@ export default function Home() {
   const [isEvaluating, setIsEvaluating] = useState<boolean>(false);
   const [evalResult, setEvalResult] = useState<EvaluationResponse | null>(null);
   const [inspectedTrace, setInspectedTrace] = useState<RuleTrace | null>(null);
+
+  // User Role (Thesis Figure 3.3: Candidate vs Guidance Counsellor)
+  const [userRole, setUserRole] = useState<AssessmentUserRole>("candidate");
+  const [studentName, setStudentName] = useState<string>("");
 
   // Chat State
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
@@ -207,6 +215,30 @@ export default function Home() {
     if (activeTab === "policy" || activeTab === "hitl") {
       setActiveTab("home");
     }
+  };
+
+  const handleTransferChatToWizard = () => {
+    if (chatProfile.utme_score !== null) {
+      setUtmeScore(chatProfile.utme_score);
+    }
+    if (chatProfile.utme_subjects && chatProfile.utme_subjects.length === 4) {
+      setUtmeSubjects(chatProfile.utme_subjects);
+    }
+    if (chatProfile.sittings_count) {
+      setSittingsCount(chatProfile.sittings_count);
+    }
+    if (chatProfile.olevel_results && chatProfile.olevel_results.length > 0) {
+      setOlevelRows(
+        chatProfile.olevel_results.map((r) => ({
+          subject: r.subject,
+          grade: r.grade,
+          sitting_number: 1,
+        }))
+      );
+    }
+    setActiveTab("wizard");
+    setEvalResult(null);
+    setWizardStep(1);
   };
 
   const fetchPendingRules = async () => {
@@ -541,11 +573,20 @@ export default function Home() {
         <>
           <HeroSection
             onStartWizard={() => {
+              setUserRole("candidate");
+              setActiveTab("wizard");
+              setEvalResult(null);
+              setWizardStep(1);
+            }}
+            onStartCounsellor={() => {
+              setUserRole("counsellor");
               setActiveTab("wizard");
               setEvalResult(null);
               setWizardStep(1);
             }}
             onExploreCourses={() => setActiveTab("explore")}
+            onOpenChat={() => setActiveTab("chat")}
+            onOpenGuide={() => setShowFirstTimeModal(true)}
           />
           <HowItWorks
             onStartWizard={() => {
@@ -565,15 +606,19 @@ export default function Home() {
               style={{
                 fontSize: "0.8rem",
                 fontWeight: 700,
-                color: "var(--edu-primary)",
+                color: userRole === "counsellor" ? "var(--edu-secondary)" : "var(--edu-primary)",
                 textTransform: "uppercase",
                 letterSpacing: "0.04em",
               }}
             >
-              Interactive Guidance Tool
+              {userRole === "counsellor"
+                ? "🎓 Guidance Counsellor Mode • Student Advisory Assessment"
+                : "👤 Candidate Self-Assessment Tool"}
             </span>
             <h1 style={{ fontSize: "1.85rem", fontWeight: 700, color: "var(--edu-text-main)", marginTop: "0.25rem" }}>
-              Check Your University Admission Eligibility
+              {userRole === "counsellor"
+                ? "Evaluate Student Admission Eligibility"
+                : "Check Your University Admission Eligibility"}
             </h1>
           </div>
 
@@ -594,6 +639,10 @@ export default function Home() {
               onInstitutionChange={handleInstitutionChange}
               onProgrammeChange={handleProgrammeChange}
               onNext={() => handleGoToStep(2)}
+              userRole={userRole}
+              onUserRoleChange={setUserRole}
+              studentName={studentName}
+              onStudentNameChange={setStudentName}
             />
           )}
 
@@ -645,6 +694,8 @@ export default function Home() {
                   setEvalResult(null);
                   handleGoToStep(1);
                 }}
+                userRole={userRole}
+                studentName={studentName}
               />
 
               <RequirementBreakdown
@@ -699,6 +750,7 @@ export default function Home() {
             ]);
           }}
           onInspectAlternative={handleSelectAlternative}
+          onTransferToWizard={handleTransferChatToWizard}
         />
       )}
 
@@ -750,6 +802,36 @@ export default function Home() {
       <PolicyAuditDrawer
         trace={inspectedTrace}
         onClose={() => setInspectedTrace(null)}
+      />
+
+      {/* Floating First-Time User Guide Pill */}
+      <button
+        type="button"
+        className="floating-guide-trigger"
+        onClick={() => setShowFirstTimeModal(true)}
+        aria-label="Open First-Time Student Guide"
+      >
+        💡 First Time? Quick Guide
+      </button>
+
+      {/* First-Time User Beginner Walkthrough Modal */}
+      <FirstTimeGuideModal
+        isOpen={showFirstTimeModal}
+        onClose={() => setShowFirstTimeModal(false)}
+        onStartWizard={() => {
+          setShowFirstTimeModal(false);
+          setActiveTab("wizard");
+          setEvalResult(null);
+          setWizardStep(1);
+        }}
+        onStartChat={() => {
+          setShowFirstTimeModal(false);
+          setActiveTab("chat");
+        }}
+        onExploreCourses={() => {
+          setShowFirstTimeModal(false);
+          setActiveTab("explore");
+        }}
       />
 
       <Footer onNavigate={(tab) => setActiveTab(tab)} />

@@ -47,25 +47,15 @@ export const PolicyRepository: React.FC<PolicyRepositoryProps> = ({
         <div style={{ display: "flex", gap: "0.5rem" }}>
           <button
             type="button"
-            className={`btn-secondary ${subTab === "publications" ? "active" : ""}`}
+            className={`btn-tab-toggle ${subTab === "publications" ? "active" : ""}`}
             onClick={() => setSubTab("publications")}
-            style={{
-              backgroundColor: subTab === "publications" ? "var(--edu-primary)" : "var(--edu-surface)",
-              color: subTab === "publications" ? "#ffffff" : "var(--edu-text-main)",
-              borderColor: subTab === "publications" ? "var(--edu-primary)" : "var(--edu-border)",
-            }}
           >
             Publications ({policyDocuments.length})
           </button>
           <button
             type="button"
-            className={`btn-secondary ${subTab === "matrix" ? "active" : ""}`}
+            className={`btn-tab-toggle ${subTab === "matrix" ? "active" : ""}`}
             onClick={() => setSubTab("matrix")}
-            style={{
-              backgroundColor: subTab === "matrix" ? "var(--edu-primary)" : "var(--edu-surface)",
-              color: subTab === "matrix" ? "#ffffff" : "var(--edu-text-main)",
-              borderColor: subTab === "matrix" ? "var(--edu-primary)" : "var(--edu-border)",
-            }}
           >
             Programme Rule Matrix ({programmes.length})
           </button>

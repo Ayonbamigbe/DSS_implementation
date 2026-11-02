@@ -1,3 +1,5 @@
+export type AssessmentUserRole = "candidate" | "counsellor";
+
 export interface Institution {
   id: number;
   name: string;

@@ -39,6 +39,14 @@ export const Step4ReviewConfirm: React.FC<Step4Props> = ({
 
   return (
     <div className="wizard-card">
+      {/* First-Time User Context Pill */}
+      <div className="step-guidance-pill">
+        <span>💡</span>
+        <span>
+          <strong>Step 4 of 4:</strong> Check that your university, course, and results are accurate. Clicking &quot;Check My Eligibility&quot; evaluates all statutory rules in &lt;1ms with zero hallucination.
+        </span>
+      </div>
+
       <div className="wizard-card-header">
         <h2 className="wizard-step-title">Ready to Check Your Eligibility?</h2>
         <p className="wizard-step-subtext">

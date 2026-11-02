@@ -57,6 +57,14 @@ export const Step3OlevelResults: React.FC<Step3Props> = ({
 
   return (
     <div className="wizard-card">
+      {/* First-Time User Context Pill */}
+      <div className="step-guidance-pill">
+        <span>💡</span>
+        <span>
+          <strong>Step 3 of 4:</strong> Enter your WAEC, NECO, or NABTEB results. Credit passes are <strong>A1 to C6</strong>. Pass (D7, E8) and Fail (F9) do not count towards statutory admission.
+        </span>
+      </div>
+
       <div className="wizard-card-header">
         <h2 className="wizard-step-title">Add Your WAEC or NECO Results</h2>
         <p className="wizard-step-subtext">

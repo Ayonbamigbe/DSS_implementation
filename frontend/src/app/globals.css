@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
+  color-scheme: light;
   /* Educational Brand & Primary Palette (WCAG 2.2 AA compliant) */
   --edu-primary: #2563EB;          /* Royal Blue: Trustworthy, authoritative */
   --edu-primary-hover: #1D4ED8;    /* Darker blue for active/hover */
@@ -54,6 +55,7 @@
 
 /* Dark Mode Theme Tokens */
 [data-theme="dark"] {
+  color-scheme: dark;
   /* Educational Brand & Primary Palette */
   --edu-primary: #3B82F6;
   --edu-primary-hover: #60A5FA;
@@ -286,9 +288,77 @@ body {
 }
 
 .staff-toggle-btn.active {
-  background-color: var(--edu-primary);
-  color: #ffffff;
-  border-color: var(--edu-primary);
+  background-color: var(--edu-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--edu-primary) !important;
+}
+
+[data-theme="dark"] .staff-toggle-btn {
+  background-color: var(--edu-surface);
+  color: var(--edu-text-muted);
+  border-color: var(--edu-border);
+}
+
+[data-theme="dark"] .staff-toggle-btn.active {
+  background-color: var(--edu-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--edu-primary) !important;
+}
+
+/* Tab Toggle Button Group (e.g. Policy Documents repository, HITL views) */
+.btn-tab-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--edu-border);
+  background-color: var(--edu-surface);
+  color: var(--edu-text-main);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-tab-toggle:hover {
+  background-color: var(--edu-surface-muted);
+  border-color: var(--edu-border-hover);
+}
+
+.btn-tab-toggle.active {
+  background-color: var(--edu-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--edu-primary) !important;
+}
+
+[data-theme="dark"] .btn-tab-toggle {
+  background-color: var(--edu-surface);
+  color: var(--edu-text-main);
+  border-color: var(--edu-border);
+}
+
+[data-theme="dark"] .btn-tab-toggle:hover {
+  background-color: var(--edu-surface-muted);
+}
+
+[data-theme="dark"] .btn-tab-toggle.active {
+  background-color: var(--edu-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--edu-primary) !important;
+}
+
+.btn-secondary.active {
+  background-color: var(--edu-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--edu-primary) !important;
+}
+
+[data-theme="dark"] .btn-secondary.active {
+  background-color: var(--edu-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--edu-primary) !important;
 }
 
 /* Mobile Nav Toggle */
@@ -1172,6 +1242,98 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* First-Time User Onboarding & Visual Guidance */
+.onboarding-guide-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(13, 148, 136, 0.08) 100%);
+  border: 1px solid var(--edu-primary-light);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  animation: fadeIn 0.3s ease;
+}
+
+[data-theme="dark"] .onboarding-guide-banner {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(20, 184, 166, 0.12) 100%);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+.onboarding-capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.onboarding-capability-card {
+  background-color: var(--edu-surface);
+  border: 1px solid var(--edu-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.825rem;
+  line-height: 1.4;
+  color: var(--edu-text-main);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.onboarding-capability-card:hover {
+  border-color: var(--edu-primary);
+  transform: translateY(-2px);
+}
+
+.onboarding-capability-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.step-guidance-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  background-color: var(--edu-primary-light);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--edu-text-main);
+  margin-bottom: 1.25rem;
+  line-height: 1.45;
+}
+
+[data-theme="dark"] .step-guidance-pill {
+  background-color: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+.floating-guide-trigger {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 990;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--edu-primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.floating-guide-trigger:hover {
+  background-color: var(--edu-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px -3px rgba(37, 99, 235, 0.35);
 }
 
 /* Mobile & Tablet Responsive Media Queries */

@@ -63,6 +63,14 @@ export const Step2JambDetails: React.FC<Step2Props> = ({
 
   return (
     <div className="wizard-card">
+      {/* First-Time User Context Pill */}
+      <div className="step-guidance-pill">
+        <span>💡</span>
+        <span>
+          <strong>Step 2 of 4:</strong> Enter your total UTME score (out of 400). English Language is compulsory and pre-selected. Pick your other 3 exact JAMB subjects.
+        </span>
+      </div>
+
       <div className="wizard-card-header">
         <h2 className="wizard-step-title">Tell Us About Your JAMB Results</h2>
         <p className="wizard-step-subtext">

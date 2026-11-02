@@ -67,8 +67,9 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             className={`nav-btn ${activeTab === "chat" ? "active" : ""}`}
             onClick={() => setActiveTab("chat")}
+            title="Natural Language Query & Profile Slot-Filling Subsystem"
           >
-            Guidance Assistant
+            Conversational Query
           </button>
           <button
             className={`nav-btn ${activeTab === "audit" ? "active" : ""}`}
@@ -143,11 +144,6 @@ export const Header: React.FC<HeaderProps> = ({
                   }
                 }}
                 title="Admin Policy Mode active"
-                style={{
-                  backgroundColor: "var(--edu-primary)",
-                  color: "#ffffff",
-                  border: "1px solid var(--edu-primary)",
-                }}
               >
                 <span>Staff: Authorized</span>
               </button>
