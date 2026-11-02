@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hybrid Admission DSS | Decision Support System",
+  title: "UniAdmission NG | Nigerian University Admission Guidance & Eligibility",
   description:
-    "Deterministic Admission Decision Support System for Nigerian Universities. Constraint-reasoning over verified JAMB brochures and institutional regulations.",
+    "Check whether your JAMB score, subject combination, and WAEC/NECO results meet official requirements for your preferred Nigerian university and course.",
 };
 
 export default function RootLayout({
@@ -14,6 +14,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -42,7 +42,7 @@ The system is organized into four decoupled architectural layers across two temp
 
 ```
 ===================================================================================================
-PHASE A: OFFLINE POLICY KNOWLEDGE ACQUISITION & GOVERNANCE
+KNOWLEDGE ACQUISITION & GOVERNANCE
 ===================================================================================================
 [Official PDFs: JAMB Brochure, ABU/UNILAG/UI/CU Prospectuses, WAEC Syllabuses]
                                    │
@@ -63,7 +63,7 @@ PHASE A: OFFLINE POLICY KNOWLEDGE ACQUISITION & GOVERNANCE
                    • Universities, Faculties, Programmes, Policy Documents, Policy Versions
                    • Validated First-Order Logic Predicates (JSON Schema)
 ===================================================================================================
-PHASE B: ONLINE REAL-TIME CANDIDATE ASSESSMENT & RECOMMENDATION
+REAL-TIME CANDIDATE ASSESSMENT & RECOMMENDATION
 ===================================================================================================
 [Layer 4: Interaction & Presentation (Next.js 16, React 19, Ventriloc Design System)]
    │                                                             │
