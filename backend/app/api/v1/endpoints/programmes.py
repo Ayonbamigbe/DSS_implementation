@@ -28,23 +28,33 @@ def list_programmes(
     if search:
         query = query.filter(Programme.name.ilike(f"%{search}%"))
 
-    results = []
-    for prog, fac, inst in query.order_by(Programme.name).all():
-        # Get active cutoff from rules if exists
-        active_pv = (
-            db.query(PolicyVersion)
-            .filter(
-                PolicyVersion.programme_id == prog.id,
-                PolicyVersion.status == PolicyStatus.ACTIVE,
-            )
-            .first()
-        )
-        min_score = 180
-        if active_pv:
-            for r in active_pv.rules:
-                if r.rule_type.value == "UTME_SCORE" and r.conditions:
-                    min_score = r.conditions[0].target_value.get("min_score", 180)
+    rows = query.order_by(Programme.name).all()
+    if not rows:
+        return []
 
+    prog_ids = [prog.id for prog, _, _ in rows]
+
+    # Pre-fetch active UTME_SCORE cut-offs in a single bulk query (avoids N+1 query latency)
+    from backend.app.models.rule import AdmissionRule, RuleCondition, RuleType
+    rules_query = (
+        db.query(PolicyVersion.programme_id, RuleCondition.target_value)
+        .join(AdmissionRule, AdmissionRule.policy_version_id == PolicyVersion.id)
+        .join(RuleCondition, RuleCondition.rule_id == AdmissionRule.id)
+        .filter(
+            PolicyVersion.programme_id.in_(prog_ids),
+            PolicyVersion.status == PolicyStatus.ACTIVE,
+            AdmissionRule.rule_type == RuleType.UTME_SCORE,
+        )
+        .all()
+    )
+    score_map = {}
+    for pid, target_val in rules_query:
+        if isinstance(target_val, dict) and "min_score" in target_val:
+            score_map[pid] = target_val["min_score"]
+
+    results = []
+    for prog, fac, inst in rows:
+        min_score = score_map.get(prog.id, 180)
         results.append(
             ProgrammeBase(
                 id=prog.id,

@@ -1,0 +1,1866 @@
+[
+  {
+    "name": "University of Ibadan",
+    "code": "UI",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://ui.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "University of Lagos",
+    "code": "UNILAG",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://unilag.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "University of Nigeria, Nsukka",
+    "code": "UNN",
+    "state": "Enugu",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://unn.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Ahmadu Bello University",
+    "code": "ABU",
+    "state": "Kaduna",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://abu.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Obafemi Awolowo University",
+    "code": "OAU",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://oauife.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "University of Benin",
+    "code": "UNIBEN",
+    "state": "Edo",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://uniben.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "University of Ilorin",
+    "code": "UNILORIN",
+    "state": "Kwara",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://unilorin.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "University of Jos",
+    "code": "UNIJOS",
+    "state": "Plateau",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://unijos.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "University of Maiduguri",
+    "code": "UNIMAID",
+    "state": "Borno",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://unimaid.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "University of Calabar",
+    "code": "UNICAL",
+    "state": "Cross River",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://unical.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "University of Port Harcourt",
+    "code": "UNIPORT",
+    "state": "Rivers",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://uniport.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Usmanu Danfodiyo University, Sokoto",
+    "code": "UDUS",
+    "state": "Sokoto",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://udusok.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Bayero University, Kano",
+    "code": "BUK",
+    "state": "Kano",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://buk.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Technology, Akure",
+    "code": "FUTA",
+    "state": "Ondo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://futa.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Technology, Owerri",
+    "code": "FUTO",
+    "state": "Imo",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://futo.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Technology, Minna",
+    "code": "FUTMINNA",
+    "state": "Niger",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://futminna.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Abubakar Tafawa Balewa University",
+    "code": "ATBU",
+    "state": "Bauchi",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://atbu.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Modibbo Adama University, Yola",
+    "code": "MAU",
+    "state": "Adamawa",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://mau.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Agriculture, Abeokuta",
+    "code": "FUNAAB",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://funaab.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Joseph Sarwuan Tarka University, Makurdi",
+    "code": "JOSTUM",
+    "state": "Benue",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://uam.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Michael Okpara University of Agriculture, Umudike",
+    "code": "MOUAU",
+    "state": "Abia",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://mouau.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "University of Uyo",
+    "code": "UNIUYO",
+    "state": "Akwa Ibom",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://uniuyo.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "University of Abuja",
+    "code": "UNIABUJA",
+    "state": "FCT",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://uniabuja.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "National Open University of Nigeria",
+    "code": "NOUN",
+    "state": "FCT",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://nou.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Nigerian Defence Academy",
+    "code": "NDA",
+    "state": "Kaduna",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://nda.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Nigeria Police Academy, Wudil",
+    "code": "POLAC",
+    "state": "Kano",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://polac.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Dutse",
+    "code": "FUD",
+    "state": "Jigawa",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://fud.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Dutsin-Ma",
+    "code": "FUDMA",
+    "state": "Katsina",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://fudutsinma.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Kashere",
+    "code": "FUKASHERE",
+    "state": "Gombe",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://fukashere.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Lafia",
+    "code": "FULAFIA",
+    "state": "Nasarawa",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://fulafia.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Lokoja",
+    "code": "FULOKOJA",
+    "state": "Kogi",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://fulokoja.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Alex Ekwueme Federal University, Ndufu-Alike",
+    "code": "AE-FUNAI",
+    "state": "Ebonyi",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://funai.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Otuoke",
+    "code": "FUOTUOKE",
+    "state": "Bayelsa",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://fuotuoke.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Oye-Ekiti",
+    "code": "FUOYE",
+    "state": "Ekiti",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://fuoye.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Wukari",
+    "code": "FUWUKARI",
+    "state": "Taraba",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://fuwukari.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Birnin Kebbi",
+    "code": "FUBK",
+    "state": "Kebbi",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://fubk.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Gusau",
+    "code": "FUGUSAU",
+    "state": "Zamfara",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://fugusau.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University, Gashua",
+    "code": "FUGA",
+    "state": "Yobe",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://fugashua.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Nigerian Maritime University, Okerenkoko",
+    "code": "NMU",
+    "state": "Delta",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://nmu.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Air Force Institute of Technology, Kaduna",
+    "code": "AFIT",
+    "state": "Kaduna",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://afit.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Nigerian Army University, Biu",
+    "code": "NAUB",
+    "state": "Borno",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://naub.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Health Sciences, Otukpo",
+    "code": "FUHSO",
+    "state": "Benue",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://fuhso.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Health Sciences, Ila Orangun",
+    "code": "FUHSI",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://fuhsi.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Health Sciences, Azare",
+    "code": "FUHSA",
+    "state": "Bauchi",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://fuhsa.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Agriculture, Zuru",
+    "code": "FUAZ",
+    "state": "Kebbi",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://fuaz.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Technology, Babura",
+    "code": "FUTB",
+    "state": "Jigawa",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://futb.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Technology, Ikot Abasi",
+    "code": "FUTIA",
+    "state": "Akwa Ibom",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://futia.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "David Umahi Federal University of Health Sciences",
+    "code": "DUFUHS",
+    "state": "Ebonyi",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://dufuhs.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Allied Health Sciences, Enugu",
+    "code": "FUAHS",
+    "state": "Enugu",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://fuahs.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Admiralty University of Nigeria, Ibusa",
+    "code": "ADUN",
+    "state": "Delta",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://adun.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Education, Zaria",
+    "code": "FUEZ",
+    "state": "Kaduna",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://fuez.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Federal University of Education, Kano",
+    "code": "FUEK",
+    "state": "Kano",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://fuek.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Alvan Ikoku Federal University of Education, Owerri",
+    "code": "AIFUE",
+    "state": "Imo",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://alvanikoku.edu.ng",
+    "institution_type": "Federal"
+  },
+  {
+    "name": "Lagos State University",
+    "code": "LASU",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://lasu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Lagos State University of Science and Technology",
+    "code": "LASUSTECH",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://lasustech.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Lagos State University of Education",
+    "code": "LASUED",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://lasued.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Olabisi Onabanjo University",
+    "code": "OOU",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://oouagoiwoye.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Tai Solarin University of Education",
+    "code": "TASUED",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://tasued.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Moshood Abiola University of Science and Technology",
+    "code": "MAUSTECH",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://maustech.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Ekiti State University",
+    "code": "EKSU",
+    "state": "Ekiti",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://eksu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Bamidele Olumilua University of Education, Science and Technology",
+    "code": "BOUESTI",
+    "state": "Ekiti",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://bouesti.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Osun State University",
+    "code": "UNIOSUN",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://uniosun.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "University of Ilesa",
+    "code": "UNILESA",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://unilesa.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Adekunle Ajasin University",
+    "code": "AAUA",
+    "state": "Ondo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://aaua.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Olusegun Agagu University of Science and Technology",
+    "code": "OAUSTECH",
+    "state": "Ondo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://oaustech.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "University of Medical Sciences, Ondo",
+    "code": "UNIMED",
+    "state": "Ondo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://unimed.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Ladoke Akintola University of Technology",
+    "code": "LAUTECH",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://lautech.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Emmanuel Alayande University of Education, Oyo",
+    "code": "EAUED",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://eauedoyo.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Rivers State University",
+    "code": "RSU",
+    "state": "Rivers",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://rsu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Ignatius Ajuru University of Education",
+    "code": "IAUE",
+    "state": "Rivers",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://iaue.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Delta State University, Abraka",
+    "code": "DELSU",
+    "state": "Delta",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://delsu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "University of Delta, Agbor",
+    "code": "UNIDEL",
+    "state": "Delta",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://unidel.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Dennis Osadebay University, Asaba",
+    "code": "DOU",
+    "state": "Delta",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://dou.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Delta State University of Science and Technology, Ozoro",
+    "code": "DSUST",
+    "state": "Delta",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://dsust.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Ambrose Alli University, Ekpoma",
+    "code": "AAU",
+    "state": "Edo",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://aauekpoma.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Edo State University, Uzairue",
+    "code": "EDSU",
+    "state": "Edo",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://edouniversity.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Akwa Ibom State University",
+    "code": "AKSU",
+    "state": "Akwa Ibom",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://aksu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Cross River University of Technology",
+    "code": "UNICROSS",
+    "state": "Cross River",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://unicross.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Niger Delta University",
+    "code": "NDU",
+    "state": "Bayelsa",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://ndu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Bayelsa Medical University",
+    "code": "BMU",
+    "state": "Bayelsa",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://bmu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Abia State University, Uturu",
+    "code": "ABSU",
+    "state": "Abia",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://abiastateuniversity.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Chukwuemeka Odumegwu Ojukwu University",
+    "code": "COOU",
+    "state": "Anambra",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://coou.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Ebonyi State University, Abakaliki",
+    "code": "EBSU",
+    "state": "Ebonyi",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://ebsu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Enugu State University of Science and Technology",
+    "code": "ESUT",
+    "state": "Enugu",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://esut.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "State University of Medical and Applied Sciences",
+    "code": "SUMAS",
+    "state": "Enugu",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://sumas.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Imo State University, Owerri",
+    "code": "IMSU",
+    "state": "Imo",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://imsu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Kingsley Ozumba Mbadiwe University, Ogboko",
+    "code": "KOMU",
+    "state": "Imo",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://komu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Benue State University, Makurdi",
+    "code": "BSU",
+    "state": "Benue",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://bsum.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Prince Abubakar Audu University, Anyigba",
+    "code": "PAAU",
+    "state": "Kogi",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://paau.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Confluence University of Science and Technology",
+    "code": "CUSTECH",
+    "state": "Kogi",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://custech.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Kogi State University, Kabba",
+    "code": "KSUK",
+    "state": "Kogi",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://ksukabba.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Kwara State University, Malete",
+    "code": "KWASU",
+    "state": "Kwara",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://kwasu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Nasarawa State University, Keffi",
+    "code": "NSUK",
+    "state": "Nasarawa",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://nsuk.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Ibrahim Badamasi Babangida University, Lapai",
+    "code": "IBBU",
+    "state": "Niger",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://ibbu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Abdulkadir Kure University, Minna",
+    "code": "AKU",
+    "state": "Niger",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://aku.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Plateau State University, Bokkos",
+    "code": "PLASU",
+    "state": "Plateau",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://plasu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Kaduna State University",
+    "code": "KASU",
+    "state": "Kaduna",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://kasu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Aliko Dangote University of Science and Technology, Wudil",
+    "code": "ADUSTECH",
+    "state": "Kano",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://kustwudil.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Yusuf Maitama Sule University, Kano",
+    "code": "YUMSUK",
+    "state": "Kano",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://yumsuk.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Umaru Musa Yar'adua University, Katsina",
+    "code": "UMYU",
+    "state": "Katsina",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://umyu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Kebbi State University of Science and Technology",
+    "code": "KSUSTA",
+    "state": "Kebbi",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://ksusta.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Sokoto State University",
+    "code": "SSU",
+    "state": "Sokoto",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://ssu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Shehu Shagari University of Education, Sokoto",
+    "code": "SSUES",
+    "state": "Sokoto",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://ssues.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Zamfara State University, Talata Mafara",
+    "code": "ZAMSU",
+    "state": "Zamfara",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://zamsu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Sule Lamido University, Kafin Hausa",
+    "code": "SLU",
+    "state": "Jigawa",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://slu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Sa'adu Zungur University, Gadau",
+    "code": "SAZU",
+    "state": "Bauchi",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://basug.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Gombe State University",
+    "code": "GSU",
+    "state": "Gombe",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://gsu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Gombe State University of Science and Technology, Kumo",
+    "code": "GSUST",
+    "state": "Gombe",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://gsust.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Taraba State University, Jalingo",
+    "code": "TSU",
+    "state": "Taraba",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://tsuniversity.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Yobe State University, Damaturu",
+    "code": "YSU",
+    "state": "Yobe",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://ysu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Borno State University, Maiduguri",
+    "code": "BOSU",
+    "state": "Borno",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://bosu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Adamawa State University, Mubi",
+    "code": "ADSU",
+    "state": "Adamawa",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://adsu.edu.ng",
+    "institution_type": "State"
+  },
+  {
+    "name": "Covenant University",
+    "code": "CU",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://covenantuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Babcock University",
+    "code": "BU",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://babcock.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Bowen University",
+    "code": "BOWEN",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://bowen.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Pan-Atlantic University",
+    "code": "PAU",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://pau.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "American University of Nigeria",
+    "code": "AUN",
+    "state": "Adamawa",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://aun.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Afe Babalola University",
+    "code": "ABUAD",
+    "state": "Ekiti",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://abuad.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Redeemer's University",
+    "code": "RUN",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://run.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Landmark University",
+    "code": "LMU",
+    "state": "Kwara",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://lmu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Nile University of Nigeria",
+    "code": "NILE",
+    "state": "FCT",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://nileuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Baze University",
+    "code": "BAZE",
+    "state": "FCT",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://bazeuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Lead City University",
+    "code": "LCU",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://lcu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Caleb University",
+    "code": "CALEB",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://calebuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Bells University of Technology",
+    "code": "BELLSTECH",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://bellsuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Veritas University, Abuja",
+    "code": "VERITAS",
+    "state": "FCT",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://veritas.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Al-Hikmah University",
+    "code": "AHU",
+    "state": "Kwara",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://alhikmah.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Adeleke University",
+    "code": "AUE",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://adelekeuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Ajayi Crowther University",
+    "code": "ACU",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://acu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Augustine University",
+    "code": "AUI",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://augustineuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Bingham University",
+    "code": "BINGHAM",
+    "state": "Nasarawa",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://binghamuni.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Crawford University",
+    "code": "CRAWFORD",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://crawforduniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Crescent University, Abeokuta",
+    "code": "CRESCENT",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://crescent.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Elizade University",
+    "code": "ELIZADE",
+    "state": "Ondo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://elizadeuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Godfrey Okoye University",
+    "code": "GOUNI",
+    "state": "Enugu",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://gouni.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Igbinedion University, Okada",
+    "code": "IUO",
+    "state": "Edo",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://iuokada.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Joseph Ayo Babalola University",
+    "code": "JABU",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://jabu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Madonna University, Elele",
+    "code": "MADONNA",
+    "state": "Rivers",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://madonnauniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Mountain Top University",
+    "code": "MTU",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://mtu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Oduduwa University",
+    "code": "OUI",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://oduduwauniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Paul University, Awka",
+    "code": "PAUL",
+    "state": "Anambra",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://pauluniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Precious Cornerstone University",
+    "code": "PCU",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://pcu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Rhema University",
+    "code": "RHEMA",
+    "state": "Abia",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://rhemauniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Salem University",
+    "code": "SALEM",
+    "state": "Kogi",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://salemuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Summit University, Offa",
+    "code": "SUMMIT",
+    "state": "Kwara",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://summituniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Wesley University, Ondo",
+    "code": "WESLEY",
+    "state": "Ondo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://wuni.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Western Delta University",
+    "code": "WDU",
+    "state": "Delta",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://wdu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Achievers University, Owo",
+    "code": "ACHIEVERS",
+    "state": "Ondo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://achievers.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Al-Qalam University, Katsina",
+    "code": "AUK",
+    "state": "Katsina",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://auk.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Anchor University, Ayobo",
+    "code": "AUL",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://aul.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Arthur Jarvis University",
+    "code": "AJU",
+    "state": "Cross River",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://arthurjarvisuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Atiba University, Oyo",
+    "code": "ATIBAPU",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://atibauniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Caritas University",
+    "code": "CARITAS",
+    "state": "Enugu",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://caritasuni.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Chrisland University",
+    "code": "CHRISLAND",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://chrislanduniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Christopher University, Mowe",
+    "code": "UNICHRIS",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://christopheruniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Clifford University",
+    "code": "CLU",
+    "state": "Abia",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://clifforduni.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Coal City University",
+    "code": "CCU",
+    "state": "Enugu",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://ccu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Crown Hill University",
+    "code": "CHU",
+    "state": "Kwara",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://crownhilluniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Dominican University, Ibadan",
+    "code": "DU",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://dui.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Fountain University, Osogbo",
+    "code": "FUO",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://fuo.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Gregory University, Uturu",
+    "code": "GUU",
+    "state": "Abia",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://gregoryuniversityuturu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Hallmarks University",
+    "code": "HALLMARKS",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://hallmarks.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Hezekiah University",
+    "code": "UNIHEZ",
+    "state": "Imo",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://unihez.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Kings University, Ode-Omu",
+    "code": "KU",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://kingsuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Koladaisi University",
+    "code": "KDU",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://koladaisiuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Kwararafa University, Wukari",
+    "code": "KUW",
+    "state": "Taraba",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://kuw.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "McPherson University",
+    "code": "MCU",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://mcu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Novena University, Ogume",
+    "code": "NOVENA",
+    "state": "Delta",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://novenauniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Obong University",
+    "code": "OU",
+    "state": "Akwa Ibom",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://obonguniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Renaissance University",
+    "code": "RNU",
+    "state": "Enugu",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://rnu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Ritman University",
+    "code": "RU",
+    "state": "Akwa Ibom",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://ritmanuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "SouthWestern University",
+    "code": "SWU",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://southwesternuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Spiritan University, Nneochi",
+    "code": "SUN",
+    "state": "Abia",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://spiritanuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Tansian University, Umunya",
+    "code": "TANSIAN",
+    "state": "Anambra",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://tansianuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Trinity University, Yaba",
+    "code": "TRINITY",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://trinityuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Wellspring University",
+    "code": "WELLSPRING",
+    "state": "Edo",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://wellspringuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Philomath University, Kuje",
+    "code": "PHILOMATH",
+    "state": "FCT",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://philomath.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Topfaith University",
+    "code": "TOPFAITH",
+    "state": "Akwa Ibom",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://topfaith.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Thomas Adewumi University",
+    "code": "TAU",
+    "state": "Kwara",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://tau.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Maranatha University",
+    "code": "MARANATHA",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://maranathauniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Capital City University, Kano",
+    "code": "CCUK",
+    "state": "Kano",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://ccuk.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Al-Istiqama University",
+    "code": "AUSUM",
+    "state": "Kano",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://ausum.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Mudiame University, Irrua",
+    "code": "MUDIAME",
+    "state": "Edo",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://mudiameuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Havilla University, Nde-Ikom",
+    "code": "HAVILLA",
+    "state": "Cross River",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://havillauniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Claretian University of Nigeria",
+    "code": "CUN",
+    "state": "Imo",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://claretianuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Karl Kumm University, Vom",
+    "code": "KKU",
+    "state": "Plateau",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://kku.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Nok University, Kachia",
+    "code": "NOK",
+    "state": "Kaduna",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://nokuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Gerar University of Medical Sciences",
+    "code": "GUMED",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://gumed.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "British Canadian University, Obudu",
+    "code": "BCU",
+    "state": "Cross River",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://bcu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Peter University, Achina-Onitsha",
+    "code": "PETER",
+    "state": "Anambra",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://peteruniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Lux Mundi University, Umuahia",
+    "code": "LUXMUNDI",
+    "state": "Abia",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://luxmundi.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Maduka University, Ekwegbe",
+    "code": "MADUKA",
+    "state": "Enugu",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://madukauniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Peace Land University, Enugu",
+    "code": "PEACELAND",
+    "state": "Enugu",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://peaceland.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Amadeus University, Amizi",
+    "code": "AMADEUS",
+    "state": "Abia",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://amadeus.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Vision University, Ikogbo",
+    "code": "VISION",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://visionuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Azman University, Kano",
+    "code": "AZMAN",
+    "state": "Kano",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://azmanuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Cosmopolitan University, Abuja",
+    "code": "COSMOPOLITAN",
+    "state": "FCT",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://cosmopolitan.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Miva Open University",
+    "code": "MIVA",
+    "state": "FCT",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://miva.university",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Sports University, Idumuje-Ugboko",
+    "code": "SPORTS",
+    "state": "Delta",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://sportsuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Phoenix University, Agwada",
+    "code": "PHOENIX",
+    "state": "Nasarawa",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://phoenixuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Wigwe University, Isiokpo",
+    "code": "WIGWE",
+    "state": "Rivers",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://wigweuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Saisa University of Medical Sciences",
+    "code": "SAISA",
+    "state": "Sokoto",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://saisa.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "El-Amin University, Minna",
+    "code": "EL-AMIN",
+    "state": "Niger",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://el-amin.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Jewel University, Gombe",
+    "code": "JEWEL",
+    "state": "Gombe",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://jeweluniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Prime University, Kuje",
+    "code": "PRIME",
+    "state": "FCT",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://primeuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Huda University, Gusau",
+    "code": "HUDA",
+    "state": "Zamfara",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://huda.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Venite University, Iloro-Ekiti",
+    "code": "VENITE",
+    "state": "Ekiti",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://veniteuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Shanahan University, Onitsha",
+    "code": "SHANAHAN",
+    "state": "Anambra",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://shanahan.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "The Duke Medical University",
+    "code": "DUKEMED",
+    "state": "Cross River",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://dukeunimed.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Mercy Medical University, Iwo",
+    "code": "MERCYMED",
+    "state": "Osun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://mercymedical.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Lighthouse University, Evbuobanosa",
+    "code": "LIGHTHOUSE",
+    "state": "Edo",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://lighthouse.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "African University of Science and Technology",
+    "code": "AUST",
+    "state": "FCT",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://aust.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Eko University of Medicine and Health Sciences",
+    "code": "EKOMED",
+    "state": "Lagos",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://ekomeds.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "PAMO University of Medical Sciences",
+    "code": "PAMO",
+    "state": "Rivers",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://pamo.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Skyline University Nigeria",
+    "code": "SUN-KANO",
+    "state": "Kano",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://sun.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Dominion University, Ibadan",
+    "code": "DOMINION",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://dominionuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Al-Ansar University, Maiduguri",
+    "code": "AUM",
+    "state": "Borno",
+    "geopolitical_zone": "North-East",
+    "website_url": "https://aum.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Margaret Lawrence University",
+    "code": "MLU",
+    "state": "Delta",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://mlu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Sam Maris University, Supare-Akoko",
+    "code": "SMU",
+    "state": "Ondo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://smu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Aletheia University, Ago-Iwoye",
+    "code": "ALETHEIA",
+    "state": "Ogun",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://aletheia.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Hillside University of Science and Technology",
+    "code": "HUST",
+    "state": "Ekiti",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://hust.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Iconic Open University, Sokoto",
+    "code": "ICONIC",
+    "state": "Sokoto",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://iconic.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "West Midlands Open University",
+    "code": "WMOU",
+    "state": "Oyo",
+    "geopolitical_zone": "South-West",
+    "website_url": "https://wmou.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Hensard University, Toru-Orua",
+    "code": "HENSARD",
+    "state": "Bayelsa",
+    "geopolitical_zone": "South-South",
+    "website_url": "https://hensarduniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Newgate University, Minna",
+    "code": "NEWGATE",
+    "state": "Niger",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://newgateuniversity.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Edusoko University, Bida",
+    "code": "EDUSOKO",
+    "state": "Niger",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://edusoko.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Maryam Abacha American University of Nigeria",
+    "code": "MAAUN",
+    "state": "Kano",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://maaun.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Khadija University, Majia",
+    "code": "KUM",
+    "state": "Jigawa",
+    "geopolitical_zone": "North-West",
+    "website_url": "https://kum.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Mewar International University",
+    "code": "MIU",
+    "state": "Nasarawa",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://miu.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "University of Offa",
+    "code": "UNIOFFA",
+    "state": "Kwara",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://unioffa.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Anan University, Kwall",
+    "code": "ANAN",
+    "state": "Plateau",
+    "geopolitical_zone": "North-Central",
+    "website_url": "https://anan.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "University on the Niger, Umunya",
+    "code": "UNINIGER",
+    "state": "Anambra",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://uniniger.edu.ng",
+    "institution_type": "Private"
+  },
+  {
+    "name": "Nigerian British University, Asa",
+    "code": "NBU",
+    "state": "Abia",
+    "geopolitical_zone": "South-East",
+    "website_url": "https://nbu.edu.ng",
+    "institution_type": "Private"
+  }
+]

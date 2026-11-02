@@ -16,6 +16,7 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedInstFilter, setSelectedInstFilter] = useState<number | "">("");
+  const [visibleCount, setVisibleCount] = useState(36);
 
   const filtered = programmes.filter((p) => {
     const matchesSearch =
@@ -25,6 +26,8 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
     const matchesInst = selectedInstFilter ? p.institution_id === selectedInstFilter : true;
     return matchesSearch && matchesInst;
   });
+
+  const displayedProgrammes = filtered.slice(0, visibleCount);
 
   return (
     <div className="container" style={{ padding: "2rem 0" }}>
@@ -54,7 +57,10 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
             className="form-input"
             placeholder="e.g. Computer Science, Medicine, Law, Engineering..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setVisibleCount(36);
+            }}
           />
         </div>
 
@@ -66,7 +72,10 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
             id="filter-inst"
             className="form-select"
             value={selectedInstFilter}
-            onChange={(e) => setSelectedInstFilter(e.target.value ? Number(e.target.value) : "")}
+            onChange={(e) => {
+              setSelectedInstFilter(e.target.value ? Number(e.target.value) : "");
+              setVisibleCount(36);
+            }}
           >
             <option value="">All Universities ({institutions.length})</option>
             {institutions.map((inst) => (
@@ -79,12 +88,12 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
       </div>
 
       <div style={{ fontSize: "0.875rem", color: "var(--edu-text-subtle)", marginBottom: "1rem" }}>
-        Showing {filtered.length} approved degree programmes
+        Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} approved degree programmes
       </div>
 
       {/* Courses Grid */}
       <div className="rec-grid">
-        {filtered.map((prog) => (
+        {displayedProgrammes.map((prog) => (
           <div key={prog.id} className="rec-card">
             <div>
               <div className="rec-card-header">
@@ -130,6 +139,20 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
           </div>
         ))}
       </div>
+
+      {/* Load More Button */}
+      {visibleCount < filtered.length && (
+        <div style={{ textAlign: "center", marginTop: "2rem" }}>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => setVisibleCount((prev) => prev + 36)}
+            style={{ minWidth: "220px", cursor: "pointer" }}
+          >
+            Show More Courses ({filtered.length - visibleCount} more)
+          </button>
+        </div>
+      )}
     </div>
   );
 };
