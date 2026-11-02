@@ -1,0 +1,905 @@
+{
+  "institutions": [
+    {
+      "name": "University of Ibadan",
+      "code": "UI",
+      "institution_type": "Federal",
+      "state": "Oyo",
+      "geopolitical_zone": "South-West",
+      "website_url": "https://www.ui.edu.ng"
+    },
+    {
+      "name": "University of Lagos",
+      "code": "UNILAG",
+      "institution_type": "Federal",
+      "state": "Lagos",
+      "geopolitical_zone": "South-West",
+      "website_url": "https://www.unilag.edu.ng"
+    },
+    {
+      "name": "Obafemi Awolowo University",
+      "code": "OAU",
+      "institution_type": "Federal",
+      "state": "Osun",
+      "geopolitical_zone": "South-West",
+      "website_url": "https://www.oauife.edu.ng"
+    },
+    {
+      "name": "Ahmadu Bello University",
+      "code": "ABU",
+      "institution_type": "Federal",
+      "state": "Kaduna",
+      "geopolitical_zone": "North-West",
+      "website_url": "https://www.abu.edu.ng"
+    },
+    {
+      "name": "Covenant University",
+      "code": "CU",
+      "institution_type": "Private",
+      "state": "Ogun",
+      "geopolitical_zone": "South-West",
+      "website_url": "https://www.covenantuniversity.edu.ng"
+    }
+  ],
+  "policy_documents": [
+    {
+      "title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026",
+      "issuing_authority": "Joint Admissions and Matriculation Board",
+      "document_type": "JAMB Brochure & Guidelines",
+      "publication_year": 2025,
+      "source_url": "https://www.jamb.gov.ng/ibass"
+    },
+    {
+      "title": "JAMB Central Admissions Processing System (CAPS) Policy Directives 2025/2026",
+      "issuing_authority": "Joint Admissions and Matriculation Board",
+      "document_type": "JAMB Brochure & Guidelines",
+      "publication_year": 2025,
+      "source_url": "https://www.jamb.gov.ng/caps"
+    },
+    {
+      "title": "University of Ibadan Undergraduate Academic Prospectus 2025/2026",
+      "issuing_authority": "University of Ibadan Senate",
+      "document_type": "University Prospectus",
+      "publication_year": 2025,
+      "source_url": "https://admissions.ui.edu.ng/prospectus"
+    },
+    {
+      "title": "University of Lagos Undergraduate Student Handbook & Degree Regulations 2025/2026",
+      "issuing_authority": "UNILAG Academic Planning Committee",
+      "document_type": "University Prospectus",
+      "publication_year": 2025,
+      "source_url": "https://admissions.unilag.edu.ng/prospectus"
+    },
+    {
+      "title": "Obafemi Awolowo University Faculty Regulations & Degree Catalogs 2025/2026",
+      "issuing_authority": "OAU University Senate",
+      "document_type": "University Prospectus",
+      "publication_year": 2025,
+      "source_url": "https://www.oauife.edu.ng/academic-handbook"
+    },
+    {
+      "title": "Ahmadu Bello University Undergraduate Prospectus & Faculty Guidelines 2025/2026",
+      "issuing_authority": "ABU Academic Planning Directorate",
+      "document_type": "University Prospectus",
+      "publication_year": 2025,
+      "source_url": "https://www.abu.edu.ng/handbook"
+    },
+    {
+      "title": "Covenant University Student Handbook & Academic Catalog 2025/2026",
+      "issuing_authority": "Covenant University Senate",
+      "document_type": "University Prospectus",
+      "publication_year": 2025,
+      "source_url": "https://covenantuniversity.edu.ng/handbook"
+    },
+    {
+      "title": "University of Ibadan Post-UTME Screening Regulations & College of Medicine Criteria 2025/2026",
+      "issuing_authority": "UI Admissions Committee & College of Medicine",
+      "document_type": "Institutional Screening Notice",
+      "publication_year": 2025,
+      "source_url": "https://admissions.ui.edu.ng/screening-rules"
+    },
+    {
+      "title": "University of Lagos Post-UTME Screening & Admissions Guideline Bulletin 2025/2026",
+      "issuing_authority": "UNILAG Admissions Office",
+      "document_type": "Institutional Screening Notice",
+      "publication_year": 2025,
+      "source_url": "https://admissions.unilag.edu.ng/screening"
+    },
+    {
+      "title": "Obafemi Awolowo University Post-UTME Screening Guidelines & Cut-Off Marks 2025/2026",
+      "issuing_authority": "OAU Senate Admissions Committee",
+      "document_type": "Institutional Screening Notice",
+      "publication_year": 2025,
+      "source_url": "https://admissions.oauife.edu.ng/screening"
+    },
+    {
+      "title": "ABU Post-UTME Screening & Verification Guidelines 2025/2026",
+      "issuing_authority": "ABU Screening Board",
+      "document_type": "Institutional Screening Notice",
+      "publication_year": 2025,
+      "source_url": "https://putme.abu.edu.ng"
+    },
+    {
+      "title": "Covenant University Scholastic Aptitude Screening Regulations 2025/2026",
+      "issuing_authority": "Covenant University Admissions Board",
+      "document_type": "Institutional Screening Notice",
+      "publication_year": 2025,
+      "source_url": "https://admissions.covenantuniversity.edu.ng/cusas"
+    },
+    {
+      "title": "UNILAG Department of Computer Science Undergraduate Admission Guide 2025/2026",
+      "issuing_authority": "Department of Computer Science, Faculty of Science, UNILAG",
+      "document_type": "Departmental Admission Requirements",
+      "publication_year": 2025,
+      "source_url": "https://science.unilag.edu.ng/departments/computer-science"
+    },
+    {
+      "title": "UI Department of Medicine & Surgery Prerequisite Curriculum & Guidelines 2025/2026",
+      "issuing_authority": "Faculty of Clinical Sciences, College of Medicine, UI",
+      "document_type": "Departmental Admission Requirements",
+      "publication_year": 2025,
+      "source_url": "https://med.ui.edu.ng/medicine-surgery"
+    },
+    {
+      "title": "OAU Faculty of Law Departmental Screening Bulletin 2025/2026",
+      "issuing_authority": "Faculty of Law, Obafemi Awolowo University",
+      "document_type": "Departmental Admission Requirements",
+      "publication_year": 2025,
+      "source_url": "https://law.oauife.edu.ng/admissions"
+    },
+    {
+      "title": "ABU Department of Mechanical Engineering Admission Criteria 2025/2026",
+      "issuing_authority": "Department of Mechanical Engineering, Faculty of Engineering, ABU",
+      "document_type": "Departmental Admission Requirements",
+      "publication_year": 2025,
+      "source_url": "https://eng.abu.edu.ng/mech-eng"
+    },
+    {
+      "title": "CU Department of Accounting Policy Regulations 2025/2026",
+      "issuing_authority": "Department of Accounting, College of Management & Social Sciences, CU",
+      "document_type": "Departmental Admission Requirements",
+      "publication_year": 2025,
+      "source_url": "https://covenantuniversity.edu.ng/accounting"
+    },
+    {
+      "title": "West African Examinations Council (WAEC) Regulations and Syllabi for WASSCE 2025",
+      "issuing_authority": "West African Examinations Council (WAEC)",
+      "document_type": "Official O-Level Examination Guidance",
+      "publication_year": 2025,
+      "source_url": "https://www.waeconline.org.ng/syllabus"
+    },
+    {
+      "title": "National Examinations Council (NECO) Sitting Combination & Grading Policy 2025",
+      "issuing_authority": "National Examinations Council (NECO)",
+      "document_type": "Official O-Level Examination Guidance",
+      "publication_year": 2025,
+      "source_url": "https://www.neco.gov.ng/regulations"
+    }
+  ],
+  "catalog": [
+    {
+      "institution_code": "UNILAG",
+      "faculty_name": "Science",
+      "faculty_code": "SCI",
+      "programme_name": "Computer Science",
+      "degree": "B.Sc",
+      "duration": 4,
+      "min_score": 200,
+      "admission_cycle": "2025/2026",
+      "rules": [
+        {
+          "rule_code": "UNILAG_CS_UTME_SCORE",
+          "rule_type": "UTME_SCORE",
+          "description": "Minimum UTME aggregate score of 200 required for Computer Science",
+          "source_citation": "UNILAG Post-UTME Screening Regulations 2025/2026, Cut-off Mark Schedule",
+          "source_page": 312,
+          "condition": {
+            "min_score": 200
+          },
+          "document_title": "University of Lagos Post-UTME Screening & Admissions Guideline Bulletin 2025/2026"
+        },
+        {
+          "rule_code": "UNILAG_CS_UTME_SUBJ",
+          "rule_type": "UTME_SUBJECTS",
+          "description": "UTME subjects must comprise English Language, Mathematics, Physics, and Chemistry",
+          "source_citation": "JAMB Brochure (IBASS) 2025/2026, Section Science, p. 312",
+          "source_page": 312,
+          "condition": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Physics",
+              "Chemistry"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "document_title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026"
+        },
+        {
+          "rule_code": "UNILAG_CS_OLEVEL",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "description": "Five O-Level credit passes including English Language, Mathematics, Physics, Chemistry, and one science subject",
+          "source_citation": "UNILAG Departmental Course Handbook 2025/2026, Entry Prerequisite Schedule",
+          "source_page": 18,
+          "condition": {
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Physics",
+              "Chemistry"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5,
+            "max_sittings": 2
+          },
+          "document_title": "UNILAG Department of Computer Science Undergraduate Admission Guide 2025/2026"
+        },
+        {
+          "rule_code": "UNILAG_CS_SITTINGS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "description": "Maximum of 2 sittings permitted for O-Level results",
+          "source_citation": "WAEC & JAMB Joint Sitting Verification Regulations 2025, Section 4",
+          "source_page": 4,
+          "condition": {
+            "max_sittings": 2
+          },
+          "document_title": "West African Examinations Council (WAEC) Regulations and Syllabi for WASSCE 2025"
+        }
+      ]
+    },
+    {
+      "institution_code": "UNILAG",
+      "faculty_name": "Science",
+      "faculty_code": "SCI",
+      "programme_name": "Information Technology",
+      "degree": "B.Sc",
+      "duration": 4,
+      "min_score": 190,
+      "admission_cycle": "2025/2026",
+      "rules": [
+        {
+          "rule_code": "UNILAG_IT_UTME_SCORE",
+          "rule_type": "UTME_SCORE",
+          "description": "Minimum UTME score of 190 required for Information Technology",
+          "source_citation": "UNILAG Post-UTME Screening Regulations 2025/2026, Cut-off Mark Schedule",
+          "source_page": 315,
+          "condition": {
+            "min_score": 190
+          },
+          "document_title": "University of Lagos Post-UTME Screening & Admissions Guideline Bulletin 2025/2026"
+        },
+        {
+          "rule_code": "UNILAG_IT_UTME_SUBJ",
+          "rule_type": "UTME_SUBJECTS",
+          "description": "UTME subjects must comprise English Language, Mathematics, Physics, and any one of Chemistry, Biology, Economics",
+          "source_citation": "JAMB Brochure (IBASS) 2025/2026, Section Science, p. 315",
+          "source_page": 315,
+          "condition": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Physics"
+            ],
+            "electives": [
+              "Chemistry",
+              "Biology",
+              "Economics"
+            ],
+            "min_electives": 1
+          },
+          "document_title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026"
+        },
+        {
+          "rule_code": "UNILAG_IT_OLEVEL",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "description": "Five O-Level credit passes including English Language, Mathematics, Physics",
+          "source_citation": "UNILAG Undergraduate Prospectus 2025/2026, O-Level General Requirements",
+          "source_page": 22,
+          "condition": {
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5,
+            "max_sittings": 2
+          },
+          "document_title": "University of Lagos Undergraduate Student Handbook & Degree Regulations 2025/2026"
+        },
+        {
+          "rule_code": "UNILAG_IT_SITTINGS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "description": "Maximum of 2 sittings permitted",
+          "source_citation": "WAEC & JAMB Joint Sitting Verification Regulations 2025, Section 4",
+          "source_page": 4,
+          "condition": {
+            "max_sittings": 2
+          },
+          "document_title": "West African Examinations Council (WAEC) Regulations and Syllabi for WASSCE 2025"
+        }
+      ]
+    },
+    {
+      "institution_code": "UI",
+      "faculty_name": "Clinical Sciences",
+      "faculty_code": "CLS",
+      "programme_name": "Medicine and Surgery",
+      "degree": "MBBS",
+      "duration": 6,
+      "min_score": 250,
+      "admission_cycle": "2025/2026",
+      "rules": [
+        {
+          "rule_code": "UI_MED_UTME_SCORE",
+          "rule_type": "UTME_SCORE",
+          "description": "Minimum UTME score of 250 required for MBBS at University of Ibadan",
+          "source_citation": "UI Post-UTME Screening Regulations 2025/2026, Cut-off Mark Schedule",
+          "source_page": 8,
+          "condition": {
+            "min_score": 250
+          },
+          "document_title": "University of Ibadan Post-UTME Screening Regulations & College of Medicine Criteria 2025/2026"
+        },
+        {
+          "rule_code": "UI_MED_UTME_SUBJ",
+          "rule_type": "UTME_SUBJECTS",
+          "description": "UTME subjects must strictly comprise English Language, Biology, Chemistry, and Physics",
+          "source_citation": "JAMB Brochure (IBASS) 2025/2026, Section Clinical Sciences, p. 410",
+          "source_page": 410,
+          "condition": {
+            "compulsory": [
+              "English Language",
+              "Biology",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "document_title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026"
+        },
+        {
+          "rule_code": "UI_MED_OLEVEL",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "description": "Five O-Level credit passes in English Language, Mathematics, Biology, Chemistry, and Physics obtained at ONE sitting",
+          "source_citation": "UI Departmental Course Handbook 2025/2026, Entry Prerequisite Schedule",
+          "source_page": 12,
+          "condition": {
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Biology",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5,
+            "max_sittings": 1
+          },
+          "document_title": "UI Department of Medicine & Surgery Prerequisite Curriculum & Guidelines 2025/2026"
+        },
+        {
+          "rule_code": "UI_MED_SITTINGS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "description": "University of Ibadan strictly allows only ONE sitting for Medicine and Surgery",
+          "source_citation": "UI College of Medicine Admission Regulations 2025, Reg 3(a)",
+          "source_page": 12,
+          "condition": {
+            "max_sittings": 1
+          },
+          "document_title": "University of Ibadan Post-UTME Screening Regulations & College of Medicine Criteria 2025/2026"
+        }
+      ]
+    },
+    {
+      "institution_code": "UI",
+      "faculty_name": "Basic Medical Sciences",
+      "faculty_code": "BMS",
+      "programme_name": "Biochemistry",
+      "degree": "B.Sc",
+      "duration": 4,
+      "min_score": 200,
+      "admission_cycle": "2025/2026",
+      "rules": [
+        {
+          "rule_code": "UI_BCH_UTME_SCORE",
+          "rule_type": "UTME_SCORE",
+          "description": "Minimum UTME score of 200 required for Biochemistry",
+          "source_citation": "UI Post-UTME Screening Regulations 2025/2026, Cut-off Mark Schedule",
+          "source_page": 418,
+          "condition": {
+            "min_score": 200
+          },
+          "document_title": "University of Ibadan Post-UTME Screening Regulations & College of Medicine Criteria 2025/2026"
+        },
+        {
+          "rule_code": "UI_BCH_UTME_SUBJ",
+          "rule_type": "UTME_SUBJECTS",
+          "description": "UTME subjects: English Language, Biology, Chemistry, and Physics or Mathematics",
+          "source_citation": "JAMB Brochure (IBASS) 2025/2026, Section Basic Medical Sciences, p. 418",
+          "source_page": 418,
+          "condition": {
+            "compulsory": [
+              "English Language",
+              "Biology",
+              "Chemistry"
+            ],
+            "electives": [
+              "Physics",
+              "Mathematics"
+            ],
+            "min_electives": 1
+          },
+          "document_title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026"
+        },
+        {
+          "rule_code": "UI_BCH_OLEVEL",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "description": "Five credits including English Language, Mathematics, Biology, Chemistry, and Physics",
+          "source_citation": "UI Undergraduate Prospectus 2025/2026, O-Level General Requirements",
+          "source_page": 14,
+          "condition": {
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Biology",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5,
+            "max_sittings": 2
+          },
+          "document_title": "University of Ibadan Undergraduate Academic Prospectus 2025/2026"
+        },
+        {
+          "rule_code": "UI_BCH_SITTINGS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "description": "Maximum of 2 sittings allowed",
+          "source_citation": "WAEC & JAMB Joint Sitting Verification Regulations 2025, Section 4",
+          "source_page": 5,
+          "condition": {
+            "max_sittings": 2
+          },
+          "document_title": "West African Examinations Council (WAEC) Regulations and Syllabi for WASSCE 2025"
+        }
+      ]
+    },
+    {
+      "institution_code": "OAU",
+      "faculty_name": "Law",
+      "faculty_code": "LAW",
+      "programme_name": "Law",
+      "degree": "LL.B",
+      "duration": 5,
+      "min_score": 220,
+      "admission_cycle": "2025/2026",
+      "rules": [
+        {
+          "rule_code": "OAU_LAW_UTME_SCORE",
+          "rule_type": "UTME_SCORE",
+          "description": "Minimum UTME score of 220 required for Law at OAU",
+          "source_citation": "OAU Post-UTME Screening Regulations 2025/2026, Cut-off Mark Schedule",
+          "source_page": 520,
+          "condition": {
+            "min_score": 220
+          },
+          "document_title": "Obafemi Awolowo University Post-UTME Screening Guidelines & Cut-Off Marks 2025/2026"
+        },
+        {
+          "rule_code": "OAU_LAW_UTME_SUBJ",
+          "rule_type": "UTME_SUBJECTS",
+          "description": "UTME: English Language, Literature in English, and any two Arts or Social Science subjects",
+          "source_citation": "JAMB Brochure (IBASS) 2025/2026, Section Law, p. 520",
+          "source_page": 520,
+          "condition": {
+            "compulsory": [
+              "English Language",
+              "Literature in English"
+            ],
+            "electives": [
+              "Government",
+              "Christian Religious Studies",
+              "Islamic Religious Studies",
+              "Economics",
+              "History"
+            ],
+            "min_electives": 2
+          },
+          "document_title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026"
+        },
+        {
+          "rule_code": "OAU_LAW_OLEVEL",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "description": "Five O-Level credits in English Language, Literature in English, Mathematics, and two Arts/Social Science subjects",
+          "source_citation": "OAU Departmental Course Handbook 2025/2026, Entry Prerequisite Schedule",
+          "source_page": 6,
+          "condition": {
+            "compulsory_subjects": [
+              "English Language",
+              "Literature in English",
+              "Mathematics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5,
+            "max_sittings": 2
+          },
+          "document_title": "OAU Faculty of Law Departmental Screening Bulletin 2025/2026"
+        },
+        {
+          "rule_code": "OAU_LAW_SITTINGS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "description": "Maximum of 2 sittings permitted",
+          "source_citation": "WAEC & JAMB Joint Sitting Verification Regulations 2025, Section 4",
+          "source_page": 3,
+          "condition": {
+            "max_sittings": 2
+          },
+          "document_title": "West African Examinations Council (WAEC) Regulations and Syllabi for WASSCE 2025"
+        }
+      ]
+    },
+    {
+      "institution_code": "OAU",
+      "faculty_name": "Social Sciences",
+      "faculty_code": "SOC",
+      "programme_name": "Political Science",
+      "degree": "B.Sc",
+      "duration": 4,
+      "min_score": 200,
+      "admission_cycle": "2025/2026",
+      "rules": [
+        {
+          "rule_code": "OAU_POL_UTME_SCORE",
+          "rule_type": "UTME_SCORE",
+          "description": "Minimum UTME score of 200 required for Political Science",
+          "source_citation": "OAU Post-UTME Screening Regulations 2025/2026, Cut-off Mark Schedule",
+          "source_page": 535,
+          "condition": {
+            "min_score": 200
+          },
+          "document_title": "Obafemi Awolowo University Post-UTME Screening Guidelines & Cut-Off Marks 2025/2026"
+        },
+        {
+          "rule_code": "OAU_POL_UTME_SUBJ",
+          "rule_type": "UTME_SUBJECTS",
+          "description": "UTME: English Language, Government or History, plus two other Social Science or Arts subjects",
+          "source_citation": "JAMB Brochure (IBASS) 2025/2026, Section Social Sciences, p. 535",
+          "source_page": 535,
+          "condition": {
+            "compulsory": [
+              "English Language"
+            ],
+            "electives": [
+              "Government",
+              "History",
+              "Economics",
+              "Literature in English",
+              "Christian Religious Studies"
+            ],
+            "min_electives": 3
+          },
+          "document_title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026"
+        },
+        {
+          "rule_code": "OAU_POL_OLEVEL",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "description": "Five O-Level credits in English Language, Government, Mathematics, and two other subjects",
+          "source_citation": "OAU Undergraduate Prospectus 2025/2026, O-Level General Requirements",
+          "source_page": 9,
+          "condition": {
+            "compulsory_subjects": [
+              "English Language",
+              "Government",
+              "Mathematics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5,
+            "max_sittings": 2
+          },
+          "document_title": "Obafemi Awolowo University Faculty Regulations & Degree Catalogs 2025/2026"
+        },
+        {
+          "rule_code": "OAU_POL_SITTINGS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "description": "Maximum of 2 sittings permitted",
+          "source_citation": "WAEC & JAMB Joint Sitting Verification Regulations 2025, Section 4",
+          "source_page": 3,
+          "condition": {
+            "max_sittings": 2
+          },
+          "document_title": "West African Examinations Council (WAEC) Regulations and Syllabi for WASSCE 2025"
+        }
+      ]
+    },
+    {
+      "institution_code": "ABU",
+      "faculty_name": "Engineering",
+      "faculty_code": "ENG",
+      "programme_name": "Mechanical Engineering",
+      "degree": "B.Eng",
+      "duration": 5,
+      "min_score": 210,
+      "admission_cycle": "2025/2026",
+      "rules": [
+        {
+          "rule_code": "ABU_MECH_UTME_SCORE",
+          "rule_type": "UTME_SCORE",
+          "description": "Minimum UTME score of 210 required for Mechanical Engineering",
+          "source_citation": "ABU Post-UTME Screening Regulations 2025/2026, Cut-off Mark Schedule",
+          "source_page": 44,
+          "condition": {
+            "min_score": 210
+          },
+          "document_title": "ABU Post-UTME Screening & Verification Guidelines 2025/2026"
+        },
+        {
+          "rule_code": "ABU_MECH_UTME_SUBJ",
+          "rule_type": "UTME_SUBJECTS",
+          "description": "UTME subjects: English Language, Mathematics, Physics, and Chemistry",
+          "source_citation": "JAMB Brochure (IBASS) 2025/2026, Section Engineering, p. 612",
+          "source_page": 612,
+          "condition": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Physics",
+              "Chemistry"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "document_title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026"
+        },
+        {
+          "rule_code": "ABU_MECH_OLEVEL",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "description": "Five O-Level credits in English Language, Mathematics, Physics, Chemistry, and one other science subject",
+          "source_citation": "ABU Departmental Course Handbook 2025/2026, Entry Prerequisite Schedule",
+          "source_page": 45,
+          "condition": {
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Physics",
+              "Chemistry"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5,
+            "max_sittings": 2
+          },
+          "document_title": "ABU Department of Mechanical Engineering Admission Criteria 2025/2026"
+        },
+        {
+          "rule_code": "ABU_MECH_SITTINGS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "description": "Maximum of 2 sittings permitted",
+          "source_citation": "WAEC & JAMB Joint Sitting Verification Regulations 2025, Section 4",
+          "source_page": 45,
+          "condition": {
+            "max_sittings": 2
+          },
+          "document_title": "West African Examinations Council (WAEC) Regulations and Syllabi for WASSCE 2025"
+        }
+      ]
+    },
+    {
+      "institution_code": "ABU",
+      "faculty_name": "Engineering",
+      "faculty_code": "ENG",
+      "programme_name": "Electrical and Electronics Engineering",
+      "degree": "B.Eng",
+      "duration": 5,
+      "min_score": 210,
+      "admission_cycle": "2025/2026",
+      "rules": [
+        {
+          "rule_code": "ABU_EEE_UTME_SCORE",
+          "rule_type": "UTME_SCORE",
+          "description": "Minimum UTME score of 210 required for Electrical and Electronics Engineering",
+          "source_citation": "ABU Post-UTME Screening Regulations 2025/2026, Cut-off Mark Schedule",
+          "source_page": 46,
+          "condition": {
+            "min_score": 210
+          },
+          "document_title": "ABU Post-UTME Screening & Verification Guidelines 2025/2026"
+        },
+        {
+          "rule_code": "ABU_EEE_UTME_SUBJ",
+          "rule_type": "UTME_SUBJECTS",
+          "description": "UTME subjects: English Language, Mathematics, Physics, and Chemistry",
+          "source_citation": "JAMB Brochure (IBASS) 2025/2026, Section Engineering, p. 614",
+          "source_page": 614,
+          "condition": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Physics",
+              "Chemistry"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "document_title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026"
+        },
+        {
+          "rule_code": "ABU_EEE_OLEVEL",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "description": "Five O-Level credits in English Language, Mathematics, Physics, Chemistry, and any science subject",
+          "source_citation": "ABU Undergraduate Prospectus 2025/2026, O-Level General Requirements",
+          "source_page": 46,
+          "condition": {
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Physics",
+              "Chemistry"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5,
+            "max_sittings": 2
+          },
+          "document_title": "Ahmadu Bello University Undergraduate Prospectus & Faculty Guidelines 2025/2026"
+        },
+        {
+          "rule_code": "ABU_EEE_SITTINGS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "description": "Maximum of 2 sittings permitted",
+          "source_citation": "WAEC & JAMB Joint Sitting Verification Regulations 2025, Section 4",
+          "source_page": 46,
+          "condition": {
+            "max_sittings": 2
+          },
+          "document_title": "West African Examinations Council (WAEC) Regulations and Syllabi for WASSCE 2025"
+        }
+      ]
+    },
+    {
+      "institution_code": "CU",
+      "faculty_name": "Management Sciences",
+      "faculty_code": "MGT",
+      "programme_name": "Accounting",
+      "degree": "B.Sc",
+      "duration": 4,
+      "min_score": 200,
+      "admission_cycle": "2025/2026",
+      "rules": [
+        {
+          "rule_code": "CU_ACC_UTME_SCORE",
+          "rule_type": "UTME_SCORE",
+          "description": "Minimum UTME score of 200 required for Accounting at Covenant University",
+          "source_citation": "CU Post-UTME Screening Regulations 2025/2026, Cut-off Mark Schedule",
+          "source_page": 30,
+          "condition": {
+            "min_score": 200
+          },
+          "document_title": "Covenant University Scholastic Aptitude Screening Regulations 2025/2026"
+        },
+        {
+          "rule_code": "CU_ACC_UTME_SUBJ",
+          "rule_type": "UTME_SUBJECTS",
+          "description": "UTME: English Language, Mathematics, Economics, and any Social Science subject",
+          "source_citation": "JAMB Brochure (IBASS) 2025/2026, Section Management Sciences, p. 710",
+          "source_page": 710,
+          "condition": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "electives": [
+              "Government",
+              "Commerce",
+              "Geography"
+            ],
+            "min_electives": 1
+          },
+          "document_title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026"
+        },
+        {
+          "rule_code": "CU_ACC_OLEVEL",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "description": "Five O-Level credits in English Language, Mathematics, Economics, and two other relevant subjects at ONE sitting",
+          "source_citation": "CU Departmental Course Handbook 2025/2026, Entry Prerequisite Schedule",
+          "source_page": 30,
+          "condition": {
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5,
+            "max_sittings": 1
+          },
+          "document_title": "CU Department of Accounting Policy Regulations 2025/2026"
+        },
+        {
+          "rule_code": "CU_ACC_SITTINGS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "description": "Covenant University strictly requires ONE sitting for Accounting",
+          "source_citation": "WAEC & JAMB Joint Sitting Verification Regulations 2025, Section 4",
+          "source_page": 30,
+          "condition": {
+            "max_sittings": 1
+          },
+          "document_title": "West African Examinations Council (WAEC) Regulations and Syllabi for WASSCE 2025"
+        }
+      ]
+    },
+    {
+      "institution_code": "CU",
+      "faculty_name": "Science and Technology",
+      "faculty_code": "SCT",
+      "programme_name": "Software Engineering",
+      "degree": "B.Sc",
+      "duration": 4,
+      "min_score": 200,
+      "admission_cycle": "2025/2026",
+      "rules": [
+        {
+          "rule_code": "CU_SE_UTME_SCORE",
+          "rule_type": "UTME_SCORE",
+          "description": "Minimum UTME score of 200 required for Software Engineering",
+          "source_citation": "CU Post-UTME Screening Regulations 2025/2026, Cut-off Mark Schedule",
+          "source_page": 35,
+          "condition": {
+            "min_score": 200
+          },
+          "document_title": "Covenant University Scholastic Aptitude Screening Regulations 2025/2026"
+        },
+        {
+          "rule_code": "CU_SE_UTME_SUBJ",
+          "rule_type": "UTME_SUBJECTS",
+          "description": "UTME: English Language, Mathematics, Physics, and Chemistry or Economics",
+          "source_citation": "JAMB Brochure (IBASS) 2025/2026, Section Science and Technology, p. 718",
+          "source_page": 718,
+          "condition": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Physics"
+            ],
+            "electives": [
+              "Chemistry",
+              "Economics"
+            ],
+            "min_electives": 1
+          },
+          "document_title": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026"
+        },
+        {
+          "rule_code": "CU_SE_OLEVEL",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "description": "Five O-Level credits in English Language, Mathematics, Physics, and two other science subjects at ONE sitting",
+          "source_citation": "CU Undergraduate Prospectus 2025/2026, O-Level General Requirements",
+          "source_page": 35,
+          "condition": {
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5,
+            "max_sittings": 1
+          },
+          "document_title": "Covenant University Student Handbook & Academic Catalog 2025/2026"
+        },
+        {
+          "rule_code": "CU_SE_SITTINGS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "description": "Covenant University requires ONE sitting for Software Engineering",
+          "source_citation": "WAEC & JAMB Joint Sitting Verification Regulations 2025, Section 4",
+          "source_page": 35,
+          "condition": {
+            "max_sittings": 1
+          },
+          "document_title": "West African Examinations Council (WAEC) Regulations and Syllabi for WASSCE 2025"
+        }
+      ]
+    }
+  ]
+}
