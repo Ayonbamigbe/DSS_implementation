@@ -8,7 +8,7 @@ from backend.app.reasoning.types import (
 def classify_faculty(faculty_name: str) -> str:
     """Categorizes a faculty into its primary academic domain cluster."""
     fn = faculty_name.lower().strip()
-    medical_keys = ["medical", "medicine", "health", "pharmacy", "nursing", "dentistry"]
+    medical_keys = ["medical", "medicine", "health", "pharmacy", "nursing", "dentistry", "allied health"]
     if any(k in fn for k in medical_keys):
         return "medical_health"
 
@@ -23,7 +23,10 @@ def classify_faculty(faculty_name: str) -> str:
     if any(k in fn for k in arts_keys):
         return "arts_humanities"
 
-    stem_keys = ["engineering", "technology", "computing", "computer", "science", "physical"]
+    stem_keys = [
+        "engineering", "technology", "computing", "computer", "science", "physical",
+        "agriculture", "agricultural", "environmental", "basic medical",
+    ]
     if any(k in fn for k in stem_keys):
         return "science_tech"
     return "other"

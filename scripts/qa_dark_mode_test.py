@@ -17,7 +17,7 @@ USER_DATA_DIR = "/tmp/chrome_qa_session_2"
 async def run_full_qa():
     chrome_proc = subprocess.Popen([
         CHROME_PATH,
-        "--headless",
+        "--headless=new",
         "--disable-gpu",
         "--no-sandbox",
         f"--remote-debugging-port={CHROME_PORT}",

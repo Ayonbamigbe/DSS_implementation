@@ -139,7 +139,7 @@ export const SystemAuditPortal: React.FC<SystemAuditPortalProps> = ({
           {/* Architecture Pipeline Cards */}
           <div className="wizard-card">
             <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--edu-text-main)", marginBottom: "0.75rem" }}>
-              Two-Phase Lifecycle Architecture
+              Knowledge Acquisition &amp; Governance | Real-Time Candidate Assessment &amp; Recommendation
             </h2>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>

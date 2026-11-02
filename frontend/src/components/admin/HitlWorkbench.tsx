@@ -224,8 +224,7 @@ export const HitlWorkbench: React.FC<HitlWorkbenchProps> = ({
                   borderRadius: "var(--radius-full)",
                   backgroundColor: statusFilter === st ? "var(--edu-primary)" : "var(--edu-surface)",
                   color: statusFilter === st ? "#ffffff" : "var(--edu-text-muted)",
-                  borderColor: statusFilter === st ? "var(--edu-primary)" : "var(--edu-border)",
-                  border: "1px solid var(--edu-border)",
+                  border: statusFilter === st ? "1px solid var(--edu-primary)" : "1px solid var(--edu-border)",
                   cursor: "pointer",
                 }}
               >

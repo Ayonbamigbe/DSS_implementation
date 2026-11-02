@@ -143,6 +143,11 @@ export const Header: React.FC<HeaderProps> = ({
                   }
                 }}
                 title="Admin Policy Mode active"
+                style={{
+                  backgroundColor: "var(--edu-primary)",
+                  color: "#ffffff",
+                  border: "1px solid var(--edu-primary)",
+                }}
               >
                 <span>Staff: Authorized</span>
               </button>
