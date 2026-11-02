@@ -36,6 +36,9 @@ import {
 } from "@/types/admission";
 
 const getApiBase = () => {
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, "");
+  }
   if (typeof window !== "undefined") {
     return `http://${window.location.hostname}:8000/api/v1`;
   }
