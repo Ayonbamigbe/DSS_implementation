@@ -137,10 +137,10 @@ async function runLiveQA() {
   `);
   assert("Hero Title Rendered", heroHeading.includes("Qualify for Your Dream Course"), heroHeading);
 
-  // Click "Check My Eligibility" hero CTA button
+  // Click Hero CTA button
   await client.eval(`
     (() => {
-      const btn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Check My Eligibility'));
+      const btn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Candidate Self-Assessment') || b.innerText.includes('Check My Eligibility'));
       if (btn) btn.click();
     })()
   `);

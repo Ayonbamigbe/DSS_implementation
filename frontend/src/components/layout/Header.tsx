@@ -106,7 +106,7 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Right Action Bar: Theme Toggle + Admin Auth + Status */}
-        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+        <div className="header-actions">
           {/* Dark / Light Mode Toggle */}
           <button
             type="button"

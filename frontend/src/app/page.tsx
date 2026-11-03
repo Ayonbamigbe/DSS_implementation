@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -83,30 +83,39 @@ function getDefaultUtmeSubjects(prog: Programme | undefined): string[] {
   return ["English Language", "Mathematics", "Physics", "Chemistry"];
 }
 
+const emptySubscribe = () => () => {};
+
+function getThemeSnapshot(): "light" | "dark" {
+  if (typeof window === "undefined") return "light";
+  const saved = localStorage.getItem("uniadmission_theme");
+  if (saved === "light" || saved === "dark") return saved;
+  if (window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+  return "light";
+}
+
+function getAdminSnapshot(): boolean {
+  if (typeof window === "undefined") return false;
+  return localStorage.getItem("uniadmission_admin_token") === "authorized_policy_officer";
+}
+
 export default function Home() {
+  const storedTheme = useSyncExternalStore(emptySubscribe, getThemeSnapshot, () => "light" as const);
+  const storedAdmin = useSyncExternalStore(emptySubscribe, getAdminSnapshot, () => false);
+
   const [activeTab, setActiveTab] = useState<string>("home");
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    if (typeof window !== "undefined") {
-      const savedTheme = localStorage.getItem("uniadmission_theme") as "light" | "dark" | null;
-      if (savedTheme) return savedTheme;
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
-    }
-    return "light";
-  });
+  const [overrideTheme, setOverrideTheme] = useState<"light" | "dark" | null>(null);
+  const theme = overrideTheme ?? storedTheme;
 
-  const [isAdminAuthorized, setIsAdminAuthorized] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("uniadmission_admin_token") === "authorized_policy_officer";
-    }
-    return false;
-  });
+  const [overrideAdmin, setOverrideAdmin] = useState<boolean | null>(null);
+  const isAdminAuthorized = overrideAdmin ?? storedAdmin;
+  const isStaffMode = isAdminAuthorized;
 
-  const [isStaffMode, setIsStaffMode] = useState<boolean>(() => {
+  // Synchronize document theme attribute
+  useEffect(() => {
     if (typeof window !== "undefined") {
-      return localStorage.getItem("uniadmission_admin_token") === "authorized_policy_officer";
+      document.documentElement.setAttribute("data-theme", theme);
     }
-    return false;
-  });
+  }, [theme]);
 
   const [showAuthModal, setShowAuthModal] = useState<boolean>(false);
   const [showFirstTimeModal, setShowFirstTimeModal] = useState<boolean>(false);
@@ -176,16 +185,9 @@ export default function Home() {
   const [actionLoading, setActionLoading] = useState<number | null>(null);
   const [nlpFeedback, setNlpFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
-  // Synchronize document theme attribute
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      document.documentElement.setAttribute("data-theme", theme);
-    }
-  }, [theme]);
-
   const handleToggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
-    setTheme(nextTheme);
+    setOverrideTheme(nextTheme);
     if (typeof window !== "undefined") {
       document.documentElement.setAttribute("data-theme", nextTheme);
       localStorage.setItem("uniadmission_theme", nextTheme);
@@ -195,8 +197,7 @@ export default function Home() {
   const handleAuthorizeAdmin = (passcode: string): boolean => {
     // Verified institutional administration key
     if (passcode === "admin2025" || passcode === "admission-dss-admin") {
-      setIsAdminAuthorized(true);
-      setIsStaffMode(true);
+      setOverrideAdmin(true);
       if (typeof window !== "undefined") {
         localStorage.setItem("uniadmission_admin_token", "authorized_policy_officer");
       }
@@ -207,8 +208,7 @@ export default function Home() {
   };
 
   const handleLogoutAdmin = () => {
-    setIsAdminAuthorized(false);
-    setIsStaffMode(false);
+    setOverrideAdmin(false);
     if (typeof window !== "undefined") {
       localStorage.removeItem("uniadmission_admin_token");
     }
@@ -818,19 +818,12 @@ export default function Home() {
       <FirstTimeGuideModal
         isOpen={showFirstTimeModal}
         onClose={() => setShowFirstTimeModal(false)}
-        onStartWizard={() => {
-          setShowFirstTimeModal(false);
-          setActiveTab("wizard");
-          setEvalResult(null);
-          setWizardStep(1);
-        }}
-        onStartChat={() => {
-          setShowFirstTimeModal(false);
-          setActiveTab("chat");
-        }}
-        onExploreCourses={() => {
-          setShowFirstTimeModal(false);
-          setActiveTab("explore");
+        onNavigateTab={(tab) => {
+          setActiveTab(tab);
+          if (tab === "wizard") {
+            setEvalResult(null);
+            setWizardStep(1);
+          }
         }}
       />
 
