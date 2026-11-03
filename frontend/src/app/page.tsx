@@ -38,14 +38,22 @@ import {
 } from "@/types/admission";
 
 const getApiBase = () => {
-  if (process.env.BACKEND_URL) {
-    return process.env.BACKEND_URL.replace(/\/+$/, "");
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, "");
   }
   if (typeof window !== "undefined") {
+    // Automatic production routing to live Render backend
+    if (
+      window.location.hostname.includes("vercel.app") ||
+      window.location.hostname.includes("onrender.com") ||
+      window.location.hostname.includes("netlify.app")
+    ) {
+      return "https://dss-implementation.onrender.com/api/v1";
+    }
     const host = window.location.hostname === "localhost" ? "127.0.0.1" : window.location.hostname;
     return `http://${host}:8000/api/v1`;
   }
-  return "http://127.0.0.1:8000/api/v1";
+  return "https://dss-implementation.onrender.com/api/v1";
 };
 
 let messageCounter = 1;
