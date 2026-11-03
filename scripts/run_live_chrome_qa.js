@@ -227,7 +227,8 @@ async function runLiveQA() {
     (() => {
       const select = document.querySelector('#prog-select');
       if (select && select.options.length > 0) {
-        const opt = Array.from(select.options).find(o => o.text.includes('Medicine')) || select.options[0];
+        const opt = Array.from(select.options).find(o => o.value && !o.disabled && o.text.includes('Medicine')) ||
+                    Array.from(select.options).find(o => o.value && !o.disabled);
         if (opt) {
           const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, 'value').set;
           setter.call(select, opt.value);
@@ -237,7 +238,7 @@ async function runLiveQA() {
       }
     })()
   `);
-  await sleep(1200);
+  await sleep(1500);
 
   // Advance to Step 2
   await client.eval(`
@@ -276,7 +277,7 @@ async function runLiveQA() {
   // Advance to Step 4
   await client.eval(`
     (() => {
-      const btn = Array.from(document.querySelectorAll('.wizard-card button, button')).find(b => b.innerText.includes('Review & Check') || b.innerText.includes('Review'));
+      const btn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Continue to Review'));
       if (btn) btn.click();
     })()
   `);
