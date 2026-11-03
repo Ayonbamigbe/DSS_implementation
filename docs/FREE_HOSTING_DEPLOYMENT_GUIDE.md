@@ -77,7 +77,7 @@ Vercel is built specifically for Next.js and provides zero-config deployments, a
    - **Framework Preset**: `Next.js`
    - **Root Directory**: Click **Edit** and choose `frontend`
 5. In **Environment Variables**, add:
-   - **Key**: `NEXT_PUBLIC_API_URL`
+   - **Key**: `BACKEND_URL`
    - **Value**: `https://admission-dss-api.onrender.com/api/v1` *(replace with your Render backend URL)*
 6. Click **Deploy**.
 

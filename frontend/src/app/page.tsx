@@ -38,8 +38,8 @@ import {
 } from "@/types/admission";
 
 const getApiBase = () => {
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, "");
+  if (process.env.BACKEND_URL) {
+    return process.env.BACKEND_URL.replace(/\/+$/, "");
   }
   if (typeof window !== "undefined") {
     const host = window.location.hostname === "localhost" ? "127.0.0.1" : window.location.hostname;
