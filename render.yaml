@@ -8,5 +8,5 @@ services:
       - key: PYTHON_VERSION
         value: 3.10.8
       - key: DATABASE_URL
-        value: sqlite:///./admission_dss.db
+        value: postgres://avnadmin:AVNS_fkTbNqm8rQH-a0wS_qb@pg-1e9beb75-ayox2012-52a3.g.aivencloud.com:19203/defaultdb?sslmode=require
 
