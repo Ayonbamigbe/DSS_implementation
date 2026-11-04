@@ -11,21 +11,34 @@ Base.metadata.create_all(bind=engine)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Ensures database has essential institutional data upon initial cloud deployment."""
-    from backend.app.db.session import SessionLocal
-    from backend.app.models import Institution
-    db = SessionLocal()
+    """Ensures server binds port immediately, while ensuring data exists in background."""
+    import asyncio
+
+    def background_data_check():
+        from backend.app.db.session import SessionLocal
+        from backend.app.models import Institution
+        db = SessionLocal()
+        try:
+            inst_count = db.query(Institution).count()
+            if inst_count == 0:
+                print("[CLOUD-INIT] Empty database detected. Auto-seeding 233 universities & 2,123 programmes...")
+                from scripts.national_university_extraction import run_national_extraction_pipeline
+                run_national_extraction_pipeline()
+                print("[CLOUD-INIT] Auto-seeding complete.")
+            else:
+                print(f"[CLOUD-INIT] Database active with {inst_count} verified universities.")
+        except Exception as e:
+            print(f"[CLOUD-INIT] Database check note: {e}")
+        finally:
+            db.close()
+
+    # Yield immediately so Uvicorn opens the port in <200ms and Render passes port scanning
     try:
-        inst_count = db.query(Institution).count()
-        if inst_count == 0:
-            print("[CLOUD-INIT] Empty database detected. Auto-seeding 233 universities & 2,123 programmes...")
-            from scripts.national_university_extraction import run_national_extraction_pipeline
-            run_national_extraction_pipeline()
-            print("[CLOUD-INIT] Auto-seeding complete.")
+        loop = asyncio.get_running_loop()
+        loop.run_in_executor(None, background_data_check)
     except Exception as e:
-        print(f"[CLOUD-INIT] Database check note: {e}")
-    finally:
-        db.close()
+        print(f"[STARTUP] Non-blocking init note: {e}")
+
     yield
 
 

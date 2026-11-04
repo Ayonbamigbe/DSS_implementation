@@ -50,3 +50,4 @@ frontend/out/
 # Database
 *.db
 *.sqlite3
+!admission_dss.db
