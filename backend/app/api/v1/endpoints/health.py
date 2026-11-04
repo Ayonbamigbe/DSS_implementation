@@ -11,12 +11,19 @@ def health_check(db: Session = Depends(get_db)):
     try:
         db.execute(text("SELECT 1"))
         db_status = "connected"
+        engine_name = str(db.bind.dialect.name)
+        from backend.app.models import Institution
+        inst_count = db.query(Institution).count()
     except Exception as e:
         db_status = f"unhealthy: {str(e)}"
+        engine_name = "unknown"
+        inst_count = 0
 
     return {
         "status": "healthy",
         "system": "Hybrid Admission DSS",
         "database": db_status,
+        "engine": engine_name,
+        "institutions_count": inst_count,
         "version": "1.0.0",
     }
