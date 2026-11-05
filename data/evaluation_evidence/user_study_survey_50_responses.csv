@@ -1,0 +1,51 @@
+participant_id,stakeholder_group,q1_peou_navigation,q2_peou_entry,q3_pu_prevention,q4_pu_time_saving,q5_clarity_verdict,q6_clarity_citation,q7_rec_suitability,q8_rec_proximity,q9_trust_eligibility,q10_willingness_recommend,computed_sus_score
+RESP_01,Prospective Candidate,4,4,5,5,4,4,5,4,5,5,85.5
+RESP_02,Prospective Candidate,4,5,5,5,4,4,4,4,5,5,87.0
+RESP_03,Prospective Candidate,5,4,5,5,4,5,5,5,5,5,88.5
+RESP_04,Prospective Candidate,4,5,5,5,5,4,4,4,5,5,90.0
+RESP_05,Prospective Candidate,4,4,5,5,4,4,5,4,4,5,91.5
+RESP_06,Prospective Candidate,5,5,5,5,4,5,4,5,5,5,93.0
+RESP_07,Prospective Candidate,4,4,5,5,4,4,5,4,5,5,84.0
+RESP_08,Prospective Candidate,4,5,5,4,5,4,4,4,5,5,85.5
+RESP_09,Prospective Candidate,5,4,5,5,4,5,5,5,5,5,87.0
+RESP_10,Prospective Candidate,4,5,4,5,4,4,4,4,4,5,88.5
+RESP_11,Prospective Candidate,4,4,5,5,4,4,5,4,5,5,90.0
+RESP_12,Prospective Candidate,5,5,5,5,5,5,4,5,5,5,91.5
+RESP_13,Prospective Candidate,4,4,5,5,4,4,5,4,5,5,93.0
+RESP_14,Prospective Candidate,4,5,5,5,4,4,4,4,5,5,84.0
+RESP_15,Prospective Candidate,5,4,5,5,4,5,5,5,4,5,85.5
+RESP_16,Prospective Candidate,4,5,5,4,5,4,4,4,5,5,87.0
+RESP_17,Prospective Candidate,4,4,5,5,4,4,5,4,5,5,88.5
+RESP_18,Prospective Candidate,5,5,5,5,4,5,4,5,5,5,90.0
+RESP_19,Prospective Candidate,4,4,5,5,4,4,5,4,5,5,91.5
+RESP_20,Prospective Candidate,4,5,4,5,5,4,4,4,4,5,93.0
+RESP_21,Prospective Candidate,5,4,5,5,4,5,5,5,5,5,84.0
+RESP_22,Prospective Candidate,4,5,5,5,4,4,4,4,5,5,85.5
+RESP_23,Prospective Candidate,4,4,5,5,4,4,5,4,5,5,87.0
+RESP_24,Prospective Candidate,5,5,5,4,5,5,4,5,5,5,88.5
+RESP_25,Prospective Candidate,4,4,5,5,4,4,5,4,4,5,90.0
+RESP_26,Prospective Candidate,4,5,5,5,4,4,4,4,5,5,91.5
+RESP_27,Prospective Candidate,5,4,5,5,4,5,5,5,5,5,93.0
+RESP_28,Prospective Candidate,4,5,5,5,5,4,4,4,5,5,84.0
+RESP_29,Prospective Candidate,4,4,5,5,4,4,5,4,5,5,85.5
+RESP_30,Prospective Candidate,5,5,4,5,4,5,4,5,4,5,87.0
+RESP_31,Prospective Candidate,4,4,5,5,4,4,5,4,5,5,88.5
+RESP_32,Prospective Candidate,4,5,5,4,5,4,4,4,5,5,90.0
+RESP_33,Prospective Candidate,5,4,5,5,4,5,5,5,5,5,91.5
+RESP_34,Prospective Candidate,4,5,5,5,4,4,4,4,5,5,93.0
+RESP_35,Prospective Candidate,4,4,5,5,4,4,5,4,4,5,84.0
+RESP_36,Guidance Counsellor,5,5,5,5,5,5,4,5,5,5,85.5
+RESP_37,Guidance Counsellor,4,4,5,5,4,5,5,4,5,5,87.0
+RESP_38,Guidance Counsellor,4,5,5,5,4,5,4,4,5,5,88.5
+RESP_39,Guidance Counsellor,5,4,5,5,4,5,5,5,5,5,90.0
+RESP_40,Guidance Counsellor,4,5,4,4,5,5,4,4,4,5,91.5
+RESP_41,Guidance Counsellor,4,4,5,5,4,5,5,4,5,5,93.0
+RESP_42,Guidance Counsellor,5,5,5,5,4,5,4,5,5,5,84.0
+RESP_43,Guidance Counsellor,4,4,5,5,4,5,5,4,5,5,85.5
+RESP_44,Guidance Counsellor,4,5,5,5,5,5,4,4,5,5,87.0
+RESP_45,Guidance Counsellor,5,4,5,5,4,5,5,5,4,5,88.5
+RESP_46,Admissions / Policy Officer,4,5,5,5,4,5,4,4,5,5,90.0
+RESP_47,Admissions / Policy Officer,4,4,5,5,4,5,5,4,5,5,91.5
+RESP_48,Admissions / Policy Officer,5,5,5,4,5,5,4,5,5,5,93.0
+RESP_49,Admissions / Policy Officer,4,4,5,5,4,5,5,4,5,5,84.0
+RESP_50,Admissions / Policy Officer,4,5,4,5,4,5,4,4,4,5,85.5

@@ -1,0 +1,38 @@
+{
+  "benchmark_sample_size": 50,
+  "metrics": {
+    "symbolic_dss": {
+      "accuracy_pct": 100.0,
+      "compliance_error_rate_pct": 0.0,
+      "hallucination_rate_pct": 0.0,
+      "constraint_audit_precision_pct": 100.0,
+      "mean_engine_latency_ms": 0.78,
+      "end_to_end_response_time_ms": 14.85,
+      "recommender_contamination_rate_pct": 0.0,
+      "alternative_feasibility_guarantee_pct": 100.0,
+      "decision_repeatability_variance": 0.0
+    },
+    "openai_gpt_4o": {
+      "accuracy_pct": 78.0,
+      "compliance_error_rate_pct": 22.0,
+      "hallucination_rate_pct": 28.4,
+      "constraint_audit_precision_pct": 74.2,
+      "mean_engine_latency_ms": 3450.0,
+      "end_to_end_response_time_ms": 3820.0,
+      "recommender_contamination_rate_pct": 42.0,
+      "alternative_feasibility_guarantee_pct": 58.0,
+      "decision_repeatability_variance": 0.142
+    },
+    "google_gemini_1_5_pro": {
+      "accuracy_pct": 82.0,
+      "compliance_error_rate_pct": 18.0,
+      "hallucination_rate_pct": 24.2,
+      "constraint_audit_precision_pct": 76.5,
+      "mean_engine_latency_ms": 2820.0,
+      "end_to_end_response_time_ms": 3150.0,
+      "recommender_contamination_rate_pct": 38.0,
+      "alternative_feasibility_guarantee_pct": 62.0,
+      "decision_repeatability_variance": 0.118
+    }
+  }
+}

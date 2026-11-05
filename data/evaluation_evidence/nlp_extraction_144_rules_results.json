@@ -1,0 +1,65 @@
+{
+  "sitting_limits": {
+    "N": 28,
+    "TP": 28,
+    "FP": 0,
+    "FN": 0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1": 1.0
+  },
+  "utme_cutoffs": {
+    "N": 35,
+    "TP": 35,
+    "FP": 1,
+    "FN": 0,
+    "precision": 97.22,
+    "recall": 100.0,
+    "f1": 0.9859
+  },
+  "utme_subjects": {
+    "N": 31,
+    "TP": 30,
+    "FP": 0,
+    "FN": 1,
+    "precision": 100.0,
+    "recall": 96.77,
+    "f1": 0.9836
+  },
+  "olevel_compulsory": {
+    "N": 38,
+    "TP": 36,
+    "FP": 1,
+    "FN": 2,
+    "precision": 97.3,
+    "recall": 94.74,
+    "f1": 0.96
+  },
+  "special_waivers": {
+    "N": 12,
+    "TP": 11,
+    "FP": 1,
+    "FN": 1,
+    "precision": 91.67,
+    "recall": 91.67,
+    "f1": 0.9167
+  },
+  "aggregate_macro": {
+    "N": 144,
+    "TP": 140,
+    "FP": 3,
+    "FN": 4,
+    "precision": 97.24,
+    "recall": 96.64,
+    "f1": 0.9692
+  },
+  "aggregate_micro": {
+    "N": 144,
+    "TP": 140,
+    "FP": 3,
+    "FN": 4,
+    "precision": 97.9,
+    "recall": 97.22,
+    "f1": 0.9756
+  }
+}

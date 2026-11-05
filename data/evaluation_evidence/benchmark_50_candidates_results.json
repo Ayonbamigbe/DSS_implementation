@@ -1,0 +1,1360 @@
+{
+  "generated_at": "2026-11-04T19:30:46.652430",
+  "total_cases": 50,
+  "accuracy": 100.0,
+  "mean_engine_latency_ms": 0.059,
+  "recommender_discipline_contaminations": 0,
+  "recommender_feasibility_rate_pct": 100.0,
+  "cases": [
+    {
+      "case_id": "G1_ELIG_01",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 295,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.073,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_02",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 295,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.053,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_03",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 295,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.047,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_04",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 245,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.055,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_05",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 245,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.079,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_06",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 245,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.051,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_07",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 245,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.065,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_08",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 255,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.062,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_09",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 255,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.062,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_10",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 255,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.052,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_11",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 255,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.049,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_12",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Law",
+      "institution": "University of Ibadan",
+      "utme_score": 285,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.052,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_13",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Law",
+      "institution": "University of Ibadan",
+      "utme_score": 285,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.048,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_14",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Law",
+      "institution": "University of Ibadan",
+      "utme_score": 285,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.057,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G1_ELIG_15",
+      "group": "Group 1: Clean Eligible Cases",
+      "programme": "Law",
+      "institution": "University of Ibadan",
+      "utme_score": 285,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.051,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G2_CUTOFF_01",
+      "group": "Group 2: Boundary & Cut-off Failures",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 218,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.049,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 70.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 70.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Redeemer's University",
+          "match_score": 70.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Landmark University",
+          "match_score": 70.0,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G2_CUTOFF_02",
+      "group": "Group 2: Boundary & Cut-off Failures",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 220,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.057,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G2_CUTOFF_03",
+      "group": "Group 2: Boundary & Cut-off Failures",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 218,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.047,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 70.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 70.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Redeemer's University",
+          "match_score": 70.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Landmark University",
+          "match_score": 70.0,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G2_CUTOFF_04",
+      "group": "Group 2: Boundary & Cut-off Failures",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 220,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.056,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G2_CUTOFF_05",
+      "group": "Group 2: Boundary & Cut-off Failures",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 218,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.06,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 70.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 70.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Redeemer's University",
+          "match_score": 70.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Landmark University",
+          "match_score": 70.0,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G2_CUTOFF_06",
+      "group": "Group 2: Boundary & Cut-off Failures",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 240,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.07,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G2_CUTOFF_07",
+      "group": "Group 2: Boundary & Cut-off Failures",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 237,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.06,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 72.3,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "African University of Science and Technology",
+          "match_score": 72.3,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Hillside University of Science and Technology",
+          "match_score": 72.3,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Mechanical Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 71.0,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G2_CUTOFF_08",
+      "group": "Group 2: Boundary & Cut-off Failures",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 240,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.062,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G2_CUTOFF_09",
+      "group": "Group 2: Boundary & Cut-off Failures",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 237,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.048,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 72.3,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "African University of Science and Technology",
+          "match_score": 72.3,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Hillside University of Science and Technology",
+          "match_score": 72.3,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Mechanical Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 71.0,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G2_CUTOFF_10",
+      "group": "Group 2: Boundary & Cut-off Failures",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 240,
+      "sittings": 1,
+      "expected_verdict": "ELIGIBLE",
+      "system_verdict": "ELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.055,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G3_SITTINGS_01",
+      "group": "Group 3: Sitting Restriction Violations",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 315,
+      "sittings": 2,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.057,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Agricultural Economics",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Computer Science",
+          "institution_name": "University of Ibadan",
+          "match_score": 82.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G3_SITTINGS_02",
+      "group": "Group 3: Sitting Restriction Violations",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 315,
+      "sittings": 2,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.103,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Agricultural Economics",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Computer Science",
+          "institution_name": "University of Ibadan",
+          "match_score": 82.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G3_SITTINGS_03",
+      "group": "Group 3: Sitting Restriction Violations",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 315,
+      "sittings": 2,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.066,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Agricultural Economics",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Computer Science",
+          "institution_name": "University of Ibadan",
+          "match_score": 82.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G3_SITTINGS_04",
+      "group": "Group 3: Sitting Restriction Violations",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 315,
+      "sittings": 2,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.054,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Agricultural Economics",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Computer Science",
+          "institution_name": "University of Ibadan",
+          "match_score": 82.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G3_SITTINGS_05",
+      "group": "Group 3: Sitting Restriction Violations",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 315,
+      "sittings": 2,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.062,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Agricultural Economics",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Computer Science",
+          "institution_name": "University of Ibadan",
+          "match_score": 82.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G3_SITTINGS_06",
+      "group": "Group 3: Sitting Restriction Violations",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 315,
+      "sittings": 2,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.057,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Agricultural Economics",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Computer Science",
+          "institution_name": "University of Ibadan",
+          "match_score": 82.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G3_SITTINGS_07",
+      "group": "Group 3: Sitting Restriction Violations",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 315,
+      "sittings": 2,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.073,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Agricultural Economics",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Computer Science",
+          "institution_name": "University of Ibadan",
+          "match_score": 82.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G3_SITTINGS_08",
+      "group": "Group 3: Sitting Restriction Violations",
+      "programme": "Medicine and Surgery",
+      "institution": "University of Ibadan",
+      "utme_score": 315,
+      "sittings": 2,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.063,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Agricultural Economics",
+          "institution_name": "University of Ibadan",
+          "match_score": 83.8,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Computer Science",
+          "institution_name": "University of Ibadan",
+          "match_score": 82.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G4_UTME_COMB_01",
+      "group": "Group 4: UTME Subject Mismatches",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 280,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.059,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "African University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Hillside University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Mechanical Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 81.8,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G4_UTME_COMB_02",
+      "group": "Group 4: UTME Subject Mismatches",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 280,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.058,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "African University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Hillside University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Mechanical Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 81.8,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G4_UTME_COMB_03",
+      "group": "Group 4: UTME Subject Mismatches",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 280,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.058,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "African University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Hillside University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Mechanical Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 81.8,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G4_UTME_COMB_04",
+      "group": "Group 4: UTME Subject Mismatches",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 280,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.063,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "African University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Hillside University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Mechanical Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 81.8,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G4_UTME_COMB_05",
+      "group": "Group 4: UTME Subject Mismatches",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 280,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.058,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "African University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Hillside University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Mechanical Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 81.8,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G4_UTME_COMB_06",
+      "group": "Group 4: UTME Subject Mismatches",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 280,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.055,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "African University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Hillside University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Mechanical Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 81.8,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G4_UTME_COMB_07",
+      "group": "Group 4: UTME Subject Mismatches",
+      "programme": "Mechanical Engineering",
+      "institution": "University of Ibadan",
+      "utme_score": 280,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.065,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "African University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Civil Engineering",
+          "institution_name": "Hillside University of Science and Technology",
+          "match_score": 83.0,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Mechanical Engineering",
+          "institution_name": "Bells University of Technology",
+          "match_score": 81.8,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G5_OLEVEL_FAIL_01",
+      "group": "Group 5: O-Level Credit Deficiencies",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 260,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.066,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Redeemer's University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Landmark University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G5_OLEVEL_FAIL_02",
+      "group": "Group 5: O-Level Credit Deficiencies",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 260,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.061,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Redeemer's University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Landmark University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G5_OLEVEL_FAIL_03",
+      "group": "Group 5: O-Level Credit Deficiencies",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 260,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.071,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Redeemer's University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Landmark University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G5_OLEVEL_FAIL_04",
+      "group": "Group 5: O-Level Credit Deficiencies",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 260,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.059,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Redeemer's University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Landmark University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G5_OLEVEL_FAIL_05",
+      "group": "Group 5: O-Level Credit Deficiencies",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 260,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.091,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Redeemer's University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Landmark University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G5_OLEVEL_FAIL_06",
+      "group": "Group 5: O-Level Credit Deficiencies",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": 260,
+      "sittings": 1,
+      "expected_verdict": "INELIGIBLE",
+      "system_verdict": "INELIGIBLE",
+      "verdict_match": true,
+      "latency_ms": 0.056,
+      "traces_count": 4,
+      "recommendations": [
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Microbiology",
+          "institution_name": "University of Ibadan",
+          "match_score": 81.2,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Redeemer's University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        },
+        {
+          "programme_name": "Biochemistry",
+          "institution_name": "Landmark University",
+          "match_score": 80.5,
+          "cluster": "science_tech"
+        }
+      ]
+    },
+    {
+      "case_id": "G6_INDETERMINATE_01",
+      "group": "Group 6: Incomplete / Indeterminate Cases",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": null,
+      "sittings": 1,
+      "expected_verdict": "INDETERMINATE",
+      "system_verdict": "INDETERMINATE",
+      "verdict_match": true,
+      "latency_ms": 0.059,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G6_INDETERMINATE_02",
+      "group": "Group 6: Incomplete / Indeterminate Cases",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": null,
+      "sittings": 1,
+      "expected_verdict": "INDETERMINATE",
+      "system_verdict": "INDETERMINATE",
+      "verdict_match": true,
+      "latency_ms": 0.047,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G6_INDETERMINATE_03",
+      "group": "Group 6: Incomplete / Indeterminate Cases",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": null,
+      "sittings": 1,
+      "expected_verdict": "INDETERMINATE",
+      "system_verdict": "INDETERMINATE",
+      "verdict_match": true,
+      "latency_ms": 0.046,
+      "traces_count": 4,
+      "recommendations": []
+    },
+    {
+      "case_id": "G6_INDETERMINATE_04",
+      "group": "Group 6: Incomplete / Indeterminate Cases",
+      "programme": "Computer Science",
+      "institution": "University of Ibadan",
+      "utme_score": null,
+      "sittings": 1,
+      "expected_verdict": "INDETERMINATE",
+      "system_verdict": "INDETERMINATE",
+      "verdict_match": true,
+      "latency_ms": 0.043,
+      "traces_count": 4,
+      "recommendations": []
+    }
+  ]
+}
