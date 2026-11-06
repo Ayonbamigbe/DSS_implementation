@@ -136,3 +136,4 @@ With all security vulnerabilities resolved, database safety fail-safes active, a
 The system is now prepared to proceed to Phase 3:
 - **EXP-01:** Policy Information Extraction, Normalisation, and Transformer Evaluation against the 50-passage verified gold-standard corpus.
 - **EXP-02:** Eligibility Evaluation Accuracy, Consistency, and Trace Performance across candidate benchmark profiles.
+
