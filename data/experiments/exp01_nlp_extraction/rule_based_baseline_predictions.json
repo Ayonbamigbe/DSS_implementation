@@ -93,13 +93,13 @@
   "rule_extraction_metrics": {
     "total_reference_rules": 147,
     "total_predicted_rules": 188,
-    "strict_exact_matches": 117,
-    "partial_matches": 137,
-    "strict_exact_match_accuracy": 0.7959,
-    "partial_rule_accuracy": 0.932,
-    "rule_precision": 0.6223,
-    "rule_recall": 0.7959,
-    "rule_f1_score": 0.6985
+    "strict_exact_matches": 102,
+    "partial_matches": 129,
+    "strict_exact_match_accuracy": 0.6939,
+    "partial_rule_accuracy": 0.8776,
+    "rule_precision": 0.5426,
+    "rule_recall": 0.6939,
+    "rule_f1_score": 0.609
   },
   "predictions": [
     {
@@ -111,7 +111,7 @@
       "predicted_entity_count": 17,
       "reference_rule_count": 4,
       "predicted_rule_count": 3,
-      "rule_exact_matches": 3,
+      "rule_exact_matches": 2,
       "predicted_entities": [
         {
           "start_char": 33,
@@ -271,7 +271,7 @@
       "predicted_entity_count": 12,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 4,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 5,
@@ -410,7 +410,7 @@
       "predicted_entity_count": 15,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 4,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 31,
@@ -688,7 +688,7 @@
       "predicted_entity_count": 15,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 4,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 5,
@@ -845,7 +845,7 @@
       "predicted_entity_count": 14,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 4,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 0,
@@ -1382,7 +1382,7 @@
       "predicted_entity_count": 14,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 4,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 16,
@@ -1686,7 +1686,7 @@
       "predicted_entity_count": 14,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 4,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 0,
@@ -1837,7 +1837,7 @@
       "predicted_entity_count": 14,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 4,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 8,
@@ -2777,7 +2777,7 @@
       "predicted_entity_count": 14,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 4,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 24,
@@ -2928,7 +2928,7 @@
       "predicted_entity_count": 15,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 4,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 0,
@@ -3623,7 +3623,7 @@
       "predicted_entity_count": 15,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 3,
+      "rule_exact_matches": 2,
       "predicted_entities": [
         {
           "start_char": 8,
@@ -3905,7 +3905,7 @@
       "predicted_entity_count": 11,
       "reference_rule_count": 4,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 4,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 15,
@@ -4036,7 +4036,7 @@
       "predicted_entity_count": 11,
       "reference_rule_count": 3,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 3,
+      "rule_exact_matches": 2,
       "predicted_entities": [
         {
           "start_char": 0,
@@ -5238,7 +5238,7 @@
       "predicted_entity_count": 15,
       "reference_rule_count": 2,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 1,
+      "rule_exact_matches": 0,
       "predicted_entities": [
         {
           "start_char": 0,
@@ -5921,7 +5921,7 @@
       "predicted_entity_count": 14,
       "reference_rule_count": 1,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 1,
+      "rule_exact_matches": 0,
       "predicted_entities": [
         {
           "start_char": 0,

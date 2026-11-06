@@ -6,26 +6,26 @@
   "partitions": {
     "scheme_a_document_grouped": {
       "description": "Zero inter-split document overlap test partition.",
-      "test_passage_count": 12,
-      "test_rule_count": 35,
+      "test_passage_count": 13,
+      "test_rule_count": 38,
       "systems": [
         {
           "system_name": "Rule-Based Baseline (PolicyExtractor)",
-          "elapsed_seconds": 0.007,
-          "latency_per_passage_ms": 0.55,
+          "elapsed_seconds": 0.008,
+          "latency_per_passage_ms": 0.61,
           "entity_metrics": {
             "micro": {
-              "tp": 120,
-              "fp": 8,
-              "fn": 9,
-              "precision": 0.9375,
-              "recall": 0.9302,
-              "f1_score": 0.9339
+              "tp": 127,
+              "fp": 14,
+              "fn": 15,
+              "precision": 0.9007,
+              "recall": 0.8944,
+              "f1_score": 0.8975
             },
             "macro": {
               "precision": 0.625,
-              "recall": 0.6004,
-              "f1_score": 0.6121
+              "recall": 0.5944,
+              "f1_score": 0.6086
             },
             "per_category": {
               "INSTITUTION": {
@@ -38,22 +38,22 @@
               },
               "PROGRAMME": {
                 "tp": 0,
-                "fp": 8,
+                "fp": 14,
                 "fn": 0,
                 "precision": 0.0,
                 "recall": 0.0,
                 "f1_score": 0.0
               },
               "SUBJECT": {
-                "tp": 75,
+                "tp": 77,
                 "fp": 0,
-                "fn": 8,
+                "fn": 14,
                 "precision": 1.0,
-                "recall": 0.9036,
-                "f1_score": 0.9494
+                "recall": 0.8462,
+                "f1_score": 0.9167
               },
               "GRADE": {
-                "tp": 11,
+                "tp": 12,
                 "fp": 0,
                 "fn": 0,
                 "precision": 1.0,
@@ -61,15 +61,15 @@
                 "f1_score": 1.0
               },
               "SCORE_THRESHOLD": {
-                "tp": 9,
+                "tp": 10,
                 "fp": 0,
                 "fn": 1,
                 "precision": 1.0,
-                "recall": 0.9,
-                "f1_score": 0.9474
+                "recall": 0.9091,
+                "f1_score": 0.9524
               },
               "SITTING_LIMIT": {
-                "tp": 11,
+                "tp": 12,
                 "fp": 0,
                 "fn": 0,
                 "precision": 1.0,
@@ -77,7 +77,7 @@
                 "f1_score": 1.0
               },
               "QUALIFICATION_TYPE": {
-                "tp": 14,
+                "tp": 16,
                 "fp": 0,
                 "fn": 0,
                 "precision": 1.0,
@@ -95,18 +95,18 @@
             }
           },
           "rule_metrics": {
-            "total_reference_rules": 35,
-            "total_predicted_rules": 41,
-            "strict_exact_matches": 27,
-            "strict_precision": 0.6585,
-            "strict_recall": 0.7714,
-            "strict_f1": 0.7105,
-            "strict_accuracy": 0.7714,
-            "partial_matches": 32,
-            "partial_precision": 0.7805,
-            "partial_recall": 0.9143,
-            "partial_f1": 0.8421,
-            "partial_accuracy": 0.9143
+            "total_reference_rules": 38,
+            "total_predicted_rules": 45,
+            "strict_exact_matches": 26,
+            "strict_precision": 0.5778,
+            "strict_recall": 0.6842,
+            "strict_f1": 0.6265,
+            "strict_accuracy": 0.6842,
+            "partial_matches": 34,
+            "partial_precision": 0.7556,
+            "partial_recall": 0.8947,
+            "partial_f1": 0.8193,
+            "partial_accuracy": 0.8947
           },
           "institution_breakdown": {
             "Obafemi Awolowo University": {
@@ -115,20 +115,9 @@
               "entity_micro_f1": 0.9608,
               "ref_rules": 13,
               "pred_rules": 16,
-              "strict_exact_matches": 13,
-              "strict_accuracy": 1.0,
+              "strict_exact_matches": 10,
+              "strict_accuracy": 0.7692,
               "partial_exact_matches": 13,
-              "partial_accuracy": 1.0
-            },
-            "Covenant University": {
-              "passage_count": 3,
-              "ref_entities": 26,
-              "entity_micro_f1": 0.8462,
-              "ref_rules": 7,
-              "pred_rules": 11,
-              "strict_exact_matches": 6,
-              "strict_accuracy": 0.8571,
-              "partial_exact_matches": 7,
               "partial_accuracy": 1.0
             },
             "JAMB National Benchmark": {
@@ -137,10 +126,21 @@
               "entity_micro_f1": 0.9515,
               "ref_rules": 15,
               "pred_rules": 14,
-              "strict_exact_matches": 8,
-              "strict_accuracy": 0.5333,
-              "partial_exact_matches": 12,
-              "partial_accuracy": 0.8
+              "strict_exact_matches": 7,
+              "strict_accuracy": 0.4667,
+              "partial_exact_matches": 11,
+              "partial_accuracy": 0.7333
+            },
+            "Covenant University": {
+              "passage_count": 4,
+              "ref_entities": 39,
+              "entity_micro_f1": 0.7436,
+              "ref_rules": 10,
+              "pred_rules": 15,
+              "strict_exact_matches": 9,
+              "strict_accuracy": 0.9,
+              "partial_exact_matches": 10,
+              "partial_accuracy": 1.0
             }
           },
           "per_passage_summary": [
@@ -155,13 +155,13 @@
               "entity_fn": 0,
               "ref_rule_count": 4,
               "pred_rule_count": 4,
-              "strict_exact_matches": 4,
+              "strict_exact_matches": 3,
               "partial_matches": 4
             },
             {
-              "example_id": "EX_020",
-              "institution": "Obafemi Awolowo University",
-              "programme": "Computer Engineering",
+              "example_id": "EX_006",
+              "institution": "JAMB National Benchmark",
+              "programme": "Physiology",
               "ref_entity_count": 14,
               "pred_entity_count": 14,
               "entity_tp": 14,
@@ -169,36 +169,8 @@
               "entity_fn": 0,
               "ref_rule_count": 4,
               "pred_rule_count": 4,
-              "strict_exact_matches": 4,
+              "strict_exact_matches": 3,
               "partial_matches": 4
-            },
-            {
-              "example_id": "EX_028",
-              "institution": "Obafemi Awolowo University",
-              "programme": "Law (LL.B)",
-              "ref_entity_count": 11,
-              "pred_entity_count": 11,
-              "entity_tp": 11,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 4,
-              "pred_rule_count": 4,
-              "strict_exact_matches": 4,
-              "partial_matches": 4
-            },
-            {
-              "example_id": "EX_042",
-              "institution": "Obafemi Awolowo University",
-              "programme": "Demography and Social Statistics",
-              "ref_entity_count": 11,
-              "pred_entity_count": 11,
-              "entity_tp": 9,
-              "entity_fp": 2,
-              "entity_fn": 2,
-              "ref_rule_count": 1,
-              "pred_rule_count": 4,
-              "strict_exact_matches": 1,
-              "partial_matches": 1
             },
             {
               "example_id": "EX_017",
@@ -213,6 +185,34 @@
               "pred_rule_count": 4,
               "strict_exact_matches": 2,
               "partial_matches": 3
+            },
+            {
+              "example_id": "EX_018",
+              "institution": "JAMB National Benchmark",
+              "programme": "Agricultural Engineering",
+              "ref_entity_count": 13,
+              "pred_entity_count": 13,
+              "entity_tp": 13,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 4,
+              "pred_rule_count": 3,
+              "strict_exact_matches": 1,
+              "partial_matches": 3
+            },
+            {
+              "example_id": "EX_020",
+              "institution": "Obafemi Awolowo University",
+              "programme": "Computer Engineering",
+              "ref_entity_count": 14,
+              "pred_entity_count": 14,
+              "entity_tp": 14,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 4,
+              "pred_rule_count": 4,
+              "strict_exact_matches": 3,
+              "partial_matches": 4
             },
             {
               "example_id": "EX_023",
@@ -229,48 +229,6 @@
               "partial_matches": 3
             },
             {
-              "example_id": "EX_048",
-              "institution": "Covenant University",
-              "programme": "Economics",
-              "ref_entity_count": 10,
-              "pred_entity_count": 10,
-              "entity_tp": 8,
-              "entity_fp": 2,
-              "entity_fn": 2,
-              "ref_rule_count": 1,
-              "pred_rule_count": 4,
-              "strict_exact_matches": 1,
-              "partial_matches": 1
-            },
-            {
-              "example_id": "EX_006",
-              "institution": "JAMB National Benchmark",
-              "programme": "Physiology",
-              "ref_entity_count": 14,
-              "pred_entity_count": 14,
-              "entity_tp": 14,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 4,
-              "pred_rule_count": 4,
-              "strict_exact_matches": 4,
-              "partial_matches": 4
-            },
-            {
-              "example_id": "EX_018",
-              "institution": "JAMB National Benchmark",
-              "programme": "Agricultural Engineering",
-              "ref_entity_count": 13,
-              "pred_entity_count": 13,
-              "entity_tp": 13,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 4,
-              "pred_rule_count": 3,
-              "strict_exact_matches": 1,
-              "partial_matches": 3
-            },
-            {
               "example_id": "EX_024",
               "institution": "JAMB National Benchmark",
               "programme": "Cyber Security",
@@ -282,7 +240,35 @@
               "ref_rule_count": 4,
               "pred_rule_count": 4,
               "strict_exact_matches": 2,
+              "partial_matches": 3
+            },
+            {
+              "example_id": "EX_028",
+              "institution": "Obafemi Awolowo University",
+              "programme": "Law (LL.B)",
+              "ref_entity_count": 11,
+              "pred_entity_count": 11,
+              "entity_tp": 11,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 4,
+              "pred_rule_count": 4,
+              "strict_exact_matches": 3,
               "partial_matches": 4
+            },
+            {
+              "example_id": "EX_033",
+              "institution": "Covenant University",
+              "programme": "Accounting",
+              "ref_entity_count": 13,
+              "pred_entity_count": 13,
+              "entity_tp": 7,
+              "entity_fp": 6,
+              "entity_fn": 6,
+              "ref_rule_count": 3,
+              "pred_rule_count": 4,
+              "strict_exact_matches": 3,
+              "partial_matches": 3
             },
             {
               "example_id": "EX_036",
@@ -299,6 +285,20 @@
               "partial_matches": 1
             },
             {
+              "example_id": "EX_042",
+              "institution": "Obafemi Awolowo University",
+              "programme": "Demography and Social Statistics",
+              "ref_entity_count": 11,
+              "pred_entity_count": 11,
+              "entity_tp": 9,
+              "entity_fp": 2,
+              "entity_fn": 2,
+              "ref_rule_count": 1,
+              "pred_rule_count": 4,
+              "strict_exact_matches": 1,
+              "partial_matches": 1
+            },
+            {
               "example_id": "EX_046",
               "institution": "JAMB National Benchmark",
               "programme": "Agriculture (General)",
@@ -311,26 +311,40 @@
               "pred_rule_count": 2,
               "strict_exact_matches": 0,
               "partial_matches": 0
+            },
+            {
+              "example_id": "EX_048",
+              "institution": "Covenant University",
+              "programme": "Economics",
+              "ref_entity_count": 10,
+              "pred_entity_count": 10,
+              "entity_tp": 8,
+              "entity_fp": 2,
+              "entity_fn": 2,
+              "ref_rule_count": 1,
+              "pred_rule_count": 4,
+              "strict_exact_matches": 1,
+              "partial_matches": 1
             }
           ]
         },
         {
           "system_name": "Transformer Pipeline (Fine-Tuned DistilBERT)",
-          "elapsed_seconds": 0.928,
-          "latency_per_passage_ms": 77.35,
+          "elapsed_seconds": 0.955,
+          "latency_per_passage_ms": 73.43,
           "entity_metrics": {
             "micro": {
-              "tp": 128,
+              "tp": 141,
               "fp": 7,
               "fn": 1,
-              "precision": 0.9481,
-              "recall": 0.9922,
-              "f1_score": 0.9697
+              "precision": 0.9527,
+              "recall": 0.993,
+              "f1_score": 0.9724
             },
             "macro": {
-              "precision": 0.5761,
-              "recall": 0.6235,
-              "f1_score": 0.596
+              "precision": 0.5795,
+              "recall": 0.6236,
+              "f1_score": 0.5983
             },
             "per_category": {
               "INSTITUTION": {
@@ -350,15 +364,15 @@
                 "f1_score": 0.0
               },
               "SUBJECT": {
-                "tp": 82,
+                "tp": 90,
                 "fp": 1,
                 "fn": 1,
-                "precision": 0.988,
-                "recall": 0.988,
-                "f1_score": 0.988
+                "precision": 0.989,
+                "recall": 0.989,
+                "f1_score": 0.989
               },
               "GRADE": {
-                "tp": 11,
+                "tp": 12,
                 "fp": 0,
                 "fn": 0,
                 "precision": 1.0,
@@ -366,7 +380,7 @@
                 "f1_score": 1.0
               },
               "SCORE_THRESHOLD": {
-                "tp": 10,
+                "tp": 11,
                 "fp": 0,
                 "fn": 0,
                 "precision": 1.0,
@@ -374,20 +388,20 @@
                 "f1_score": 1.0
               },
               "SITTING_LIMIT": {
-                "tp": 11,
+                "tp": 12,
                 "fp": 5,
                 "fn": 0,
-                "precision": 0.6875,
+                "precision": 0.7059,
                 "recall": 1.0,
-                "f1_score": 0.8148
+                "f1_score": 0.8276
               },
               "QUALIFICATION_TYPE": {
-                "tp": 14,
+                "tp": 16,
                 "fp": 1,
                 "fn": 0,
-                "precision": 0.9333,
+                "precision": 0.9412,
                 "recall": 1.0,
-                "f1_score": 0.9655
+                "f1_score": 0.9697
               },
               "EXAM_BOARD": {
                 "tp": 0,
@@ -400,18 +414,18 @@
             }
           },
           "rule_metrics": {
-            "total_reference_rules": 35,
-            "total_predicted_rules": 37,
-            "strict_exact_matches": 27,
-            "strict_precision": 0.7297,
-            "strict_recall": 0.7714,
-            "strict_f1": 0.75,
-            "strict_accuracy": 0.7714,
-            "partial_matches": 29,
-            "partial_precision": 0.7838,
-            "partial_recall": 0.8286,
-            "partial_f1": 0.8056,
-            "partial_accuracy": 0.8286
+            "total_reference_rules": 38,
+            "total_predicted_rules": 40,
+            "strict_exact_matches": 29,
+            "strict_precision": 0.725,
+            "strict_recall": 0.7632,
+            "strict_f1": 0.7436,
+            "strict_accuracy": 0.7632,
+            "partial_matches": 31,
+            "partial_precision": 0.775,
+            "partial_recall": 0.8158,
+            "partial_f1": 0.7949,
+            "partial_accuracy": 0.8158
           },
           "institution_breakdown": {
             "Obafemi Awolowo University": {
@@ -425,17 +439,6 @@
               "partial_exact_matches": 11,
               "partial_accuracy": 0.8462
             },
-            "Covenant University": {
-              "passage_count": 3,
-              "ref_entities": 26,
-              "entity_micro_f1": 1.0,
-              "ref_rules": 7,
-              "pred_rules": 9,
-              "strict_exact_matches": 5,
-              "strict_accuracy": 0.7143,
-              "partial_exact_matches": 6,
-              "partial_accuracy": 0.8571
-            },
             "JAMB National Benchmark": {
               "passage_count": 5,
               "ref_entities": 52,
@@ -445,6 +448,17 @@
               "strict_exact_matches": 11,
               "strict_accuracy": 0.7333,
               "partial_exact_matches": 12,
+              "partial_accuracy": 0.8
+            },
+            "Covenant University": {
+              "passage_count": 4,
+              "ref_entities": 39,
+              "entity_micro_f1": 1.0,
+              "ref_rules": 10,
+              "pred_rules": 12,
+              "strict_exact_matches": 7,
+              "strict_accuracy": 0.7,
+              "partial_exact_matches": 8,
               "partial_accuracy": 0.8
             }
           },
@@ -464,9 +478,9 @@
               "partial_matches": 4
             },
             {
-              "example_id": "EX_020",
-              "institution": "Obafemi Awolowo University",
-              "programme": "Computer Engineering",
+              "example_id": "EX_006",
+              "institution": "JAMB National Benchmark",
+              "programme": "Physiology",
               "ref_entity_count": 14,
               "pred_entity_count": 14,
               "entity_tp": 14,
@@ -476,34 +490,6 @@
               "pred_rule_count": 4,
               "strict_exact_matches": 4,
               "partial_matches": 4
-            },
-            {
-              "example_id": "EX_028",
-              "institution": "Obafemi Awolowo University",
-              "programme": "Law (LL.B)",
-              "ref_entity_count": 11,
-              "pred_entity_count": 11,
-              "entity_tp": 11,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 4,
-              "pred_rule_count": 3,
-              "strict_exact_matches": 3,
-              "partial_matches": 3
-            },
-            {
-              "example_id": "EX_042",
-              "institution": "Obafemi Awolowo University",
-              "programme": "Demography and Social Statistics",
-              "ref_entity_count": 11,
-              "pred_entity_count": 11,
-              "entity_tp": 11,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 1,
-              "pred_rule_count": 3,
-              "strict_exact_matches": 0,
-              "partial_matches": 0
             },
             {
               "example_id": "EX_017",
@@ -520,48 +506,6 @@
               "partial_matches": 3
             },
             {
-              "example_id": "EX_023",
-              "institution": "Covenant University",
-              "programme": "Management Information Systems",
-              "ref_entity_count": 6,
-              "pred_entity_count": 6,
-              "entity_tp": 6,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 3,
-              "pred_rule_count": 3,
-              "strict_exact_matches": 3,
-              "partial_matches": 3
-            },
-            {
-              "example_id": "EX_048",
-              "institution": "Covenant University",
-              "programme": "Economics",
-              "ref_entity_count": 10,
-              "pred_entity_count": 10,
-              "entity_tp": 10,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 1,
-              "pred_rule_count": 3,
-              "strict_exact_matches": 0,
-              "partial_matches": 0
-            },
-            {
-              "example_id": "EX_006",
-              "institution": "JAMB National Benchmark",
-              "programme": "Physiology",
-              "ref_entity_count": 14,
-              "pred_entity_count": 14,
-              "entity_tp": 14,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 4,
-              "pred_rule_count": 4,
-              "strict_exact_matches": 4,
-              "partial_matches": 4
-            },
-            {
               "example_id": "EX_018",
               "institution": "JAMB National Benchmark",
               "programme": "Agricultural Engineering",
@@ -573,6 +517,34 @@
               "ref_rule_count": 4,
               "pred_rule_count": 3,
               "strict_exact_matches": 2,
+              "partial_matches": 3
+            },
+            {
+              "example_id": "EX_020",
+              "institution": "Obafemi Awolowo University",
+              "programme": "Computer Engineering",
+              "ref_entity_count": 14,
+              "pred_entity_count": 14,
+              "entity_tp": 14,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 4,
+              "pred_rule_count": 4,
+              "strict_exact_matches": 4,
+              "partial_matches": 4
+            },
+            {
+              "example_id": "EX_023",
+              "institution": "Covenant University",
+              "programme": "Management Information Systems",
+              "ref_entity_count": 6,
+              "pred_entity_count": 6,
+              "entity_tp": 6,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 3,
+              "pred_rule_count": 3,
+              "strict_exact_matches": 3,
               "partial_matches": 3
             },
             {
@@ -590,6 +562,34 @@
               "partial_matches": 3
             },
             {
+              "example_id": "EX_028",
+              "institution": "Obafemi Awolowo University",
+              "programme": "Law (LL.B)",
+              "ref_entity_count": 11,
+              "pred_entity_count": 11,
+              "entity_tp": 11,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 4,
+              "pred_rule_count": 3,
+              "strict_exact_matches": 3,
+              "partial_matches": 3
+            },
+            {
+              "example_id": "EX_033",
+              "institution": "Covenant University",
+              "programme": "Accounting",
+              "ref_entity_count": 13,
+              "pred_entity_count": 13,
+              "entity_tp": 13,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 3,
+              "pred_rule_count": 3,
+              "strict_exact_matches": 2,
+              "partial_matches": 2
+            },
+            {
               "example_id": "EX_036",
               "institution": "JAMB National Benchmark",
               "programme": "General University Directives",
@@ -604,6 +604,20 @@
               "partial_matches": 2
             },
             {
+              "example_id": "EX_042",
+              "institution": "Obafemi Awolowo University",
+              "programme": "Demography and Social Statistics",
+              "ref_entity_count": 11,
+              "pred_entity_count": 11,
+              "entity_tp": 11,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 1,
+              "pred_rule_count": 3,
+              "strict_exact_matches": 0,
+              "partial_matches": 0
+            },
+            {
               "example_id": "EX_046",
               "institution": "JAMB National Benchmark",
               "programme": "Agriculture (General)",
@@ -614,6 +628,20 @@
               "entity_fn": 1,
               "ref_rule_count": 1,
               "pred_rule_count": 2,
+              "strict_exact_matches": 0,
+              "partial_matches": 0
+            },
+            {
+              "example_id": "EX_048",
+              "institution": "Covenant University",
+              "programme": "Economics",
+              "ref_entity_count": 10,
+              "pred_entity_count": 10,
+              "entity_tp": 10,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 1,
+              "pred_rule_count": 3,
               "strict_exact_matches": 0,
               "partial_matches": 0
             }
@@ -621,21 +649,21 @@
         },
         {
           "system_name": "Hybrid Pipeline (Transformer + Symbolic Normalizer)",
-          "elapsed_seconds": 0.115,
-          "latency_per_passage_ms": 9.58,
+          "elapsed_seconds": 0.118,
+          "latency_per_passage_ms": 9.1,
           "entity_metrics": {
             "micro": {
-              "tp": 128,
+              "tp": 141,
               "fp": 8,
               "fn": 1,
-              "precision": 0.9412,
-              "recall": 0.9922,
-              "f1_score": 0.966
+              "precision": 0.9463,
+              "recall": 0.993,
+              "f1_score": 0.9691
             },
             "macro": {
-              "precision": 0.5746,
-              "recall": 0.6235,
-              "f1_score": 0.5953
+              "precision": 0.5782,
+              "recall": 0.6236,
+              "f1_score": 0.5976
             },
             "per_category": {
               "INSTITUTION": {
@@ -655,15 +683,15 @@
                 "f1_score": 0.0
               },
               "SUBJECT": {
-                "tp": 82,
+                "tp": 90,
                 "fp": 2,
                 "fn": 1,
-                "precision": 0.9762,
-                "recall": 0.988,
-                "f1_score": 0.982
+                "precision": 0.9783,
+                "recall": 0.989,
+                "f1_score": 0.9836
               },
               "GRADE": {
-                "tp": 11,
+                "tp": 12,
                 "fp": 0,
                 "fn": 0,
                 "precision": 1.0,
@@ -671,7 +699,7 @@
                 "f1_score": 1.0
               },
               "SCORE_THRESHOLD": {
-                "tp": 10,
+                "tp": 11,
                 "fp": 0,
                 "fn": 0,
                 "precision": 1.0,
@@ -679,20 +707,20 @@
                 "f1_score": 1.0
               },
               "SITTING_LIMIT": {
-                "tp": 11,
+                "tp": 12,
                 "fp": 5,
                 "fn": 0,
-                "precision": 0.6875,
+                "precision": 0.7059,
                 "recall": 1.0,
-                "f1_score": 0.8148
+                "f1_score": 0.8276
               },
               "QUALIFICATION_TYPE": {
-                "tp": 14,
+                "tp": 16,
                 "fp": 1,
                 "fn": 0,
-                "precision": 0.9333,
+                "precision": 0.9412,
                 "recall": 1.0,
-                "f1_score": 0.9655
+                "f1_score": 0.9697
               },
               "EXAM_BOARD": {
                 "tp": 0,
@@ -705,18 +733,18 @@
             }
           },
           "rule_metrics": {
-            "total_reference_rules": 35,
-            "total_predicted_rules": 37,
-            "strict_exact_matches": 27,
-            "strict_precision": 0.7297,
-            "strict_recall": 0.7714,
-            "strict_f1": 0.75,
-            "strict_accuracy": 0.7714,
-            "partial_matches": 29,
-            "partial_precision": 0.7838,
-            "partial_recall": 0.8286,
-            "partial_f1": 0.8056,
-            "partial_accuracy": 0.8286
+            "total_reference_rules": 38,
+            "total_predicted_rules": 40,
+            "strict_exact_matches": 29,
+            "strict_precision": 0.725,
+            "strict_recall": 0.7632,
+            "strict_f1": 0.7436,
+            "strict_accuracy": 0.7632,
+            "partial_matches": 31,
+            "partial_precision": 0.775,
+            "partial_recall": 0.8158,
+            "partial_f1": 0.7949,
+            "partial_accuracy": 0.8158
           },
           "institution_breakdown": {
             "Obafemi Awolowo University": {
@@ -730,17 +758,6 @@
               "partial_exact_matches": 11,
               "partial_accuracy": 0.8462
             },
-            "Covenant University": {
-              "passage_count": 3,
-              "ref_entities": 26,
-              "entity_micro_f1": 0.9811,
-              "ref_rules": 7,
-              "pred_rules": 9,
-              "strict_exact_matches": 5,
-              "strict_accuracy": 0.7143,
-              "partial_exact_matches": 6,
-              "partial_accuracy": 0.8571
-            },
             "JAMB National Benchmark": {
               "passage_count": 5,
               "ref_entities": 52,
@@ -750,6 +767,17 @@
               "strict_exact_matches": 11,
               "strict_accuracy": 0.7333,
               "partial_exact_matches": 12,
+              "partial_accuracy": 0.8
+            },
+            "Covenant University": {
+              "passage_count": 4,
+              "ref_entities": 39,
+              "entity_micro_f1": 0.9873,
+              "ref_rules": 10,
+              "pred_rules": 12,
+              "strict_exact_matches": 7,
+              "strict_accuracy": 0.7,
+              "partial_exact_matches": 8,
               "partial_accuracy": 0.8
             }
           },
@@ -769,9 +797,9 @@
               "partial_matches": 4
             },
             {
-              "example_id": "EX_020",
-              "institution": "Obafemi Awolowo University",
-              "programme": "Computer Engineering",
+              "example_id": "EX_006",
+              "institution": "JAMB National Benchmark",
+              "programme": "Physiology",
               "ref_entity_count": 14,
               "pred_entity_count": 14,
               "entity_tp": 14,
@@ -781,34 +809,6 @@
               "pred_rule_count": 4,
               "strict_exact_matches": 4,
               "partial_matches": 4
-            },
-            {
-              "example_id": "EX_028",
-              "institution": "Obafemi Awolowo University",
-              "programme": "Law (LL.B)",
-              "ref_entity_count": 11,
-              "pred_entity_count": 11,
-              "entity_tp": 11,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 4,
-              "pred_rule_count": 3,
-              "strict_exact_matches": 3,
-              "partial_matches": 3
-            },
-            {
-              "example_id": "EX_042",
-              "institution": "Obafemi Awolowo University",
-              "programme": "Demography and Social Statistics",
-              "ref_entity_count": 11,
-              "pred_entity_count": 11,
-              "entity_tp": 11,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 1,
-              "pred_rule_count": 3,
-              "strict_exact_matches": 0,
-              "partial_matches": 0
             },
             {
               "example_id": "EX_017",
@@ -825,48 +825,6 @@
               "partial_matches": 3
             },
             {
-              "example_id": "EX_023",
-              "institution": "Covenant University",
-              "programme": "Management Information Systems",
-              "ref_entity_count": 6,
-              "pred_entity_count": 6,
-              "entity_tp": 6,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 3,
-              "pred_rule_count": 3,
-              "strict_exact_matches": 3,
-              "partial_matches": 3
-            },
-            {
-              "example_id": "EX_048",
-              "institution": "Covenant University",
-              "programme": "Economics",
-              "ref_entity_count": 10,
-              "pred_entity_count": 10,
-              "entity_tp": 10,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 1,
-              "pred_rule_count": 3,
-              "strict_exact_matches": 0,
-              "partial_matches": 0
-            },
-            {
-              "example_id": "EX_006",
-              "institution": "JAMB National Benchmark",
-              "programme": "Physiology",
-              "ref_entity_count": 14,
-              "pred_entity_count": 14,
-              "entity_tp": 14,
-              "entity_fp": 0,
-              "entity_fn": 0,
-              "ref_rule_count": 4,
-              "pred_rule_count": 4,
-              "strict_exact_matches": 4,
-              "partial_matches": 4
-            },
-            {
               "example_id": "EX_018",
               "institution": "JAMB National Benchmark",
               "programme": "Agricultural Engineering",
@@ -878,6 +836,34 @@
               "ref_rule_count": 4,
               "pred_rule_count": 3,
               "strict_exact_matches": 2,
+              "partial_matches": 3
+            },
+            {
+              "example_id": "EX_020",
+              "institution": "Obafemi Awolowo University",
+              "programme": "Computer Engineering",
+              "ref_entity_count": 14,
+              "pred_entity_count": 14,
+              "entity_tp": 14,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 4,
+              "pred_rule_count": 4,
+              "strict_exact_matches": 4,
+              "partial_matches": 4
+            },
+            {
+              "example_id": "EX_023",
+              "institution": "Covenant University",
+              "programme": "Management Information Systems",
+              "ref_entity_count": 6,
+              "pred_entity_count": 6,
+              "entity_tp": 6,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 3,
+              "pred_rule_count": 3,
+              "strict_exact_matches": 3,
               "partial_matches": 3
             },
             {
@@ -895,6 +881,34 @@
               "partial_matches": 3
             },
             {
+              "example_id": "EX_028",
+              "institution": "Obafemi Awolowo University",
+              "programme": "Law (LL.B)",
+              "ref_entity_count": 11,
+              "pred_entity_count": 11,
+              "entity_tp": 11,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 4,
+              "pred_rule_count": 3,
+              "strict_exact_matches": 3,
+              "partial_matches": 3
+            },
+            {
+              "example_id": "EX_033",
+              "institution": "Covenant University",
+              "programme": "Accounting",
+              "ref_entity_count": 13,
+              "pred_entity_count": 13,
+              "entity_tp": 13,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 3,
+              "pred_rule_count": 3,
+              "strict_exact_matches": 2,
+              "partial_matches": 2
+            },
+            {
               "example_id": "EX_036",
               "institution": "JAMB National Benchmark",
               "programme": "General University Directives",
@@ -909,6 +923,20 @@
               "partial_matches": 2
             },
             {
+              "example_id": "EX_042",
+              "institution": "Obafemi Awolowo University",
+              "programme": "Demography and Social Statistics",
+              "ref_entity_count": 11,
+              "pred_entity_count": 11,
+              "entity_tp": 11,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 1,
+              "pred_rule_count": 3,
+              "strict_exact_matches": 0,
+              "partial_matches": 0
+            },
+            {
               "example_id": "EX_046",
               "institution": "JAMB National Benchmark",
               "programme": "Agriculture (General)",
@@ -919,6 +947,20 @@
               "entity_fn": 1,
               "ref_rule_count": 1,
               "pred_rule_count": 2,
+              "strict_exact_matches": 0,
+              "partial_matches": 0
+            },
+            {
+              "example_id": "EX_048",
+              "institution": "Covenant University",
+              "programme": "Economics",
+              "ref_entity_count": 10,
+              "pred_entity_count": 10,
+              "entity_tp": 10,
+              "entity_fp": 0,
+              "entity_fn": 0,
+              "ref_rule_count": 1,
+              "pred_rule_count": 3,
               "strict_exact_matches": 0,
               "partial_matches": 0
             }
@@ -1019,16 +1061,16 @@
           "rule_metrics": {
             "total_reference_rules": 21,
             "total_predicted_rules": 48,
-            "strict_exact_matches": 9,
-            "strict_precision": 0.1875,
-            "strict_recall": 0.4286,
-            "strict_f1": 0.2609,
-            "strict_accuracy": 0.4286,
-            "partial_matches": 14,
-            "partial_precision": 0.2917,
-            "partial_recall": 0.6667,
-            "partial_f1": 0.4058,
-            "partial_accuracy": 0.6667
+            "strict_exact_matches": 7,
+            "strict_precision": 0.1458,
+            "strict_recall": 0.3333,
+            "strict_f1": 0.2029,
+            "strict_accuracy": 0.3333,
+            "partial_matches": 11,
+            "partial_precision": 0.2292,
+            "partial_recall": 0.5238,
+            "partial_f1": 0.3188,
+            "partial_accuracy": 0.5238
           },
           "institution_breakdown": {
             "JAMB National Benchmark": {
@@ -1061,8 +1103,8 @@
               "pred_rules": 10,
               "strict_exact_matches": 3,
               "strict_accuracy": 0.6,
-              "partial_exact_matches": 4,
-              "partial_accuracy": 0.8
+              "partial_exact_matches": 3,
+              "partial_accuracy": 0.6
             },
             "University of Ibadan": {
               "passage_count": 4,
@@ -1070,10 +1112,10 @@
               "entity_micro_f1": 0.9247,
               "ref_rules": 6,
               "pred_rules": 15,
-              "strict_exact_matches": 2,
-              "strict_accuracy": 0.3333,
-              "partial_exact_matches": 4,
-              "partial_accuracy": 0.6667
+              "strict_exact_matches": 1,
+              "strict_accuracy": 0.1667,
+              "partial_exact_matches": 3,
+              "partial_accuracy": 0.5
             },
             "University of Lagos": {
               "passage_count": 3,
@@ -1081,10 +1123,10 @@
               "entity_micro_f1": 0.9429,
               "ref_rules": 4,
               "pred_rules": 12,
-              "strict_exact_matches": 1,
-              "strict_accuracy": 0.25,
-              "partial_exact_matches": 3,
-              "partial_accuracy": 0.75
+              "strict_exact_matches": 0,
+              "strict_accuracy": 0.0,
+              "partial_exact_matches": 2,
+              "partial_accuracy": 0.5
             },
             "Obafemi Awolowo University": {
               "passage_count": 1,
@@ -1150,7 +1192,7 @@
               "ref_rule_count": 1,
               "pred_rule_count": 2,
               "strict_exact_matches": 0,
-              "partial_matches": 1
+              "partial_matches": 0
             },
             {
               "example_id": "EX_039",
@@ -1177,8 +1219,8 @@
               "entity_fn": 1,
               "ref_rule_count": 2,
               "pred_rule_count": 4,
-              "strict_exact_matches": 1,
-              "partial_matches": 2
+              "strict_exact_matches": 0,
+              "partial_matches": 1
             },
             {
               "example_id": "EX_041",
@@ -1192,7 +1234,7 @@
               "ref_rule_count": 2,
               "pred_rule_count": 5,
               "strict_exact_matches": 1,
-              "partial_matches": 2
+              "partial_matches": 1
             },
             {
               "example_id": "EX_042",
@@ -1247,7 +1289,7 @@
               "entity_fn": 1,
               "ref_rule_count": 1,
               "pred_rule_count": 4,
-              "strict_exact_matches": 1,
+              "strict_exact_matches": 0,
               "partial_matches": 1
             },
             {
@@ -1324,8 +1366,8 @@
         },
         {
           "system_name": "Transformer Pipeline (Fine-Tuned DistilBERT)",
-          "elapsed_seconds": 0.435,
-          "latency_per_passage_ms": 28.97,
+          "elapsed_seconds": 0.385,
+          "latency_per_passage_ms": 25.66,
           "entity_metrics": {
             "micro": {
               "tp": 146,
@@ -1410,16 +1452,16 @@
           "rule_metrics": {
             "total_reference_rules": 21,
             "total_predicted_rules": 41,
-            "strict_exact_matches": 11,
-            "strict_precision": 0.2683,
-            "strict_recall": 0.5238,
-            "strict_f1": 0.3548,
-            "strict_accuracy": 0.5238,
-            "partial_matches": 12,
-            "partial_precision": 0.2927,
-            "partial_recall": 0.5714,
-            "partial_f1": 0.3871,
-            "partial_accuracy": 0.5714
+            "strict_exact_matches": 9,
+            "strict_precision": 0.2195,
+            "strict_recall": 0.4286,
+            "strict_f1": 0.2903,
+            "strict_accuracy": 0.4286,
+            "partial_matches": 11,
+            "partial_precision": 0.2683,
+            "partial_recall": 0.5238,
+            "partial_f1": 0.3548,
+            "partial_accuracy": 0.5238
           },
           "institution_breakdown": {
             "JAMB National Benchmark": {
@@ -1450,8 +1492,8 @@
               "entity_micro_f1": 1.0,
               "ref_rules": 5,
               "pred_rules": 8,
-              "strict_exact_matches": 4,
-              "strict_accuracy": 0.8,
+              "strict_exact_matches": 3,
+              "strict_accuracy": 0.6,
               "partial_exact_matches": 4,
               "partial_accuracy": 0.8
             },
@@ -1463,8 +1505,8 @@
               "pred_rules": 12,
               "strict_exact_matches": 2,
               "strict_accuracy": 0.3333,
-              "partial_exact_matches": 3,
-              "partial_accuracy": 0.5
+              "partial_exact_matches": 2,
+              "partial_accuracy": 0.3333
             },
             "University of Lagos": {
               "passage_count": 3,
@@ -1472,8 +1514,8 @@
               "entity_micro_f1": 1.0,
               "ref_rules": 4,
               "pred_rules": 10,
-              "strict_exact_matches": 2,
-              "strict_accuracy": 0.5,
+              "strict_exact_matches": 1,
+              "strict_accuracy": 0.25,
               "partial_exact_matches": 2,
               "partial_accuracy": 0.5
             },
@@ -1540,7 +1582,7 @@
               "entity_fn": 0,
               "ref_rule_count": 1,
               "pred_rule_count": 2,
-              "strict_exact_matches": 1,
+              "strict_exact_matches": 0,
               "partial_matches": 1
             },
             {
@@ -1555,7 +1597,7 @@
               "ref_rule_count": 2,
               "pred_rule_count": 4,
               "strict_exact_matches": 1,
-              "partial_matches": 2
+              "partial_matches": 1
             },
             {
               "example_id": "EX_040",
@@ -1568,7 +1610,7 @@
               "entity_fn": 0,
               "ref_rule_count": 2,
               "pred_rule_count": 4,
-              "strict_exact_matches": 2,
+              "strict_exact_matches": 1,
               "partial_matches": 2
             },
             {
@@ -1715,8 +1757,8 @@
         },
         {
           "system_name": "Hybrid Pipeline (Transformer + Symbolic Normalizer)",
-          "elapsed_seconds": 0.147,
-          "latency_per_passage_ms": 9.77,
+          "elapsed_seconds": 0.135,
+          "latency_per_passage_ms": 9.0,
           "entity_metrics": {
             "micro": {
               "tp": 146,
@@ -1801,16 +1843,16 @@
           "rule_metrics": {
             "total_reference_rules": 21,
             "total_predicted_rules": 41,
-            "strict_exact_matches": 11,
-            "strict_precision": 0.2683,
-            "strict_recall": 0.5238,
-            "strict_f1": 0.3548,
-            "strict_accuracy": 0.5238,
-            "partial_matches": 12,
-            "partial_precision": 0.2927,
-            "partial_recall": 0.5714,
-            "partial_f1": 0.3871,
-            "partial_accuracy": 0.5714
+            "strict_exact_matches": 9,
+            "strict_precision": 0.2195,
+            "strict_recall": 0.4286,
+            "strict_f1": 0.2903,
+            "strict_accuracy": 0.4286,
+            "partial_matches": 11,
+            "partial_precision": 0.2683,
+            "partial_recall": 0.5238,
+            "partial_f1": 0.3548,
+            "partial_accuracy": 0.5238
           },
           "institution_breakdown": {
             "JAMB National Benchmark": {
@@ -1841,8 +1883,8 @@
               "entity_micro_f1": 0.9825,
               "ref_rules": 5,
               "pred_rules": 8,
-              "strict_exact_matches": 4,
-              "strict_accuracy": 0.8,
+              "strict_exact_matches": 3,
+              "strict_accuracy": 0.6,
               "partial_exact_matches": 4,
               "partial_accuracy": 0.8
             },
@@ -1854,8 +1896,8 @@
               "pred_rules": 12,
               "strict_exact_matches": 2,
               "strict_accuracy": 0.3333,
-              "partial_exact_matches": 3,
-              "partial_accuracy": 0.5
+              "partial_exact_matches": 2,
+              "partial_accuracy": 0.3333
             },
             "University of Lagos": {
               "passage_count": 3,
@@ -1863,8 +1905,8 @@
               "entity_micro_f1": 1.0,
               "ref_rules": 4,
               "pred_rules": 10,
-              "strict_exact_matches": 2,
-              "strict_accuracy": 0.5,
+              "strict_exact_matches": 1,
+              "strict_accuracy": 0.25,
               "partial_exact_matches": 2,
               "partial_accuracy": 0.5
             },
@@ -1931,7 +1973,7 @@
               "entity_fn": 0,
               "ref_rule_count": 1,
               "pred_rule_count": 2,
-              "strict_exact_matches": 1,
+              "strict_exact_matches": 0,
               "partial_matches": 1
             },
             {
@@ -1946,7 +1988,7 @@
               "ref_rule_count": 2,
               "pred_rule_count": 4,
               "strict_exact_matches": 1,
-              "partial_matches": 2
+              "partial_matches": 1
             },
             {
               "example_id": "EX_040",
@@ -1959,7 +2001,7 @@
               "entity_fn": 0,
               "ref_rule_count": 2,
               "pred_rule_count": 4,
-              "strict_exact_matches": 2,
+              "strict_exact_matches": 1,
               "partial_matches": 2
             },
             {

@@ -1,0 +1,124 @@
+{
+  "protocol_id": "EXP01_FROZEN_EVALUATION_PROTOCOL_V1",
+  "status": "FROZEN_FOR_EXPERT_REVIEW",
+  "timestamp": "2026-11-06T19:30:00Z",
+  "branch": "research/chapter4-evaluation",
+  "random_seed": 42,
+  "dataset": {
+    "path": "data/gold_standard/nlp_policy_corpus_v1_1_working.json",
+    "version": "1.1.0-working-reconciled",
+    "sha256": "c164b8dbf7300804295ea52393c1144b04bdcc2663c74556a8153f34386c0a0d",
+    "total_passages": 50,
+    "total_entities": 578,
+    "total_rules": 147
+  },
+  "dataset_partitioning": {
+    "manifest_path": "data/gold_standard/nlp_dataset_split_manifest.json",
+    "scheme": "scheme_a_document_grouped",
+    "train_passage_ids": [
+      "EX_001",
+      "EX_005",
+      "EX_008",
+      "EX_013",
+      "EX_022",
+      "EX_026",
+      "EX_032",
+      "EX_039",
+      "EX_041",
+      "EX_045",
+      "EX_050",
+      "EX_004",
+      "EX_011",
+      "EX_015",
+      "EX_025",
+      "EX_029",
+      "EX_034",
+      "EX_038",
+      "EX_043",
+      "EX_049",
+      "EX_002",
+      "EX_007",
+      "EX_012",
+      "EX_021",
+      "EX_027",
+      "EX_031",
+      "EX_040",
+      "EX_044",
+      "EX_047",
+      "EX_009",
+      "EX_035",
+      "EX_010",
+      "EX_019"
+    ],
+    "validation_passage_ids": [
+      "EX_014",
+      "EX_016",
+      "EX_030",
+      "EX_037"
+    ],
+    "test_passage_ids": [
+      "EX_003",
+      "EX_006",
+      "EX_017",
+      "EX_018",
+      "EX_020",
+      "EX_023",
+      "EX_024",
+      "EX_028",
+      "EX_033",
+      "EX_036",
+      "EX_042",
+      "EX_046",
+      "EX_048"
+    ],
+    "document_overlap_train_val": 0,
+    "document_overlap_train_test": 0,
+    "document_overlap_val_test": 0,
+    "institution_overlap_train_val": 0,
+    "institution_overlap_train_test": 0,
+    "institution_overlap_val_test": 0,
+    "fully_disjoint_3way": true
+  },
+  "model_checkpoint": {
+    "base_model": "distilbert/distilbert-base-cased",
+    "checkpoint_directory": "data/models/transformer_admission_ner",
+    "checksums": {
+      "config.json": "d845bdf55af6e048bcd0091bab8aa730777e171c402c618559e1af49ecd844ca",
+      "model.safetensors": "3e4a20b13e90481d26dd0eaab8268d38abd0e9877f48487d8982cb0e5fb911d8",
+      "tokenizer.json": "ca505be6b19b59c080886f9c41db8971878f4876cb59cdf87aa30b34fee28d67",
+      "tokenizer_config.json": "49255f21f6ebe631a09c741360dd3d5d30acba77cce2c0a825a62867136498e1",
+      "training_meta.json": "27335b65597088db7d55d416660ce7f565d6b1933d3e0645951a081b54649bcb"
+    }
+  },
+  "matching_specification": {
+    "matcher_module": "backend.app.nlp.rule_matcher",
+    "strict_matching_rules": [
+      "Rule type equality (SPECIAL_WAIVER / INSTITUTIONAL_EXCEPTION alias permitted)",
+      "Criterion canonical equality",
+      "Relational operator compatibility",
+      "Exact UTME score equality (integer)",
+      "Exact O-Level max sittings equality (integer)",
+      "Exact UTME subject set equality on compulsory, electives, and min_electives count",
+      "Exact O-Level credit count, grade, and compulsory subject set equality",
+      "Exact waiver type and waiver parameters equality",
+      "One-to-one bipartite matching (no duplicate match reuse)"
+    ],
+    "partial_matching_rules": [
+      "Separately named metric (partial_matches, partial_accuracy, partial_f1)",
+      "UTME score within 20 points",
+      "UTME subject Jaccard >= 0.50 or compulsory overlap >= 0.50",
+      "O-Level credit count diff <= 1 and subject Jaccard >= 0.50"
+    ]
+  },
+  "execution_environment": {
+    "os": "macOS (Darwin)",
+    "python_version": "3.10.8",
+    "torch_version": "2.14.1",
+    "device": "mps",
+    "transformers_version": "5.20.2"
+  },
+  "evaluation_outputs": {
+    "baseline_predictions": "data/experiments/exp01_nlp_extraction/rule_based_baseline_predictions.json",
+    "comparative_results": "data/experiments/exp01_nlp_extraction/comparative_evaluation_results.json"
+  }
+}

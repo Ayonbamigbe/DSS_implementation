@@ -66,49 +66,48 @@
         "total_reference_rules": 98
       },
       "validation": {
-        "passage_count": 5,
+        "passage_count": 4,
         "passage_ids": [
+          "EX_014",
           "EX_016",
           "EX_030",
-          "EX_014",
-          "EX_033",
           "EX_037"
         ],
         "source_document_ids": [
           "SRC_DB_004",
-          "SRC_DB_010",
           "SRC_DB_015",
           "SRC_DB_018"
         ],
         "institutions": [
-          "Covenant University",
           "Federal University of Technology Akure",
           "University of Nigeria Nsukka",
           "WAEC Regulatory Council"
         ],
-        "total_entities": 53,
-        "total_reference_rules": 14
+        "total_entities": 40,
+        "total_reference_rules": 11
       },
       "test": {
-        "passage_count": 12,
+        "passage_count": 13,
         "passage_ids": [
           "EX_003",
-          "EX_020",
-          "EX_028",
-          "EX_042",
-          "EX_017",
-          "EX_023",
-          "EX_048",
           "EX_006",
+          "EX_017",
           "EX_018",
+          "EX_020",
+          "EX_023",
           "EX_024",
+          "EX_028",
+          "EX_033",
           "EX_036",
-          "EX_046"
+          "EX_042",
+          "EX_046",
+          "EX_048"
         ],
         "source_document_ids": [
           "SRC_DB_001",
           "SRC_DB_002",
           "SRC_DB_008",
+          "SRC_DB_010",
           "SRC_DB_013",
           "SRC_DB_022"
         ],
@@ -117,14 +116,19 @@
           "JAMB National Benchmark",
           "Obafemi Awolowo University"
         ],
-        "total_entities": 129,
-        "total_reference_rules": 35
+        "total_entities": 142,
+        "total_reference_rules": 38
       },
       "leakage_audit": {
         "document_id_overlap_train_test": 0,
+        "document_id_overlap_train_val": 0,
+        "document_id_overlap_val_test": 0,
         "institution_overlap_train_test": 0,
+        "institution_overlap_train_val": 0,
+        "institution_overlap_val_test": 0,
+        "fully_disjoint_3way": true,
         "near_duplicate_separation": "EX_014 in Validation, EX_025 in Training",
-        "leakage_risk": "MINIMAL_PROVENANCE_ISOLATED"
+        "leakage_risk": "ZERO_DOCUMENT_ZERO_INSTITUTION_OVERLAP"
       }
     },
     "scheme_b_sequential_legacy": {

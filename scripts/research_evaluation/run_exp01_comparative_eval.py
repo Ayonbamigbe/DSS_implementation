@@ -364,11 +364,11 @@ def run_comparative_evaluation():
     print(f"\n[OUTPUT] Saved comparative results to: {COMPARATIVE_RESULTS_PATH}")
 
     # 7. Print Comparative Tables
+    title_a = f"SCHEME A: DOCUMENT-GROUPED DISJOINT TEST ({len(scheme_a_test_passages)} Passages, {a_rule_cnt} Rules)"
+    title_b = f"SCHEME B: SEQUENTIAL LEGACY TEST ({len(scheme_b_test_passages)} Passages, {b_rule_cnt} Rules)"
     schemes_to_print = [
-        ("Scheme A", "SCHEME A: DOCUMENT-GROUPED DISJOINT TEST (12 Passages, 35 Rules)",
-         [res_a_rule, res_a_trans, res_a_hybrid]),
-        ("Scheme B", "SCHEME B: SEQUENTIAL LEGACY TEST (15 Passages, 21 Rules)",
-         [res_b_rule, res_b_trans, res_b_hybrid]),
+        ("Scheme A", title_a, [res_a_rule, res_a_trans, res_a_hybrid]),
+        ("Scheme B", title_b, [res_b_rule, res_b_trans, res_b_hybrid]),
     ]
     for scheme_key, scheme_title, res_list in schemes_to_print:
         print("\n" + "=" * 110)

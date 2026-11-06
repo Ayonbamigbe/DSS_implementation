@@ -9,8 +9,8 @@
   "learning_rate": 4e-05,
   "weight_decay": 0.01,
   "train_passages": 33,
-  "validation_passages": 5,
-  "held_out_test_passages": 12,
+  "validation_passages": 4,
+  "held_out_test_passages": 13,
   "train_passage_ids": [
     "EX_001",
     "EX_005",
@@ -47,25 +47,25 @@
     "EX_019"
   ],
   "val_passage_ids": [
+    "EX_014",
     "EX_016",
     "EX_030",
-    "EX_014",
-    "EX_033",
     "EX_037"
   ],
   "test_passage_ids": [
     "EX_003",
-    "EX_020",
-    "EX_028",
-    "EX_042",
-    "EX_017",
-    "EX_023",
-    "EX_048",
     "EX_006",
+    "EX_017",
     "EX_018",
+    "EX_020",
+    "EX_023",
     "EX_024",
+    "EX_028",
+    "EX_033",
     "EX_036",
-    "EX_046"
+    "EX_042",
+    "EX_046",
+    "EX_048"
   ],
   "train_institutions": [
     "Ahmadu Bello University",
@@ -85,46 +85,46 @@
     {
       "epoch": 1,
       "train_loss": 1.902,
-      "val_loss": 1.2792
+      "val_loss": 1.22
     },
     {
       "epoch": 2,
       "train_loss": 0.8256,
-      "val_loss": 0.7349
+      "val_loss": 0.6176
     },
     {
       "epoch": 3,
       "train_loss": 0.3465,
-      "val_loss": 0.4674
+      "val_loss": 0.344
     },
     {
       "epoch": 4,
       "train_loss": 0.2007,
-      "val_loss": 0.3364
+      "val_loss": 0.2287
     },
     {
       "epoch": 5,
       "train_loss": 0.1042,
-      "val_loss": 0.2776
+      "val_loss": 0.1712
     },
     {
       "epoch": 6,
       "train_loss": 0.0687,
-      "val_loss": 0.2129
+      "val_loss": 0.1332
     },
     {
       "epoch": 7,
       "train_loss": 0.0359,
-      "val_loss": 0.2021
+      "val_loss": 0.1189
     },
     {
       "epoch": 8,
       "train_loss": 0.0254,
-      "val_loss": 0.1892
+      "val_loss": 0.1061
     }
   ],
   "final_train_loss": 0.0254,
-  "final_val_loss": 0.1892,
+  "final_val_loss": 0.1061,
   "labels": [
     "O",
     "B-INSTITUTION",
