@@ -13,6 +13,7 @@ interface Step4Props {
   sittingsCount: number;
   olevelRows: OLevelItem[];
   isEvaluating: boolean;
+  evalError?: string | null;
   onEvaluate: () => void;
   onGoToStep: (step: number) => void;
   onBack: () => void;
@@ -28,6 +29,7 @@ export const Step4ReviewConfirm: React.FC<Step4Props> = ({
   sittingsCount,
   olevelRows,
   isEvaluating,
+  evalError,
   onEvaluate,
   onGoToStep,
   onBack,
@@ -184,6 +186,26 @@ export const Step4ReviewConfirm: React.FC<Step4Props> = ({
           </div>
         </div>
       </div>
+
+      {evalError && (
+        <div
+          style={{
+            marginTop: "1.5rem",
+            padding: "1rem",
+            backgroundColor: "rgba(239, 68, 68, 0.1)",
+            border: "1px solid #ef4444",
+            borderRadius: "var(--radius-md)",
+            color: "#ef4444",
+            fontSize: "0.875rem",
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+          }}
+        >
+          <span>⚠️</span>
+          <span>{evalError}</span>
+        </div>
+      )}
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "2.5rem" }}>
         <button className="btn-secondary" onClick={onBack} disabled={isEvaluating}>

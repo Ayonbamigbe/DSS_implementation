@@ -1,8 +1,11 @@
+import time
+from typing import List, Dict, Any, Optional
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload, selectinload
 from backend.app.db.session import get_db
 from backend.app.models import (
     Programme,
+    Faculty,
     PolicyVersion,
     PolicyStatus,
     CandidateProfile,
@@ -13,16 +16,29 @@ from backend.app.models import (
     VerdictStatus,
     ConstraintStatus,
 )
+from backend.app.models.rule import AdmissionRule
 from backend.app.schemas.evaluation import (
     EvaluateCandidateRequest,
     EvaluateCandidateResponse,
 )
 from backend.app.reasoning.types import (
     CandidateProfileInput,
+    RuleEvaluationStatus,
 )
 from backend.app.reasoning.engine import ConstraintReasoningEngine
 
 router = APIRouter()
+
+# In-memory cached catalog to eliminate N+1 round-trip queries over remote cloud PostgreSQL
+_ACTIVE_CATALOG_CACHE: Optional[List[Dict[str, Any]]] = None
+_CACHE_TIMESTAMP: float = 0.0
+
+
+def invalidate_catalog_cache():
+    """Invalidates the in-memory catalog cache when policy rules are modified."""
+    global _ACTIVE_CATALOG_CACHE, _CACHE_TIMESTAMP
+    _ACTIVE_CATALOG_CACHE = None
+    _CACHE_TIMESTAMP = 0.0
 
 
 def _build_rule_data(rule):
@@ -43,11 +59,30 @@ def _build_rule_data(rule):
     }
 
 
-def _get_active_catalog(db: Session):
+def _get_active_catalog(db: Session) -> List[Dict[str, Any]]:
+    global _ACTIVE_CATALOG_CACHE, _CACHE_TIMESTAMP
+    now = time.time()
+    # Cache is valid for 1 hour unless invalidated
+    if _ACTIVE_CATALOG_CACHE is not None and (now - _CACHE_TIMESTAMP < 3600):
+        return _ACTIVE_CATALOG_CACHE
+
+    pvs = (
+        db.query(PolicyVersion)
+        .filter(PolicyVersion.status == PolicyStatus.ACTIVE)
+        .options(
+            joinedload(PolicyVersion.programme)
+            .joinedload(Programme.faculty)
+            .joinedload(Faculty.institution),
+            selectinload(PolicyVersion.rules).selectinload(AdmissionRule.conditions),
+            selectinload(PolicyVersion.rules).joinedload(AdmissionRule.document),
+        )
+        .all()
+    )
     catalog = []
-    pvs = db.query(PolicyVersion).filter(PolicyVersion.status == PolicyStatus.ACTIVE).all()
     for pv in pvs:
         prog = pv.programme
+        if not prog or not prog.faculty:
+            continue
         fac = prog.faculty
         inst = fac.institution
         rules = [_build_rule_data(r) for r in pv.rules]
@@ -61,14 +96,17 @@ def _get_active_catalog(db: Session):
                 "id": prog.id,
                 "name": prog.name,
                 "faculty_name": fac.name,
-                "institution_id": inst.id,
-                "institution_name": inst.name,
-                "institution_code": inst.code,
-                "institution_type": inst.institution_type,
+                "institution_id": inst.id if inst else None,
+                "institution_name": inst.name if inst else None,
+                "institution_code": inst.code if inst else None,
+                "institution_type": inst.institution_type if inst else "Federal",
                 "min_score": min_score,
                 "rules": rules,
             }
         )
+
+    _ACTIVE_CATALOG_CACHE = catalog
+    _CACHE_TIMESTAMP = now
     return catalog
 
 
@@ -77,16 +115,27 @@ def evaluate_candidate(
     request: EvaluateCandidateRequest,
     db: Session = Depends(get_db),
 ):
-    # 1. Fetch Target Programme & Policy
-    prog = db.query(Programme).filter(Programme.id == request.programme_id).first()
+    # 1. Fetch Target Programme & Policy using eager joins
+    prog = (
+        db.query(Programme)
+        .options(joinedload(Programme.faculty).joinedload(Faculty.institution))
+        .filter(Programme.id == request.programme_id)
+        .first()
+    )
     if not prog:
         raise HTTPException(status_code=404, detail="Target programme not found")
 
     fac = prog.faculty
-    inst = fac.institution
+    inst = fac.institution if fac else None
+    if not fac or not inst:
+        raise HTTPException(status_code=404, detail="Programme faculty or institution not found")
 
     active_pv = (
         db.query(PolicyVersion)
+        .options(
+            joinedload(PolicyVersion.rules).joinedload(AdmissionRule.conditions),
+            joinedload(PolicyVersion.rules).joinedload(AdmissionRule.document),
+        )
         .filter(
             PolicyVersion.programme_id == prog.id,
             PolicyVersion.status == PolicyStatus.ACTIVE,
@@ -100,7 +149,6 @@ def evaluate_candidate(
         )
 
     rules_data = [_build_rule_data(r) for r in active_pv.rules]
-    catalog = _get_active_catalog(db)
 
     # 2. Assemble Candidate Input for Reasoning Engine
     candidate_input = CandidateProfileInput(
@@ -112,7 +160,13 @@ def evaluate_candidate(
         preferred_institution_type=request.preferred_institution_type,
     )
 
-    # 3. Execute Symbolic Constraint Engine
+    # 3. Check preliminary target satisfaction: only load full catalog if candidate is ineligible
+    target_traces = ConstraintReasoningEngine.evaluate_programme_rules(candidate_input, rules_data)
+    is_ineligible = any(t.status == RuleEvaluationStatus.VIOLATED for t in target_traces)
+
+    catalog = _get_active_catalog(db) if is_ineligible else None
+
+    # 4. Execute Symbolic Constraint Engine
     result = ConstraintReasoningEngine.evaluate(
         candidate=candidate_input,
         programme_id=prog.id,

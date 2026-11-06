@@ -623,6 +623,15 @@ def approve_pending_rule(
 
         db.commit()
         db.refresh(pending)
+
+        # Invalidate in-memory caches so subsequent evaluation and programme queries pick up approved rules
+        try:
+            from backend.app.api.v1.endpoints.evaluation import invalidate_catalog_cache
+            from backend.app.api.v1.endpoints.programmes import invalidate_programmes_cache
+            invalidate_catalog_cache()
+            invalidate_programmes_cache()
+        except Exception:
+            pass
     except HTTPException:
         db.rollback()
         raise

@@ -166,6 +166,7 @@ export default function Home() {
   ]);
   const [isEvaluating, setIsEvaluating] = useState<boolean>(false);
   const [evalResult, setEvalResult] = useState<EvaluationResponse | null>(null);
+  const [evalError, setEvalError] = useState<string | null>(null);
   const [inspectedTrace, setInspectedTrace] = useState<RuleTrace | null>(null);
 
   // User Role (Thesis Figure 3.3: Candidate vs Guidance Counsellor)
@@ -229,7 +230,7 @@ export default function Home() {
           sessionStorage.setItem("dss_admin_token", data.access_token);
           sessionStorage.setItem("dss_admin_user", JSON.stringify({ username: data.username, role: data.role }));
         }
-        setActiveTab("policy");
+        handleSelectTab("policy");
         return true;
       }
       return false;
@@ -313,16 +314,25 @@ export default function Home() {
     }
   };
 
+  const handleSelectTab = (tab: string) => {
+    setActiveTab(tab);
+    if (tab === "policy" && policyDocuments.length === 0) {
+      fetchPolicyDocuments();
+    }
+    if (tab === "hitl" && pendingRules.length === 0) {
+      fetchPendingRules();
+    }
+  };
+
   useEffect(() => {
     let isMounted = true;
     const init = async () => {
       try {
         const base = getApiBase();
-        const [hRes, iRes, pRes, docRes] = await Promise.all([
+        const [hRes, iRes, pRes] = await Promise.all([
           fetch(`${base}/health`),
           fetch(`${base}/institutions`),
           fetch(`${base}/programmes`),
-          fetch(`${base}/policy-documents`),
         ]);
         if (!isMounted) return;
         if (hRes.ok) setApiConnected(true);
@@ -353,15 +363,14 @@ export default function Home() {
           setUtmeSubjects(getDefaultUtmeSubjects(firstTarget));
         }
 
-        if (docRes.ok) {
-          const dData: PolicyDocument[] = await docRes.json();
-          setPolicyDocuments(dData);
-        }
-        await fetchPendingRules();
-
         if (typeof window !== "undefined") {
           const params = new URLSearchParams(window.location.search);
           const tabParam = params.get("tab");
+          if (tabParam) {
+            setActiveTab(tabParam);
+            if (tabParam === "policy") fetchPolicyDocuments();
+            if (tabParam === "hitl") fetchPendingRules();
+          }
           if (tabParam) {
             setActiveTab(tabParam);
           }
@@ -454,6 +463,9 @@ export default function Home() {
   const handleEvaluate = async () => {
     if (!selectedProgId) return;
     setIsEvaluating(true);
+    setEvalError(null);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 45000);
     try {
       const payload = {
         programme_id: Number(selectedProgId),
@@ -467,15 +479,25 @@ export default function Home() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
       if (res.ok) {
         const data: EvaluationResponse = await res.json();
         setEvalResult(data);
+      } else {
+        const errJson = await res.json().catch(() => ({}));
+        setEvalError(errJson.detail || `Evaluation failed (status ${res.status}). Please try again.`);
       }
-    } catch (e) {
-      console.error(e);
+    } catch (e: unknown) {
+      console.error("Evaluation request error:", e);
+      if (e instanceof Error && e.name === "AbortError") {
+        setEvalError("Evaluation request timed out after 45 seconds. The server took too long to respond. Please try again.");
+      } else {
+        setEvalError("Network error while connecting to the evaluation engine. Please verify server status.");
+      }
     } finally {
+      clearTimeout(timeoutId);
       setIsEvaluating(false);
     }
   };
@@ -737,7 +759,7 @@ export default function Home() {
     <div>
       <Header
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        setActiveTab={handleSelectTab}
         apiConnected={apiConnected}
         isStaffMode={isStaffMode}
         isAdminAuthorized={isAdminAuthorized}
@@ -858,6 +880,7 @@ export default function Home() {
               sittingsCount={sittingsCount}
               olevelRows={olevelRows}
               isEvaluating={isEvaluating}
+              evalError={evalError}
               onEvaluate={handleEvaluate}
               onGoToStep={handleGoToStep}
               onBack={() => handleGoToStep(3)}
