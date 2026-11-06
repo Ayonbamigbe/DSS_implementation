@@ -598,6 +598,9 @@ export default function Home() {
       modified_conditions?: Record<string, unknown>;
       notes?: string;
       is_mandatory?: boolean;
+      evidence_confirmed?: boolean;
+      document_id?: number;
+      admission_cycle?: string;
     }
   ) => {
     setActionLoading(pendingId);
@@ -614,6 +617,9 @@ export default function Home() {
         modified_conditions: payload?.modified_conditions,
         notes: payload?.notes || "Approved and verified by admissions policy auditor",
         is_mandatory: payload?.is_mandatory !== undefined ? payload.is_mandatory : true,
+        evidence_confirmed: payload?.evidence_confirmed !== undefined ? payload.evidence_confirmed : false,
+        document_id: payload?.document_id,
+        admission_cycle: payload?.admission_cycle,
       };
 
       const res = await fetch(`${getApiBase()}/nlp/pending/${pendingId}/approve`, {

@@ -1,6 +1,3 @@
-import pytest
-from fastapi.testclient import TestClient
-from backend.app.main import app
 from backend.app.nlp.normalizer import (
     normalize_subject,
     extract_subjects_from_text,
@@ -9,11 +6,6 @@ from backend.app.nlp.normalizer import (
 )
 from backend.app.nlp.extractor import policy_extractor
 from backend.app.nlp.parser import document_parser, BrochureRowInput
-
-
-@pytest.fixture
-def client():
-    return TestClient(app)
 
 
 def test_normalizer_subjects():
@@ -111,7 +103,7 @@ def test_api_nlp_extract_and_workflow(client):
     assert unauth_resp.status_code == 401
 
     # Authenticate as admin
-    login_resp = client.post("/api/v1/auth/login", json={"passcode": "admission-dss-admin"})
+    login_resp = client.post("/api/v1/auth/login", json={"passcode": "dss-staff-key-2026"})
     assert login_resp.status_code == 200
     token = login_resp.json()["access_token"]
     headers = {"Authorization": f"Bearer {token}"}
@@ -120,7 +112,13 @@ def test_api_nlp_extract_and_workflow(client):
     approve_resp = client.post(
         f"/api/v1/nlp/pending/{pending_id}/approve",
         headers=headers,
-        json={"notes": "Approved by automated testing suite", "is_mandatory": True},
+        json={
+            "notes": "Approved by automated testing suite",
+            "is_mandatory": True,
+            "evidence_confirmed": True,
+            "source_citation": "JAMB Brochure 2025/2026, p. 95",
+            "source_page": 95,
+        },
     )
     assert approve_resp.status_code == 200
     approved_item = approve_resp.json()

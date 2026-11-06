@@ -9,6 +9,9 @@ interface ApprovePayload {
   modified_conditions?: Record<string, unknown>;
   notes?: string;
   is_mandatory?: boolean;
+  evidence_confirmed?: boolean;
+  document_id?: number;
+  admission_cycle?: string;
 }
 
 interface HitlWorkbenchProps {
@@ -53,6 +56,7 @@ export const HitlWorkbench: React.FC<HitlWorkbenchProps> = ({
   const [editMinCredits, setEditMinCredits] = useState<number>(5);
   const [editNotes, setEditNotes] = useState<string>("Audited and approved with verified condition parameters");
   const [editIsMandatory, setEditIsMandatory] = useState<boolean>(true);
+  const [editEvidenceConfirmed, setEditEvidenceConfirmed] = useState<boolean>(true);
 
   // Reject Modal State
   const [rejectingRule, setRejectingRule] = useState<PendingRuleItem | null>(null);
@@ -103,6 +107,10 @@ export const HitlWorkbench: React.FC<HitlWorkbenchProps> = ({
       Array.isArray(target.compulsory_subjects) ? target.compulsory_subjects.join(", ") : "English Language, Mathematics, Physics, Chemistry, Biology"
     );
     setEditMinCredits(typeof target.min_credits === "number" ? target.min_credits : 5);
+    const hasEvidence = Boolean(
+      rule.source_citation && (rule.source_page || rule.source_citation.toLowerCase().includes("p."))
+    );
+    setEditEvidenceConfirmed(hasEvidence);
   };
 
   useEffect(() => {
@@ -172,6 +180,7 @@ export const HitlWorkbench: React.FC<HitlWorkbenchProps> = ({
       },
       notes: editNotes,
       is_mandatory: editIsMandatory,
+      evidence_confirmed: editEvidenceConfirmed,
     };
 
     await onApproveRule(editingRule.id, payload);
@@ -882,6 +891,32 @@ export const HitlWorkbench: React.FC<HitlWorkbenchProps> = ({
                 <label htmlFor="mandatory-toggle" style={{ fontSize: "0.85rem", cursor: "pointer" }}>
                   Mandatory Hard Statutory Constraint (Non-relaxable)
                 </label>
+              </div>
+
+              {/* Primary Source Evidence Inspection Confirmation */}
+              <div
+                style={{
+                  padding: "0.75rem 1rem",
+                  backgroundColor: "var(--edu-surface-muted)",
+                  borderRadius: "var(--radius-md)",
+                  border: "1px solid var(--edu-border)",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
+                  <input
+                    type="checkbox"
+                    id="evidence-confirm-toggle"
+                    checked={editEvidenceConfirmed}
+                    onChange={(e) => setEditEvidenceConfirmed(e.target.checked)}
+                    style={{ width: "16px", height: "16px", cursor: "pointer" }}
+                  />
+                  <label htmlFor="evidence-confirm-toggle" style={{ fontSize: "0.85rem", fontWeight: 600, cursor: "pointer" }}>
+                    Primary Source Evidence Inspected &amp; Confirmed
+                  </label>
+                </div>
+                <p style={{ margin: "0.35rem 0 0 1.75rem", fontSize: "0.75rem", color: "var(--edu-text-muted)", lineHeight: 1.4 }}>
+                  Confirms that the citation and exact page/section reference have been verified against an official policy publication. Unchecked rules will activate with PROVISIONAL status.
+                </p>
               </div>
 
               {/* Auditor Notes */}

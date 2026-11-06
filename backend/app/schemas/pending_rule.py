@@ -60,6 +60,11 @@ class ApproveRuleRequest(BaseModel):
     modified_rule_type: Optional[RuleType] = None
     modified_conditions: Optional[Dict[str, Any]] = None
     is_mandatory: bool = True
+    evidence_confirmed: bool = False
+    document_id: Optional[int] = None
+    admission_cycle: Optional[str] = None
+    source_citation: Optional[str] = None
+    source_page: Optional[int] = None
 
     model_config = ConfigDict(extra="ignore")
 
