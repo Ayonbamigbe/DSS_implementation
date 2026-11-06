@@ -37,6 +37,8 @@ def _build_rule_data(rule):
         "document_title": doc.title if doc else None,
         "document_type": doc.document_type if doc else None,
         "issuing_authority": doc.issuing_authority if doc else None,
+        "source_url": doc.source_url if doc else None,
+        "verification_status": getattr(rule, "verification_status", "PROVISIONAL") or "PROVISIONAL",
         "condition": cond,
     }
 

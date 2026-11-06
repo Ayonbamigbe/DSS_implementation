@@ -103,9 +103,23 @@ def test_api_nlp_extract_and_workflow(client):
     assert match is not None
     assert match["status"] == "PENDING_REVIEW"
 
-    # 3. Approve the pending rule
+    # 3. Verify unauthenticated approval is blocked with 401
+    unauth_resp = client.post(
+        f"/api/v1/nlp/pending/{pending_id}/approve",
+        json={"notes": "Attempt without auth", "is_mandatory": True},
+    )
+    assert unauth_resp.status_code == 401
+
+    # Authenticate as admin
+    login_resp = client.post("/api/v1/auth/login", json={"passcode": "admission-dss-admin"})
+    assert login_resp.status_code == 200
+    token = login_resp.json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+
+    # Approve with valid auth token
     approve_resp = client.post(
         f"/api/v1/nlp/pending/{pending_id}/approve",
+        headers=headers,
         json={"notes": "Approved by automated testing suite", "is_mandatory": True},
     )
     assert approve_resp.status_code == 200
@@ -116,8 +130,17 @@ def test_api_nlp_extract_and_workflow(client):
     # 4. Reject the second candidate if exists
     if data["count"] > 1:
         second_id = data["candidates"][1]["pending_rule_id"]
+        # Verify unauthenticated rejection is blocked
+        unauth_rej = client.post(
+            f"/api/v1/nlp/pending/{second_id}/reject",
+            json={"reason": "Attempt without auth"},
+        )
+        assert unauth_rej.status_code == 401
+
+        # Reject with valid auth token
         reject_resp = client.post(
             f"/api/v1/nlp/pending/{second_id}/reject",
+            headers=headers,
             json={"reason": "Rejected during automated test run"},
         )
         assert reject_resp.status_code == 200

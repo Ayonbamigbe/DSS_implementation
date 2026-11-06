@@ -43,6 +43,7 @@ class ConstraintReasoningEngine:
             doc_auth = rule.get("issuing_authority")
             cond = rule.get("condition", {})
 
+            trace = None
             if rtype == "UTME_SCORE":
                 trace = check_utme_score(
                     candidate_score=candidate.utme_score,
@@ -55,7 +56,6 @@ class ConstraintReasoningEngine:
                     document_type=doc_type,
                     issuing_authority=doc_auth,
                 )
-                traces.append(trace)
 
             elif rtype == "UTME_SUBJECTS":
                 trace = check_utme_subjects(
@@ -69,7 +69,6 @@ class ConstraintReasoningEngine:
                     document_type=doc_type,
                     issuing_authority=doc_auth,
                 )
-                traces.append(trace)
 
             elif rtype == "OLEVEL_COMPULSORY":
                 trace = check_olevel_requirements(
@@ -84,7 +83,6 @@ class ConstraintReasoningEngine:
                     document_type=doc_type,
                     issuing_authority=doc_auth,
                 )
-                traces.append(trace)
 
             elif rtype == "OLEVEL_SITTINGS":
                 trace = check_sittings(
@@ -98,6 +96,10 @@ class ConstraintReasoningEngine:
                     document_type=doc_type,
                     issuing_authority=doc_auth,
                 )
+
+            if trace:
+                trace.source_url = rule.get("source_url")
+                trace.verification_status = rule.get("verification_status", "PROVISIONAL") or "PROVISIONAL"
                 traces.append(trace)
 
         return traces

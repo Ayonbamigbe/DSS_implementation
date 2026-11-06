@@ -50,6 +50,7 @@ class AdmissionRule(Base):
     is_mandatory = Column(Boolean, default=True)  # True = Hard constraint, False = Soft preference
     source_citation = Column(String(255), nullable=False)  # e.g., "JAMB Brochure 2025/2026, p. 142"
     source_page = Column(Integer, nullable=True)
+    verification_status = Column(String(50), nullable=False, default="PROVISIONAL")
 
     policy_version = relationship("PolicyVersion", back_populates="rules")
     document = relationship("PolicyDocument", back_populates="rules")

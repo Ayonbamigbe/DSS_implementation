@@ -52,10 +52,25 @@ export const PolicyAuditDrawer: React.FC<PolicyAuditDrawerProps> = ({ trace, onC
 
           <div>
             <span style={{ fontSize: "0.75rem", textTransform: "uppercase", fontWeight: 700, color: "var(--edu-text-subtle)", letterSpacing: "0.04em" }}>
-              Authoritative Source Information
+              Authoritative Source &amp; Verification Status
             </span>
 
             <div style={{ marginTop: "0.5rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+              <div>
+                <strong style={{ fontSize: "0.85rem", color: "var(--edu-text-main)", display: "block" }}>
+                  Verification Level:
+                </strong>
+                {trace.verification_status === "VERIFIED" ? (
+                  <span style={{ fontSize: "0.85rem", color: "var(--status-eligible)", fontWeight: 700 }}>
+                    ● Officially Verified Statutory Policy
+                  </span>
+                ) : (
+                  <span style={{ fontSize: "0.85rem", color: "var(--status-indeterminate)", fontWeight: 700 }}>
+                    ▲ Provisional Institutional Baseline (Template/Catalogue Baseline)
+                  </span>
+                )}
+              </div>
+
               <div>
                 <strong style={{ fontSize: "0.85rem", color: "var(--edu-text-main)", display: "block" }}>
                   Document Citation:
@@ -64,6 +79,19 @@ export const PolicyAuditDrawer: React.FC<PolicyAuditDrawerProps> = ({ trace, onC
                   {trace.policy_citation} {trace.source_page ? `(Page ${trace.source_page})` : ""}
                 </span>
               </div>
+
+              {trace.source_url && (
+                <div>
+                  <a
+                    href={trace.source_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ fontSize: "0.85rem", color: "var(--edu-primary)", textDecoration: "underline" }}
+                  >
+                    View Official Reference Link ↗
+                  </a>
+                </div>
+              )}
 
               {trace.document_title && (
                 <div>

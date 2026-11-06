@@ -61,6 +61,8 @@ class RuleTrace(BaseModel):
     document_title: Optional[str] = None
     document_type: Optional[str] = None
     issuing_authority: Optional[str] = None
+    source_url: Optional[str] = None
+    verification_status: Optional[str] = "PROVISIONAL"
 
 
 class RecommendedProgramme(BaseModel):

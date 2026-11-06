@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import List
 
 
@@ -14,9 +14,17 @@ class Settings(BaseSettings):
     ]
     CORS_ORIGIN_REGEX: str = r"https://.*(\.vercel\.app|\.netlify\.app|\.onrender\.com|\.koyeb\.app)"
 
-    class Config:
-        env_file = ".env"
-        case_sensitive = True
+    SECRET_KEY: str = "dss-super-secret-key-change-in-production-2025"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 120
+    ADMIN_USERNAME: str = "admin"
+    ADMIN_PASSWORD: str = "admin2025"
+    ADMIN_PASSCODE: str = "admission-dss-admin"
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        case_sensitive=True,
+        extra="ignore"
+    )
 
 
 settings = Settings()
