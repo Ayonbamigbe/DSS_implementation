@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ResearchExperimentManifest",
+  "description": "Standardized provenance manifest for reproducible experimental execution runs in Chapter Four.",
+  "type": "object",
+  "required": [
+    "experiment_id",
+    "research_objective",
+    "git_commit_hash",
+    "git_branch",
+    "timestamp_iso",
+    "dataset_version",
+    "policy_version",
+    "software_versions",
+    "execution_configuration",
+    "output_paths",
+    "execution_status"
+  ],
+  "properties": {
+    "experiment_id": { "type": "string", "example": "EXP_01_NLP_EXTRACTION" },
+    "research_objective": { "type": "string", "example": "Objective 1: Evaluate extraction and normalisation accuracy" },
+    "git_commit_hash": { "type": "string", "example": "f792a39..." },
+    "git_branch": { "type": "string", "example": "research/chapter4-evaluation" },
+    "timestamp_iso": { "type": "string", "format": "date-time" },
+    "dataset_version": { "type": "string", "example": "gold_standard_v1.0" },
+    "policy_version": { "type": "string", "example": "admission_dss_db_v2.0" },
+    "software_versions": {
+      "type": "object",
+      "required": ["python_version", "fastapi_version", "pydantic_version", "sqlalchemy_version"],
+      "properties": {
+        "python_version": { "type": "string" },
+        "fastapi_version": { "type": "string" },
+        "pydantic_version": { "type": "string" },
+        "sqlalchemy_version": { "type": "string" },
+        "os_platform": { "type": "string" }
+      }
+    },
+    "execution_configuration": {
+      "type": "object",
+      "description": "Parameters, random seeds, iterations, model hyperparameters or endpoints invoked",
+      "properties": {
+        "random_seed": { "type": ["integer", "null"] },
+        "iterations": { "type": "integer" },
+        "llm_model": { "type": ["string", "null"] },
+        "temperature": { "type": ["number", "null"] },
+        "timeout_seconds": { "type": "number" }
+      }
+    },
+    "output_paths": {
+      "type": "object",
+      "required": ["raw_results_json", "metrics_summary_json", "log_file"],
+      "properties": {
+        "raw_results_json": { "type": "string" },
+        "metrics_summary_json": { "type": "string" },
+        "log_file": { "type": "string" }
+      }
+    },
+    "execution_status": {
+      "type": "string",
+      "enum": ["PENDING", "RUNNING", "COMPLETED_SUCCESS", "FAILED", "ABORTED"]
+    },
+    "validation_checksum": {
+      "type": "string",
+      "description": "SHA256 checksum of raw results output file"
+    }
+  }
+}
+

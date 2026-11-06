@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EligibilityDecisionReferenceDataset",
+  "description": "Standardized schema for candidate benchmark cases with expert-verified expected admission verdicts and ground-truth constraint evaluations.",
+  "type": "object",
+  "required": ["dataset_metadata", "cases"],
+  "properties": {
+    "dataset_metadata": {
+      "type": "object",
+      "required": ["dataset_id", "version", "created_date", "lead_admissions_expert"],
+      "properties": {
+        "dataset_id": { "type": "string" },
+        "version": { "type": "string" },
+        "created_date": { "type": "string", "format": "date" },
+        "lead_admissions_expert": { "type": "string" },
+        "description": { "type": "string" },
+        "total_cases": { "type": "integer" }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "benchmark_group",
+          "institution_code",
+          "institution_name",
+          "programme_name",
+          "policy_version_cycle",
+          "candidate_credentials",
+          "expected_verdict",
+          "expected_violated_rules",
+          "expected_satisfied_rules",
+          "expert_reviewer_id",
+          "validation_status"
+        ],
+        "properties": {
+          "case_id": { "type": "string", "example": "CASE_MED_01" },
+          "benchmark_group": {
+            "type": "string",
+            "enum": [
+              "CLEAN_ELIGIBLE",
+              "CUTOFF_BOUNDARY_PASS",
+              "CUTOFF_BOUNDARY_FAIL",
+              "SITTING_LIMIT_VIOLATION",
+              "UTME_SUBJECT_MISMATCH",
+              "OLEVEL_DEFICIENCY_COMPULSORY",
+              "OLEVEL_DEFICIENCY_TOTAL_CREDITS",
+              "INDETERMINATE_AWAITING_UTME",
+              "INDETERMINATE_INCOMPLETE_OLEVEL",
+              "SPECIAL_WAIVER_INVOCATION"
+            ]
+          },
+          "institution_code": { "type": "string" },
+          "institution_name": { "type": "string" },
+          "programme_name": { "type": "string" },
+          "policy_version_cycle": { "type": "string", "example": "2025/2026" },
+          "candidate_credentials": {
+            "type": "object",
+            "required": ["utme_score", "utme_subjects", "olevel_results", "sittings_count"],
+            "properties": {
+              "utme_score": { "type": ["integer", "null"] },
+              "utme_subjects": { "type": ["array", "null"], "items": { "type": "string" } },
+              "olevel_results": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["subject", "grade", "sitting_number"],
+                  "properties": {
+                    "subject": { "type": "string" },
+                    "grade": { "type": "string", "enum": ["A1", "B2", "B3", "C4", "C5", "C6", "D7", "E8", "F9"] },
+                    "sitting_number": { "type": "integer", "enum": [1, 2] },
+                    "exam_board": { "type": "string", "default": "WAEC" }
+                  }
+                }
+              },
+              "sittings_count": { "type": "integer", "enum": [1, 2] },
+              "state_of_origin": { "type": ["string", "null"] },
+              "preferred_institution_type": { "type": ["string", "null"] }
+            }
+          },
+          "expected_verdict": {
+            "type": "string",
+            "enum": ["ELIGIBLE", "INELIGIBLE", "INDETERMINATE"]
+          },
+          "expected_violated_rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["rule_type", "statutory_citation"],
+              "properties": {
+                "rule_type": { "type": "string" },
+                "rule_code": { "type": "string" },
+                "statutory_citation": { "type": "string" },
+                "source_page": { "type": ["integer", "null"] },
+                "justification": { "type": "string" }
+              }
+            }
+          },
+          "expected_satisfied_rules": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "scenario_rationale": { "type": "string" },
+          "expert_reviewer_id": { "type": "string" },
+          "validation_status": { "type": "string", "enum": ["PROPOSED", "EXPERT_AUDITED", "REVISED", "CONFIRMED"] },
+          "expert_notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+

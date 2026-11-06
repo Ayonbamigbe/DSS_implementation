@@ -55,16 +55,26 @@ class PendingRuleOut(BaseModel):
 
 
 class ApproveRuleRequest(BaseModel):
+    programme_id: Optional[int] = None
     notes: Optional[str] = "Approved by admissions officer"
+    modified_rule_type: Optional[RuleType] = None
     modified_conditions: Optional[Dict[str, Any]] = None
     is_mandatory: bool = True
+
+    model_config = ConfigDict(extra="ignore")
 
 
 class RejectRuleRequest(BaseModel):
     reason: str = "Rejected: does not reflect current institutional policy"
 
+    model_config = ConfigDict(extra="ignore")
+
 
 class UpdatePendingRuleRequest(BaseModel):
+    programme_id: Optional[int] = None
+    extracted_rule_type: Optional[RuleType] = None
     description: Optional[str] = None
     extracted_conditions: Optional[Dict[str, Any]] = None
     reviewer_notes: Optional[str] = None
+
+    model_config = ConfigDict(extra="ignore")

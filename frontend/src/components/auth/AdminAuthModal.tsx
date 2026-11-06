@@ -5,7 +5,7 @@ import React, { useState } from "react";
 interface AdminAuthModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onAuthorize: (passcode: string) => boolean;
+  onAuthorize: (passcode: string) => Promise<boolean> | boolean;
 }
 
 export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
@@ -15,28 +15,56 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
 }) => {
   const [passcode, setPasscode] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!passcode.trim()) {
-      setErrorMsg("Please enter the institutional admin security key.");
+      setErrorMsg("Please enter your institutional admin credentials or security key.");
       return;
     }
 
-    const success = onAuthorize(passcode);
-    if (success) {
-      setErrorMsg(null);
-      setPasscode("");
-      onClose();
-    } else {
-      setErrorMsg("Invalid authorization passcode. Please verify your credentials.");
+    setIsSubmitting(true);
+    setErrorMsg(null);
+    try {
+      const success = await onAuthorize(passcode);
+      if (success) {
+        setErrorMsg(null);
+        setPasscode("");
+        onClose();
+      } else {
+        setErrorMsg("Invalid administrative credentials or security passcode. Authentication rejected by server.");
+      }
+    } catch {
+      setErrorMsg("Unable to communicate with the authentication server. Please check connection.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="drawer-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+    <div
+      className="drawer-backdrop"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: "rgba(15, 23, 42, 0.65)",
+        backdropFilter: "blur(4px)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        zIndex: 1100,
+        padding: "1rem",
+      }}
+    >
       <div
         className="wizard-card"
         onClick={(e) => e.stopPropagation()}
@@ -46,6 +74,10 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
           margin: "auto",
           position: "relative",
           boxShadow: "var(--shadow-lg)",
+          backgroundColor: "var(--edu-surface)",
+          borderRadius: "var(--radius-lg)",
+          border: "1px solid var(--edu-border)",
+          padding: "1.75rem",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1rem" }}>
@@ -64,7 +96,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
             >
               Restricted Area
             </div>
-            <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--edu-text-main)" }}>
+            <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--edu-text-main)", margin: 0 }}>
               Staff &amp; Policy Authorization
             </h3>
           </div>
@@ -73,13 +105,20 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
             className="drawer-close-btn"
             onClick={onClose}
             aria-label="Close dialog"
+            style={{
+              background: "none",
+              border: "none",
+              fontSize: "1.35rem",
+              color: "var(--edu-text-subtle)",
+              cursor: "pointer",
+            }}
           >
             ✕
           </button>
         </div>
 
         <p style={{ fontSize: "0.875rem", color: "var(--edu-text-muted)", marginBottom: "1.25rem", lineHeight: 1.5 }}>
-          Access to rule extraction, policy editing, and candidate rule approval is restricted to authorized university policy officers and admissions administrators.
+          Access to rule extraction, policy editing, and candidate rule approval is restricted to authorized university policy officers and admissions administrators. Authentication is verified server-side.
         </p>
 
         {errorMsg && (
@@ -92,6 +131,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
               color: "var(--status-ineligible)",
               fontSize: "0.825rem",
               marginBottom: "1rem",
+              lineHeight: 1.45,
             }}
           >
             {errorMsg}
@@ -99,33 +139,48 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
         )}
 
         <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label className="form-label" htmlFor="admin-passcode">
-              Admin Passcode / Security Key
+          <div style={{ marginBottom: "1.25rem" }}>
+            <label
+              htmlFor="admin-security-passcode"
+              style={{
+                display: "block",
+                fontSize: "0.8rem",
+                fontWeight: 600,
+                color: "var(--edu-text-main)",
+                marginBottom: "0.35rem",
+              }}
+            >
+              Administrative Key / Passcode
             </label>
             <input
-              id="admin-passcode"
+              id="admin-security-passcode"
               type="password"
               className="form-input"
-              placeholder="Enter admin passcode..."
+              placeholder="Enter institutional admin security key..."
               value={passcode}
-              onChange={(e) => {
-                setPasscode(e.target.value);
-                setErrorMsg(null);
-              }}
+              onChange={(e) => setPasscode(e.target.value)}
+              disabled={isSubmitting}
               autoFocus
+              style={{ width: "100%" }}
             />
-            <div className="form-hint" style={{ marginTop: "6px" }}>
-              Academic Review Demo Passcode: <code style={{ color: "var(--edu-primary)", fontWeight: 600, fontFamily: "var(--font-mono)" }}>admin2025</code>
-            </div>
           </div>
 
-          <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem", marginTop: "1.5rem" }}>
-            <button type="button" className="btn-secondary" onClick={onClose}>
+          <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem" }}>
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={onClose}
+              disabled={isSubmitting}
+            >
               Cancel
             </button>
-            <button type="submit" className="btn-primary">
-              Authorize Access →
+            <button
+              type="submit"
+              className="btn-primary"
+              disabled={isSubmitting || !passcode.trim()}
+              style={{ minWidth: "140px" }}
+            >
+              {isSubmitting ? "Authenticating..." : "Authorize Access →"}
             </button>
           </div>
         </form>
@@ -133,4 +188,3 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
     </div>
   );
 };
-

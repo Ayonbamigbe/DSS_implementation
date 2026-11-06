@@ -118,6 +118,8 @@ def get_programme_detail(programme_id: int, db: Session = Depends(get_db)):
             doc_title = doc.title if doc else None
             doc_type = doc.document_type if doc else None
             doc_auth = doc.issuing_authority if doc else None
+            source_url = doc.source_url if doc else None
+            v_status = getattr(r, "verification_status", "PROVISIONAL") or "PROVISIONAL"
 
             rules_out.append(
                 AdmissionRuleOut(
@@ -131,6 +133,8 @@ def get_programme_detail(programme_id: int, db: Session = Depends(get_db)):
                     document_title=doc_title,
                     document_type=doc_type,
                     issuing_authority=doc_auth,
+                    source_url=source_url,
+                    verification_status=v_status,
                     conditions=conds_out,
                 )
             )

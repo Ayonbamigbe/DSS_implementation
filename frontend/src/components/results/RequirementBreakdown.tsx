@@ -57,6 +57,16 @@ export const RequirementBreakdown: React.FC<RequirementBreakdownProps> = ({
                 <div className="req-source">
                   <span>Source: {rule.policy_citation} {rule.source_page ? `(p. ${rule.source_page})` : ""}</span>
                   <span>•</span>
+                  {rule.verification_status === "VERIFIED" ? (
+                    <span style={{ color: "var(--status-eligible)", fontWeight: 700, fontSize: "0.725rem" }}>
+                      ● Verified
+                    </span>
+                  ) : (
+                    <span style={{ color: "var(--status-indeterminate)", fontWeight: 700, fontSize: "0.725rem" }}>
+                      ▲ Provisional
+                    </span>
+                  )}
+                  <span>•</span>
                   <button
                     className="btn-ghost"
                     onClick={() => onInspectCitation(rule)}
@@ -115,6 +125,16 @@ export const RequirementBreakdown: React.FC<RequirementBreakdownProps> = ({
                 <div className="req-source">
                   <span>Source: {rule.policy_citation} {rule.source_page ? `(p. ${rule.source_page})` : ""}</span>
                   <span>•</span>
+                  {rule.verification_status === "VERIFIED" ? (
+                    <span style={{ color: "var(--status-eligible)", fontWeight: 700, fontSize: "0.725rem" }}>
+                      ● Verified
+                    </span>
+                  ) : (
+                    <span style={{ color: "var(--status-indeterminate)", fontWeight: 700, fontSize: "0.725rem" }}>
+                      ▲ Provisional
+                    </span>
+                  )}
+                  <span>•</span>
                   <button
                     className="btn-ghost"
                     onClick={() => onInspectCitation(rule)}
@@ -128,6 +148,23 @@ export const RequirementBreakdown: React.FC<RequirementBreakdownProps> = ({
           ))}
         </div>
       )}
+      {/* Policy Verification Transparency Callout */}
+      <div
+        style={{
+          marginTop: "1.5rem",
+          padding: "0.75rem 1rem",
+          backgroundColor: "var(--edu-surface-muted)",
+          borderRadius: "var(--radius-md)",
+          border: "1px solid var(--edu-border)",
+          fontSize: "0.8rem",
+          color: "var(--edu-text-muted)",
+          lineHeight: 1.45,
+        }}
+      >
+        <strong style={{ color: "var(--edu-text-main)" }}>Policy Provenance Transparency:</strong> Rules labeled{" "}
+        <span style={{ color: "var(--status-eligible)", fontWeight: 700 }}>● Verified</span> have been confirmed against official gazetted circulars. Rules labeled{" "}
+        <span style={{ color: "var(--status-indeterminate)", fontWeight: 700 }}>▲ Provisional</span> reflect baseline institutional catalog values awaiting final statutory circular audit.
+      </div>
     </div>
   );
 };

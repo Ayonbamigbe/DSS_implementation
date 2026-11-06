@@ -52,6 +52,8 @@ export interface RuleTrace {
   document_title?: string;
   document_type?: string;
   issuing_authority?: string;
+  source_url?: string;
+  verification_status?: "VERIFIED" | "PROVISIONAL" | "UNVERIFIED" | "UNSUPPORTED";
 }
 
 export interface RecommendedProgramme {
@@ -87,7 +89,9 @@ export interface EvaluationResponse {
 }
 
 export interface RuleConditionData {
-  target_value: unknown;
+  criterion?: string;
+  operator?: string;
+  target_value: Record<string, unknown> | unknown;
 }
 
 export interface RuleDetail {
@@ -95,11 +99,14 @@ export interface RuleDetail {
   rule_code: string;
   rule_type: string;
   description: string;
+  is_mandatory?: boolean;
   source_citation: string;
   source_page?: number;
   document_title?: string;
   document_type?: string;
   issuing_authority?: string;
+  source_url?: string;
+  verification_status?: "VERIFIED" | "PROVISIONAL" | "UNVERIFIED" | "UNSUPPORTED";
   conditions: RuleConditionData[];
 }
 
@@ -111,6 +118,7 @@ export interface ProgrammeDetail {
   institution_name: string;
   institution_code: string;
   admission_cycle: string;
+  min_score?: number;
   rules: RuleDetail[];
 }
 
@@ -119,6 +127,7 @@ export interface PendingRuleItem {
   programme_id?: number;
   programme_name?: string;
   institution_name?: string;
+  policy_version_id?: number;
   raw_text_snippet: string;
   source_citation: string;
   source_page?: number;

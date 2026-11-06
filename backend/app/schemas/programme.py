@@ -1,5 +1,5 @@
 from typing import Optional, List, Any
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class ProgrammeBase(BaseModel):
@@ -15,8 +15,7 @@ class ProgrammeBase(BaseModel):
     institution_type: Optional[str] = None
     min_score: Optional[int] = None
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class RuleConditionOut(BaseModel):
@@ -36,10 +35,11 @@ class AdmissionRuleOut(BaseModel):
     document_title: Optional[str] = None
     document_type: Optional[str] = None
     issuing_authority: Optional[str] = None
+    source_url: Optional[str] = None
+    verification_status: Optional[str] = "PROVISIONAL"
     conditions: List[RuleConditionOut] = []
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ProgrammeDetailOut(ProgrammeBase):

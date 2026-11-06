@@ -4,9 +4,16 @@ from typing import List, Optional
 from datetime import datetime
 
 from backend.app.db.session import get_db
+from backend.app.core.security import get_current_admin
 from backend.app.models.pending_rule import PendingExtractedRule, PendingStatus
-from backend.app.models.rule import AdmissionRule, RuleCondition, CriterionType, ComparisonOperator
-from backend.app.models.policy import PolicyVersion, PolicyStatus
+from backend.app.models.rule import (
+    AdmissionRule,
+    RuleCondition,
+    CriterionType,
+    ComparisonOperator,
+    RuleType,
+)
+from backend.app.models.policy import PolicyVersion, PolicyStatus, PolicyDocument
 from backend.app.models.programme import Programme
 from backend.app.nlp.parser import document_parser
 from backend.app.schemas.pending_rule import (
@@ -151,74 +158,287 @@ def list_pending_rules(
 
 @router.post("/pending/{pending_id}/approve", response_model=PendingRuleOut)
 def approve_pending_rule(
-    pending_id: int, payload: ApproveRuleRequest, db: Session = Depends(get_db)
+    pending_id: int,
+    payload: ApproveRuleRequest,
+    db: Session = Depends(get_db),
+    current_admin: dict = Depends(get_current_admin),
 ):
     """
     Human-in-the-Loop Approval: Commit an audited rule candidate to the active constraint engine repository.
+    Enforces atomic transaction, strict policy-version integrity, semantic validation, and duplicate prevention.
     """
     pending = db.query(PendingExtractedRule).filter(PendingExtractedRule.id == pending_id).first()
     if not pending:
-        raise HTTPException(status_code=404, detail="Pending rule not found")
+        raise HTTPException(status_code=404, detail=f"Pending rule candidate #{pending_id} not found.")
 
     if pending.status == PendingStatus.APPROVED:
-        raise HTTPException(status_code=400, detail="Rule has already been approved")
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Rule candidate #{pending_id} has already been approved "
+                f"(Approved Rule ID: #{pending.approved_rule_id})."
+            ),
+        )
 
-    # Resolve PolicyVersion ID
-    policy_version_id = pending.policy_version_id
-    if not policy_version_id and pending.programme_id:
+    # 1. Target Programme Association: must be explicitly established
+    target_programme_id = payload.programme_id or pending.programme_id
+    if not target_programme_id:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Cannot approve rule without an explicit target degree programme association. "
+                "Please assign a valid institution programme before committing to the policy repository."
+            ),
+        )
+
+    prog = db.query(Programme).filter(Programme.id == target_programme_id).first()
+    if not prog:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Target degree programme #{target_programme_id} does not exist in the institutional catalog.",
+        )
+
+    # 2. Resolve PolicyVersion: Strictly bound to THIS programme (No global fallbacks!)
+    p_ver = None
+    if pending.policy_version_id:
         p_ver = (
             db.query(PolicyVersion)
             .filter(
-                PolicyVersion.programme_id == pending.programme_id,
+                PolicyVersion.id == pending.policy_version_id,
+                PolicyVersion.programme_id == prog.id,
                 PolicyVersion.status == PolicyStatus.ACTIVE,
             )
             .first()
         )
-        if p_ver:
-            policy_version_id = p_ver.id
 
-    if not policy_version_id:
-        # Fallback to first active policy version in DB
-        first_ver = db.query(PolicyVersion).first()
-        if first_ver:
-            policy_version_id = first_ver.id
+    if not p_ver:
+        p_ver = (
+            db.query(PolicyVersion)
+            .filter(
+                PolicyVersion.programme_id == prog.id,
+                PolicyVersion.status == PolicyStatus.ACTIVE,
+            )
+            .first()
+        )
+
+    # If no active policy version exists for this specific programme, establish one safely
+    if not p_ver:
+        any_pver = db.query(PolicyVersion).filter(PolicyVersion.programme_id == prog.id).first()
+        if any_pver:
+            p_ver = any_pver
         else:
-            raise HTTPException(status_code=400, detail="No active policy version found to attach approved rule")
+            # Resolve authoritative policy document for the programme's institution or JAMB default
+            inst_doc = (
+                db.query(PolicyDocument)
+                .filter(PolicyDocument.title.ilike(f"%{prog.faculty.name}%"))
+                .first()
+            ) or db.query(PolicyDocument).first()
 
+            if not inst_doc:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Cannot approve rule: Programme '{prog.name}' has no active policy version and "
+                        "no authoritative policy document could be resolved to anchor the policy cycle."
+                    ),
+                )
+
+            p_ver = PolicyVersion(
+                programme_id=prog.id,
+                document_id=inst_doc.id,
+                admission_cycle="2025/2026",
+                version_tag="v1.0-audited",
+                status=PolicyStatus.ACTIVE,
+                created_at=datetime.utcnow(),
+            )
+            db.add(p_ver)
+            db.flush()
+
+    # Integrity verification: PolicyVersion must belong to target programme
+    if p_ver.programme_id != prog.id:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Policy version integrity violation: PolicyVersion #{p_ver.id} belongs to "
+                f"programme #{p_ver.programme_id}, but rule is being attached to programme #{prog.id} ('{prog.name}')."
+            ),
+        )
+
+    # 3. Parse & Validate Condition Data
+    rule_type = payload.modified_rule_type or pending.extracted_rule_type
     cond_data = payload.modified_conditions or pending.extracted_conditions
+
+    if not isinstance(cond_data, dict):
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "Condition parameters must be a structured JSON object containing "
+                "criterion, operator, and target_value."
+            ),
+        )
+
     criterion_str = cond_data.get("criterion", "MIN_GRADE")
     operator_str = cond_data.get("operator", "LTE")
     target_val = cond_data.get("target_value", {})
 
-    # Create active AdmissionRule
-    new_rule = AdmissionRule(
-        policy_version_id=policy_version_id,
-        rule_type=pending.extracted_rule_type,
-        rule_code=pending.extracted_rule_code,
-        description=pending.description,
-        is_mandatory=payload.is_mandatory,
-        source_citation=pending.source_citation,
-        source_page=pending.source_page,
-    )
-    db.add(new_rule)
-    db.flush()
+    try:
+        criterion_enum = CriterionType(criterion_str)
+    except ValueError:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Invalid criterion type '{criterion_str}'. Valid criteria: {[c.value for c in CriterionType]}",
+        )
 
-    # Create associated RuleCondition
-    new_cond = RuleCondition(
-        rule_id=new_rule.id,
-        criterion=CriterionType(criterion_str),
-        operator=ComparisonOperator(operator_str),
-        target_value=target_val,
-    )
-    db.add(new_cond)
+    try:
+        operator_enum = ComparisonOperator(operator_str)
+    except ValueError:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                f"Invalid comparison operator '{operator_str}'. "
+                f"Valid operators: {[o.value for o in ComparisonOperator]}"
+            ),
+        )
 
-    # Update Pending Record
-    pending.status = PendingStatus.APPROVED
-    pending.approved_rule_id = new_rule.id
-    pending.reviewer_notes = payload.notes
-    pending.reviewed_at = datetime.utcnow()
-    db.commit()
-    db.refresh(pending)
+    if not isinstance(target_val, dict) or not target_val:
+        raise HTTPException(
+            status_code=422,
+            detail=f"target_value must be a non-empty object containing parameters for rule type '{rule_type.value}'.",
+        )
+
+    # Specific semantic checks per rule type
+    if rule_type == RuleType.UTME_SCORE:
+        raw_score = target_val.get("min_score")
+        if raw_score is None:
+            raw_score = target_val.get("score")
+        if raw_score is None:
+            raise HTTPException(
+                status_code=422,
+                detail="UTME_SCORE rule requires 'min_score' or 'score' in target_value (e.g. {'min_score': 200}).",
+            )
+        try:
+            score_val = int(raw_score)
+            if score_val < 100 or score_val > 400:
+                raise ValueError()
+        except ValueError:
+            raise HTTPException(
+                status_code=422,
+                detail="UTME_SCORE 'min_score' must be an integer between 100 and 400.",
+            )
+        target_val["min_score"] = score_val
+
+    elif rule_type == RuleType.OLEVEL_SITTINGS:
+        raw_sit = target_val.get("max_sittings")
+        if raw_sit is None:
+            raw_sit = target_val.get("sittings")
+        if raw_sit is None:
+            raise HTTPException(
+                status_code=422,
+                detail="OLEVEL_SITTINGS rule requires 'max_sittings' in target_value (e.g. {'max_sittings': 2}).",
+            )
+        try:
+            sit_val = int(raw_sit)
+            if sit_val not in (1, 2):
+                raise ValueError()
+        except ValueError:
+            raise HTTPException(
+                status_code=422,
+                detail="OLEVEL_SITTINGS 'max_sittings' must be 1 or 2.",
+            )
+        target_val["max_sittings"] = sit_val
+
+    elif rule_type == RuleType.UTME_SUBJECTS:
+        req_subs = (
+            target_val.get("required_subjects")
+            or target_val.get("subjects")
+            or target_val.get("compulsory")
+        )
+        if not isinstance(req_subs, list) or len(req_subs) == 0:
+            raise HTTPException(
+                status_code=422,
+                detail="UTME_SUBJECTS rule requires a non-empty list of 'required_subjects' in target_value.",
+            )
+        target_val["required_subjects"] = req_subs
+
+    elif rule_type == RuleType.OLEVEL_COMPULSORY:
+        comp_subs = (
+            target_val.get("compulsory_subjects")
+            or target_val.get("subjects")
+            or target_val.get("compulsory")
+        )
+        if not isinstance(comp_subs, list) or len(comp_subs) == 0:
+            raise HTTPException(
+                status_code=422,
+                detail="OLEVEL_COMPULSORY rule requires a non-empty list of 'compulsory_subjects' in target_value.",
+            )
+        target_val["compulsory_subjects"] = comp_subs
+
+    # 4. Check for Duplicate Active Rule in this Policy Version
+    existing_rule = (
+        db.query(AdmissionRule)
+        .filter(
+            AdmissionRule.policy_version_id == p_ver.id,
+            AdmissionRule.rule_code == pending.extracted_rule_code,
+        )
+        .first()
+    )
+    if existing_rule:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                f"Rule conflict: An admission rule with code '{pending.extracted_rule_code}' already exists in "
+                f"PolicyVersion #{p_ver.id} for '{prog.name}'. Review active rules to prevent duplicate overwrites."
+            ),
+        )
+
+    # 5. Atomic Transaction Commit
+    try:
+        new_rule = AdmissionRule(
+            policy_version_id=p_ver.id,
+            document_id=p_ver.document_id,
+            rule_type=rule_type,
+            rule_code=pending.extracted_rule_code,
+            description=pending.description,
+            is_mandatory=payload.is_mandatory,
+            source_citation=pending.source_citation,
+            source_page=pending.source_page,
+            verification_status="VERIFIED",
+        )
+        db.add(new_rule)
+        db.flush()
+
+        new_cond = RuleCondition(
+            rule_id=new_rule.id,
+            criterion=criterion_enum,
+            operator=operator_enum,
+            target_value=target_val,
+        )
+        db.add(new_cond)
+
+        auditor_name = current_admin.get("sub", "admin")
+        timestamp_str = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
+        notes_record = f"{payload.notes} [Audited & verified by {auditor_name} at {timestamp_str}]"
+
+        pending.programme_id = prog.id
+        pending.policy_version_id = p_ver.id
+        pending.extracted_rule_type = rule_type
+        pending.extracted_conditions = cond_data
+        pending.status = PendingStatus.APPROVED
+        pending.approved_rule_id = new_rule.id
+        pending.reviewer_notes = notes_record
+        pending.reviewed_at = datetime.utcnow()
+
+        db.commit()
+        db.refresh(pending)
+    except HTTPException:
+        db.rollback()
+        raise
+    except Exception as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail=f"Database transaction failure during rule approval commit: {str(exc)}",
+        )
 
     prog_name, inst_name = _get_prog_and_inst_names(pending.programme)
 
@@ -244,14 +464,31 @@ def approve_pending_rule(
 
 
 @router.post("/pending/{pending_id}/reject", response_model=PendingRuleOut)
-def reject_pending_rule(pending_id: int, payload: RejectRuleRequest, db: Session = Depends(get_db)):
-    """Reject an unverified or invalid extracted candidate rule."""
+def reject_pending_rule(
+    pending_id: int,
+    payload: RejectRuleRequest,
+    db: Session = Depends(get_db),
+    current_admin: dict = Depends(get_current_admin),
+):
+    """Reject an unverified or invalid extracted candidate rule with recorded auditor rationale."""
     pending = db.query(PendingExtractedRule).filter(PendingExtractedRule.id == pending_id).first()
     if not pending:
         raise HTTPException(status_code=404, detail="Pending rule not found")
 
+    if pending.status == PendingStatus.APPROVED:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Cannot reject a rule candidate that has already been approved and committed to the reasoning engine."
+            ),
+        )
+
+    auditor_name = current_admin.get("sub", "admin")
+    timestamp_str = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
+    notes = f"{payload.reason} [Rejected by {auditor_name} at {timestamp_str}]"
+
     pending.status = PendingStatus.REJECTED
-    pending.reviewer_notes = payload.reason
+    pending.reviewer_notes = notes
     pending.reviewed_at = datetime.utcnow()
     db.commit()
     db.refresh(pending)
@@ -281,13 +518,30 @@ def reject_pending_rule(pending_id: int, payload: RejectRuleRequest, db: Session
 
 @router.put("/pending/{pending_id}", response_model=PendingRuleOut)
 def update_pending_rule(
-    pending_id: int, payload: UpdatePendingRuleRequest, db: Session = Depends(get_db)
+    pending_id: int,
+    payload: UpdatePendingRuleRequest,
+    db: Session = Depends(get_db),
+    current_admin: dict = Depends(get_current_admin),
 ):
     """Modify extracted rule parameters prior to approval."""
     pending = db.query(PendingExtractedRule).filter(PendingExtractedRule.id == pending_id).first()
     if not pending:
         raise HTTPException(status_code=404, detail="Pending rule not found")
 
+    if pending.status == PendingStatus.APPROVED:
+        raise HTTPException(
+            status_code=400,
+            detail="Cannot modify a rule candidate that has already been approved and committed.",
+        )
+
+    if payload.programme_id:
+        prog = db.query(Programme).filter(Programme.id == payload.programme_id).first()
+        if not prog:
+            raise HTTPException(status_code=400, detail=f"Programme #{payload.programme_id} does not exist.")
+        pending.programme_id = payload.programme_id
+
+    if payload.extracted_rule_type:
+        pending.extracted_rule_type = payload.extracted_rule_type
     if payload.description:
         pending.description = payload.description
     if payload.extracted_conditions:

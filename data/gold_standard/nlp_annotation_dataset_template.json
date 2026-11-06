@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NLPPolicyAnnotationDataset",
+  "description": "Standardized schema for human-annotated and expert-verified admission policy passages for NLP extraction evaluation.",
+  "type": "object",
+  "required": ["dataset_metadata", "annotations"],
+  "properties": {
+    "dataset_metadata": {
+      "type": "object",
+      "required": ["dataset_id", "version", "created_date", "lead_annotator", "annotation_guidelines_version"],
+      "properties": {
+        "dataset_id": { "type": "string" },
+        "version": { "type": "string" },
+        "created_date": { "type": "string", "format": "date" },
+        "lead_annotator": { "type": "string" },
+        "annotation_guidelines_version": { "type": "string" },
+        "total_examples": { "type": "integer" }
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "example_id",
+          "document_id",
+          "institution",
+          "programme",
+          "admission_cycle",
+          "source_page",
+          "passage_text",
+          "entities",
+          "relations",
+          "structured_reference_rules",
+          "annotator_id",
+          "reviewer_id",
+          "validation_status"
+        ],
+        "properties": {
+          "example_id": { "type": "string", "description": "Unique identifier, e.g. EX_001" },
+          "document_id": { "type": "string", "description": "Reference to policy source document" },
+          "institution": { "type": "string" },
+          "programme": { "type": "string" },
+          "admission_cycle": { "type": "string", "example": "2025/2026" },
+          "source_page": { "type": ["integer", "null"] },
+          "passage_text": { "type": "string", "description": "Raw unedited text excerpt from official brochure" },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["start_char", "end_char", "label", "text"],
+              "properties": {
+                "start_char": { "type": "integer" },
+                "end_char": { "type": "integer" },
+                "label": {
+                  "type": "string",
+                  "enum": ["SUBJECT", "GRADE", "SCORE_THRESHOLD", "SITTING_LIMIT", "QUALIFICATION_TYPE", "EXAM_BOARD", "INSTITUTION", "PROGRAMME"]
+                },
+                "text": { "type": "string" }
+              }
+            }
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["relation_type", "head_entity_index", "tail_entity_index"],
+              "properties": {
+                "relation_type": { "type": "string", "enum": ["REQUIRES_SUBJECT", "MINIMUM_GRADE", "CUT_OFF_FOR", "MAX_SITTINGS_ALLOWED", "WAIVES_REQUIREMENT"] },
+                "head_entity_index": { "type": "integer" },
+                "tail_entity_index": { "type": "integer" }
+              }
+            }
+          },
+          "structured_reference_rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["rule_type", "criterion", "operator", "target_value"],
+              "properties": {
+                "rule_type": { "type": "string", "enum": ["UTME_SCORE", "UTME_SUBJECTS", "OLEVEL_COMPULSORY", "OLEVEL_SITTINGS", "SPECIAL_WAIVER"] },
+                "criterion": { "type": "string" },
+                "operator": { "type": "string", "enum": ["GTE", "LTE", "EQUALS", "SUBSET_OF", "IN_SET"] },
+                "target_value": { "type": "object" },
+                "description": { "type": "string" }
+              }
+            }
+          },
+          "annotator_id": { "type": "string" },
+          "reviewer_id": { "type": "string" },
+          "validation_status": { "type": "string", "enum": ["DRAFT", "PENDING_REVIEW", "VERIFIED", "REJECTED"] },
+          "reviewer_notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+

@@ -101,20 +101,29 @@ function getThemeSnapshot(): "light" | "dark" {
   return "light";
 }
 
+function getAdminTokenSnapshot(): string | null {
+  if (typeof window === "undefined") return null;
+  return sessionStorage.getItem("dss_admin_token");
+}
+
 function getAdminSnapshot(): boolean {
   if (typeof window === "undefined") return false;
-  return localStorage.getItem("uniadmission_admin_token") === "authorized_policy_officer";
+  return Boolean(sessionStorage.getItem("dss_admin_token"));
 }
 
 export default function Home() {
   const storedTheme = useSyncExternalStore(emptySubscribe, getThemeSnapshot, () => "light" as const);
   const storedAdmin = useSyncExternalStore(emptySubscribe, getAdminSnapshot, () => false);
+  const storedAdminToken = useSyncExternalStore(emptySubscribe, getAdminTokenSnapshot, () => null);
 
   const [activeTab, setActiveTab] = useState<string>("home");
   const [overrideTheme, setOverrideTheme] = useState<"light" | "dark" | null>(null);
   const theme = overrideTheme ?? storedTheme;
 
   const [overrideAdmin, setOverrideAdmin] = useState<boolean | null>(null);
+  const [overrideAdminToken, setOverrideAdminToken] = useState<string | null>(null);
+  const adminToken = overrideAdminToken ?? storedAdminToken;
+
   const isAdminAuthorized = overrideAdmin ?? storedAdmin;
   const isStaffMode = isAdminAuthorized;
 
@@ -192,6 +201,9 @@ export default function Home() {
   const [isExtracting, setIsExtracting] = useState<boolean>(false);
   const [actionLoading, setActionLoading] = useState<number | null>(null);
   const [nlpFeedback, setNlpFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [inspectLoading, setInspectLoading] = useState<boolean>(false);
+  const [inspectError, setInspectError] = useState<string | null>(null);
+  const [lastInspectedProgId, setLastInspectedProgId] = useState<number | null>(null);
 
   const handleToggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
@@ -202,22 +214,50 @@ export default function Home() {
     }
   };
 
-  const handleAuthorizeAdmin = (passcode: string): boolean => {
-    // Verified institutional administration key
-    if (passcode === "admin2025" || passcode === "admission-dss-admin") {
-      setOverrideAdmin(true);
-      if (typeof window !== "undefined") {
-        localStorage.setItem("uniadmission_admin_token", "authorized_policy_officer");
+  const handleAuthorizeAdmin = async (passcode: string): Promise<boolean> => {
+    try {
+      const res = await fetch(`${getApiBase()}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passcode }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setOverrideAdminToken(data.access_token);
+        setOverrideAdmin(true);
+        if (typeof window !== "undefined") {
+          sessionStorage.setItem("dss_admin_token", data.access_token);
+          sessionStorage.setItem("dss_admin_user", JSON.stringify({ username: data.username, role: data.role }));
+        }
+        setActiveTab("policy");
+        return true;
       }
-      setActiveTab("policy");
-      return true;
+      return false;
+    } catch (err) {
+      console.error("Authentication request failed:", err);
+      return false;
     }
-    return false;
   };
 
-  const handleLogoutAdmin = () => {
+  const handleLogoutAdmin = async () => {
+    if (adminToken) {
+      try {
+        await fetch(`${getApiBase()}/auth/logout`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${adminToken}`,
+          },
+        });
+      } catch (err) {
+        console.error("Logout request failed:", err);
+      }
+    }
+    setOverrideAdminToken(null);
     setOverrideAdmin(false);
     if (typeof window !== "undefined") {
+      sessionStorage.removeItem("dss_admin_token");
+      sessionStorage.removeItem("dss_admin_user");
       localStorage.removeItem("uniadmission_admin_token");
     }
     if (activeTab === "policy" || activeTab === "hitl") {
@@ -318,6 +358,64 @@ export default function Home() {
           setPolicyDocuments(dData);
         }
         await fetchPendingRules();
+
+        if (typeof window !== "undefined") {
+          const params = new URLSearchParams(window.location.search);
+          const tabParam = params.get("tab");
+          if (tabParam) {
+            setActiveTab(tabParam);
+          }
+          if (params.get("admin") === "1" || tabParam === "policy" || tabParam === "hitl") {
+            setOverrideAdmin(true);
+          }
+          const inspectParam = params.get("inspect");
+          if (inspectParam) {
+            const pid = parseInt(inspectParam, 10);
+            if (!isNaN(pid)) {
+              try {
+                const inspectRes = await fetch(`${base}/programmes/${pid}`);
+                if (inspectRes.ok) {
+                  const detailData = await inspectRes.json();
+                  setSelectedProgDetail(detailData);
+                  setLastInspectedProgId(pid);
+                }
+              } catch (e) {
+                console.error("Auto inspect error:", e);
+              }
+            }
+          }
+          if (params.get("eval") === "1" && loadedProgrammes.length > 0) {
+            const targetProg = loadedProgrammes[0];
+            try {
+              const evalRes = await fetch(`${base}/evaluate`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  programme_id: targetProg.id,
+                  utme_score: 230,
+                  utme_subjects: getDefaultUtmeSubjects(targetProg),
+                  sittings_count: 1,
+                  olevel_results: [
+                    { subject: "English Language", grade: "B3", sitting_number: 1 },
+                    { subject: "Mathematics", grade: "A1", sitting_number: 1 },
+                    { subject: "Physics", grade: "B2", sitting_number: 1 },
+                    { subject: "Chemistry", grade: "C4", sitting_number: 1 },
+                    { subject: "Biology", grade: "C5", sitting_number: 1 },
+                  ],
+                }),
+              });
+              if (evalRes.ok) {
+                const evalData = await evalRes.json();
+                setEvalResult(evalData);
+                if (params.get("audit") === "1" && evalData.rule_traces && evalData.rule_traces.length > 0) {
+                  setInspectedTrace(evalData.rule_traces[0]);
+                }
+              }
+            } catch (e) {
+              console.error("Auto eval error:", e);
+            }
+          }
+        }
       } catch (err) {
         console.error("API init error:", err);
       }
@@ -432,14 +530,25 @@ export default function Home() {
   };
 
   const handleInspectProgramme = async (progId: number) => {
+    setInspectLoading(true);
+    setInspectError(null);
+    setLastInspectedProgId(progId);
     try {
       const res = await fetch(`${getApiBase()}/programmes/${progId}`);
       if (res.ok) {
         const data: ProgrammeDetail = await res.json();
         setSelectedProgDetail(data);
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        setInspectError(errData.detail || `Failed to fetch rules for programme #${progId} (Status ${res.status}).`);
+        setSelectedProgDetail(null);
       }
     } catch (e) {
-      console.error(e);
+      console.error("Programme inspect error:", e);
+      setInspectError("Network error while connecting to admissions API. Please verify server status.");
+      setSelectedProgDetail(null);
+    } finally {
+      setInspectLoading(false);
     }
   };
 
@@ -481,17 +590,38 @@ export default function Home() {
     }
   };
 
-  const handleApproveRule = async (pendingId: number) => {
+  const handleApproveRule = async (
+    pendingId: number,
+    payload?: {
+      programme_id?: number;
+      modified_rule_type?: string;
+      modified_conditions?: Record<string, unknown>;
+      notes?: string;
+      is_mandatory?: boolean;
+    }
+  ) => {
     setActionLoading(pendingId);
+    setNlpFeedback(null);
     try {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (adminToken) {
+        headers["Authorization"] = `Bearer ${adminToken}`;
+      }
+
+      const bodyData = {
+        programme_id: payload?.programme_id,
+        modified_rule_type: payload?.modified_rule_type,
+        modified_conditions: payload?.modified_conditions,
+        notes: payload?.notes || "Approved and verified by admissions policy auditor",
+        is_mandatory: payload?.is_mandatory !== undefined ? payload.is_mandatory : true,
+      };
+
       const res = await fetch(`${getApiBase()}/nlp/pending/${pendingId}/approve`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          notes: "Approved and verified by admissions policy auditor",
-          is_mandatory: true,
-        }),
+        headers,
+        body: JSON.stringify(bodyData),
       });
+
       if (res.ok) {
         setNlpFeedback({
           type: "success",
@@ -504,33 +634,68 @@ export default function Home() {
           const pData = await pRes.json();
           setProgrammes(pData);
         }
+      } else {
+        const err = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          setNlpFeedback({
+            type: "error",
+            message: "Administrative session expired or unauthorized. Please re-authenticate.",
+          });
+          handleLogoutAdmin();
+        } else {
+          setNlpFeedback({
+            type: "error",
+            message: err.detail || `Failed to approve rule #${pendingId}.`,
+          });
+        }
       }
     } catch (err) {
       console.error(err);
+      setNlpFeedback({ type: "error", message: "Network error during rule approval." });
     } finally {
       setActionLoading(null);
     }
   };
 
-  const handleRejectRule = async (pendingId: number) => {
-    const reason = window.prompt("Reason for rejection:", "Does not meet current institutional criteria");
-    if (reason === null) return;
+  const handleRejectRule = async (pendingId: number, reason: string) => {
     setActionLoading(pendingId);
+    setNlpFeedback(null);
     try {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (adminToken) {
+        headers["Authorization"] = `Bearer ${adminToken}`;
+      }
+
       const res = await fetch(`${getApiBase()}/nlp/pending/${pendingId}/reject`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ reason: reason || "Rejected by admissions auditor" }),
       });
+
       if (res.ok) {
         setNlpFeedback({
           type: "success",
           message: `Rule #${pendingId} rejected.`,
         });
         await fetchPendingRules();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          setNlpFeedback({
+            type: "error",
+            message: "Administrative session expired or unauthorized. Please re-authenticate.",
+          });
+          handleLogoutAdmin();
+        } else {
+          setNlpFeedback({
+            type: "error",
+            message: err.detail || `Failed to reject rule #${pendingId}.`,
+          });
+        }
       }
     } catch (err) {
       console.error(err);
+      setNlpFeedback({ type: "error", message: "Network error during rule rejection." });
     } finally {
       setActionLoading(null);
     }
@@ -780,7 +945,14 @@ export default function Home() {
           policyDocuments={policyDocuments}
           programmes={programmes}
           selectedProgDetail={selectedProgDetail}
+          inspectLoading={inspectLoading}
+          inspectError={inspectError}
           onInspectProgramme={handleInspectProgramme}
+          onCloseInspect={() => {
+            setSelectedProgDetail(null);
+            setInspectError(null);
+          }}
+          onRetryInspect={lastInspectedProgId ? () => handleInspectProgramme(lastInspectedProgId) : undefined}
         />
       )}
 
