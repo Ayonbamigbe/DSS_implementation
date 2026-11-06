@@ -1,13 +1,130 @@
 {
   "base_model": "distilbert/distilbert-base-cased",
+  "dataset_version": "1.1.0-working-reconciled",
+  "dataset_sha256": "c164b8dbf7300804295ea52393c1144b04bdcc2663c74556a8153f34386c0a0d",
+  "split_manifest_id": "NLP_POLICY_CORPUS_SPLIT_MANIFEST_V1",
+  "split_scheme": "scheme_a_document_grouped",
+  "random_seed": 42,
   "epochs": 8,
   "learning_rate": 4e-05,
-  "train_passages": 35,
-  "held_out_test_passages": 15,
-  "train_range": "EX_001 to EX_035",
-  "test_range": "EX_036 to EX_050",
+  "weight_decay": 0.01,
+  "train_passages": 33,
+  "validation_passages": 5,
+  "held_out_test_passages": 12,
+  "train_passage_ids": [
+    "EX_001",
+    "EX_005",
+    "EX_008",
+    "EX_013",
+    "EX_022",
+    "EX_026",
+    "EX_032",
+    "EX_039",
+    "EX_041",
+    "EX_045",
+    "EX_050",
+    "EX_004",
+    "EX_011",
+    "EX_015",
+    "EX_025",
+    "EX_029",
+    "EX_034",
+    "EX_038",
+    "EX_043",
+    "EX_049",
+    "EX_002",
+    "EX_007",
+    "EX_012",
+    "EX_021",
+    "EX_027",
+    "EX_031",
+    "EX_040",
+    "EX_044",
+    "EX_047",
+    "EX_009",
+    "EX_035",
+    "EX_010",
+    "EX_019"
+  ],
+  "val_passage_ids": [
+    "EX_016",
+    "EX_030",
+    "EX_014",
+    "EX_033",
+    "EX_037"
+  ],
+  "test_passage_ids": [
+    "EX_003",
+    "EX_020",
+    "EX_028",
+    "EX_042",
+    "EX_017",
+    "EX_023",
+    "EX_048",
+    "EX_006",
+    "EX_018",
+    "EX_024",
+    "EX_036",
+    "EX_046"
+  ],
+  "train_institutions": [
+    "Ahmadu Bello University",
+    "Bayero University Kano",
+    "Federal University of Technology Minna",
+    "University of Benin",
+    "University of Ibadan",
+    "University of Lagos"
+  ],
+  "test_institutions": [
+    "Covenant University",
+    "JAMB National Benchmark",
+    "Obafemi Awolowo University"
+  ],
   "device": "mps",
-  "final_loss": 0.0195,
+  "epoch_losses": [
+    {
+      "epoch": 1,
+      "train_loss": 1.902,
+      "val_loss": 1.2792
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8256,
+      "val_loss": 0.7349
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3465,
+      "val_loss": 0.4674
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2007,
+      "val_loss": 0.3364
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1042,
+      "val_loss": 0.2776
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0687,
+      "val_loss": 0.2129
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0359,
+      "val_loss": 0.2021
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0254,
+      "val_loss": 0.1892
+    }
+  ],
+  "final_train_loss": 0.0254,
+  "final_val_loss": 0.1892,
   "labels": [
     "O",
     "B-INSTITUTION",

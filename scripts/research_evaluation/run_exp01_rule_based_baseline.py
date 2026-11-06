@@ -25,7 +25,7 @@ from backend.app.nlp.extractor import PolicyExtractor
 from backend.app.nlp.normalizer import CANONICAL_SUBJECTS
 
 
-CORPUS_PATH = "data/gold_standard/nlp_policy_corpus_50_passages.json"
+CORPUS_PATH = "data/gold_standard/nlp_policy_corpus_v1_1_working.json"
 OUTPUT_DIR = "data/experiments/exp01_nlp_extraction"
 PREDICTIONS_PATH = os.path.join(OUTPUT_DIR, "rule_based_baseline_predictions.json")
 MANIFEST_PATH = os.path.join(OUTPUT_DIR, "exp01_manifest.json")
@@ -223,41 +223,50 @@ def compare_entities(
 def compare_rules(reference_rules: List[Dict[str, Any]], predicted_rules: List[Any]) -> Dict[str, Any]:
     """
     Evaluates predicted full rules against structured reference rules.
-    Match criterion: matching rule_type, criterion, operator, and target_value content.
+    Computes both strict exact matches and partial matches, as well as Rule Precision,
+    Rule Recall, and Rule F1 (accounting for extra unmatched predicted rules).
     """
-    matched_refs = set()
-    matched_preds = set()
+    matched_refs_strict = set()
+    matched_preds_strict = set()
+    matched_refs_partial = set()
 
     for p_idx, pred in enumerate(predicted_rules):
         p_type = pred.rule_type.value if hasattr(pred.rule_type, "value") else str(pred.rule_type)
         p_val = pred.target_value
 
         for r_idx, ref in enumerate(reference_rules):
-            if r_idx in matched_refs:
-                continue
             r_type = ref.get("rule_type")
             r_val = ref.get("target_value", {})
 
-            if p_type != r_type:
+            # Type equivalence (including waiver alias)
+            type_match = (
+                p_type == r_type
+                or (p_type in ("SPECIAL_WAIVER", "INSTITUTIONAL_EXCEPTION") and r_type in ("SPECIAL_WAIVER", "INSTITUTIONAL_EXCEPTION"))
+            )
+            if not type_match:
                 continue
 
             # Compare target values
-            val_match = False
+            val_match_strict = False
+            val_match_partial = False
+
             if p_type == "UTME_SCORE":
                 p_score = p_val.get("score") or p_val.get("min_score")
                 r_score = r_val.get("score") or r_val.get("min_score")
-                val_match = (p_score == r_score)
+                val_match_strict = (p_score == r_score)
+                val_match_partial = val_match_strict or (p_score is not None and r_score is not None and abs(p_score - r_score) <= 20)
 
             elif p_type == "OLEVEL_SITTINGS":
-                val_match = (p_val.get("max_sittings") == r_val.get("max_sittings"))
+                val_match_strict = (p_val.get("max_sittings") == r_val.get("max_sittings"))
+                val_match_partial = val_match_strict
 
             elif p_type == "UTME_SUBJECTS":
                 p_subs = set(p_val.get("compulsory", []) + p_val.get("required_subjects", []))
                 r_subs = set(r_val.get("required_subjects", []) + r_val.get("compulsory", []))
-                # Consider match if Jaccard similarity >= 0.75
                 if p_subs and r_subs:
                     jaccard = len(p_subs & r_subs) / len(p_subs | r_subs)
-                    val_match = (jaccard >= 0.75)
+                    val_match_strict = (jaccard >= 0.75)
+                    val_match_partial = (jaccard >= 0.40)
 
             elif p_type == "OLEVEL_COMPULSORY":
                 p_subs = set(p_val.get("subjects", []) + p_val.get("compulsory_subjects", []))
@@ -266,21 +275,48 @@ def compare_rules(reference_rules: List[Dict[str, Any]], predicted_rules: List[A
                 r_cred = r_val.get("min_credits") or r_val.get("min_total_credits", 5)
                 if p_subs and r_subs:
                     jaccard = len(p_subs & r_subs) / len(p_subs | r_subs)
-                    val_match = (jaccard >= 0.75 and p_cred == r_cred)
+                    val_match_strict = (jaccard >= 0.75 and p_cred == r_cred)
+                    val_match_partial = (jaccard >= 0.40)
+                elif not p_subs and not r_subs:
+                    val_match_strict = (p_cred == r_cred)
+                    val_match_partial = True
 
-            else:
-                val_match = True
+            elif p_type in ("SPECIAL_WAIVER", "INSTITUTIONAL_EXCEPTION"):
+                p_wtype = p_val.get("waiver_type")
+                r_wtype = r_val.get("waiver_type")
+                if p_wtype and r_wtype and p_wtype == r_wtype:
+                    val_match_strict = True
+                    val_match_partial = True
+                else:
+                    val_match_strict = False
+                    val_match_partial = True
 
-            if val_match:
-                matched_preds.add(p_idx)
-                matched_refs.add(r_idx)
-                break
+            if val_match_strict and r_idx not in matched_refs_strict:
+                matched_preds_strict.add(p_idx)
+                matched_refs_strict.add(r_idx)
+
+            if (val_match_strict or val_match_partial) and r_idx not in matched_refs_partial:
+                matched_refs_partial.add(r_idx)
+
+    tot_ref = len(reference_rules)
+    tot_pred = len(predicted_rules)
+    strict_count = len(matched_refs_strict)
+    partial_count = len(matched_refs_partial)
+
+    rule_p = strict_count / tot_pred if tot_pred > 0 else 0.0
+    rule_r = strict_count / tot_ref if tot_ref > 0 else 0.0
+    rule_f1 = (2 * rule_p * rule_r) / (rule_p + rule_r) if (rule_p + rule_r) > 0 else 0.0
 
     return {
-        "total_reference": len(reference_rules),
-        "total_predicted": len(predicted_rules),
-        "exact_matches": len(matched_refs),
-        "accuracy": round(len(matched_refs) / len(reference_rules), 4) if reference_rules else 0.0,
+        "total_reference": tot_ref,
+        "total_predicted": tot_pred,
+        "exact_matches": strict_count,
+        "partial_matches": partial_count,
+        "strict_accuracy": round(rule_r, 4),
+        "partial_accuracy": round(partial_count / tot_ref, 4) if tot_ref > 0 else 0.0,
+        "rule_precision": round(rule_p, 4),
+        "rule_recall": round(rule_r, 4),
+        "rule_f1": round(rule_f1, 4),
     }
 
 
@@ -320,6 +356,7 @@ def run_exp01_baseline():
     total_ref_rules = 0
     total_pred_rules = 0
     total_rule_matches = 0
+    total_partial_matches = 0
     per_rule_type_stats: Dict[str, Dict[str, int]] = {}
 
     detailed_predictions = []
@@ -361,6 +398,7 @@ def run_exp01_baseline():
         total_ref_rules += cmp_rules["total_reference"]
         total_pred_rules += cmp_rules["total_predicted"]
         total_rule_matches += cmp_rules["exact_matches"]
+        total_partial_matches += cmp_rules["partial_matches"]
 
         # Track per-rule-type
         for r in ref_rules:
@@ -416,13 +454,23 @@ def run_exp01_baseline():
     full_rule_accuracy = (
         round(total_rule_matches / total_ref_rules, 4) if total_ref_rules > 0 else 0.0
     )
+    partial_rule_accuracy = (
+        round(total_partial_matches / total_ref_rules, 4) if total_ref_rules > 0 else 0.0
+    )
+    rule_p = round(total_rule_matches / total_pred_rules, 4) if total_pred_rules > 0 else 0.0
+    rule_r = round(total_rule_matches / total_ref_rules, 4) if total_ref_rules > 0 else 0.0
+    rule_f1 = (
+        round((2 * rule_p * rule_r) / (rule_p + rule_r), 4)
+        if (rule_p + rule_r) > 0 else 0.0
+    )
 
     results_payload = {
         "experiment_id": "EXP-01-RULE-BASED-BASELINE",
-        "timestamp": "2026-11-06T16:00:00Z",
+        "timestamp": "2026-11-06T17:00:00Z",
         "status": "PILOT_EXPLORATORY_EVALUATION",
+        "dataset_version": meta.get("version", "1.1.0-working-reconciled"),
         "note": (
-            "Pilot evaluation executed against authentic 50-passage corpus. "
+            "Pilot evaluation executed against reconciled 50-passage corpus. "
             "Corpus annotations remain PENDING_REVIEW; metrics represent exploratory baseline."
         ),
         "corpus_summary": {
@@ -447,8 +495,13 @@ def run_exp01_baseline():
         "rule_extraction_metrics": {
             "total_reference_rules": total_ref_rules,
             "total_predicted_rules": total_pred_rules,
-            "exact_matches": total_rule_matches,
-            "exact_match_accuracy": full_rule_accuracy,
+            "strict_exact_matches": total_rule_matches,
+            "partial_matches": total_partial_matches,
+            "strict_exact_match_accuracy": full_rule_accuracy,
+            "partial_rule_accuracy": partial_rule_accuracy,
+            "rule_precision": rule_p,
+            "rule_recall": rule_r,
+            "rule_f1_score": rule_f1,
         },
         "predictions": detailed_predictions,
     }

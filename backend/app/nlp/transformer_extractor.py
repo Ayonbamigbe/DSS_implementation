@@ -167,118 +167,258 @@ class TransformerAdmissionExtractor:
         programme_code: str = "PROG",
     ) -> List[ExtractedRuleCandidate]:
         """
-        Entity-to-rule relation projection: Maps neural entity spans into structured AdmissionRule candidates.
+        Clause-aware entity-to-rule relation projection:
+        Maps neural entity spans into structured AdmissionRule candidates by decomposing passages
+        into semantic clause units (scores, sittings, UTME combinations, O-Level requirements, waivers).
         """
         results: List[ExtractedRuleCandidate] = []
         text_lower = raw_text.lower()
 
-        # Group entities by label
-        entities_by_label: Dict[str, List[Dict[str, Any]]] = {}
-        for ent in entities:
-            entities_by_label.setdefault(ent["label"], []).append(ent)
+        # Step 1: Segment into logical clauses
+        clause_splits = re.split(r"(?<=[.;\n])\s+|(?<=\bUTME:)\s*|(?<=\bO-Level:)\s*", raw_text)
+        clauses = [c.strip() for c in clause_splits if c.strip() and c.strip() not in ("UTME:", "O-Level:")]
+        if not clauses:
+            clauses = [raw_text.strip()]
 
         # 1. UTME Cut-off Score Rule
-        score_ents = entities_by_label.get("SCORE_THRESHOLD", [])
-        if score_ents:
-            for sent in score_ents:
-                score_str = re.sub(r"[^\d]", "", sent["text"])
-                if score_str and score_str.isdigit():
-                    score_val = int(score_str)
-                    if 140 <= score_val <= 400:
-                        results.append(
-                            ExtractedRuleCandidate(
-                                rule_type=RuleType.UTME_SCORE,
-                                rule_code=f"EXT_{programme_code}_SCORE_{score_val}",
-                                description=f"Minimum UTME composite score of {score_val} required for admission",
-                                criterion=CriterionType.MIN_SCORE,
-                                operator=ComparisonOperator.GTE,
-                                target_value={"min_score": score_val},
-                                confidence_score=0.92,
-                                source_citation=citation,
-                                source_page=page,
-                                raw_text=raw_text,
-                            )
+        score_handled = False
+        for clause in clauses:
+            cl = clause.lower()
+            if any(k in cl for k in ("score", "cut-off", "cutoff", "mark", "aggregate", "minimum")) and not any(
+                k in cl for k in ("pass in", "d7", "e8")
+            ):
+                score_match = re.search(r"\b(1[4-9]\d|[2-3]\d\d|400)\b", clause)
+                if score_match:
+                    score_val = int(score_match.group(1))
+                    results.append(
+                        ExtractedRuleCandidate(
+                            rule_type=RuleType.UTME_SCORE,
+                            rule_code=f"EXT_{programme_code}_SCORE_{score_val}",
+                            description=f"Minimum UTME composite score of {score_val} required for admission",
+                            criterion=CriterionType.MIN_SCORE,
+                            operator=ComparisonOperator.GTE,
+                            target_value={"min_score": score_val},
+                            confidence_score=0.92,
+                            source_citation=citation,
+                            source_page=page,
+                            raw_text=clause,
                         )
-                        break
+                    )
+                    score_handled = True
+                    break
 
-        # 2. O-Level Sitting Restriction Rule
-        sitting_ents = entities_by_label.get("SITTING_LIMIT", [])
-        if sitting_ents:
-            s_text = sitting_ents[0]["text"]
-            sittings = normalize_sittings(s_text)
-            if sittings is not None:
+        if not score_handled:
+            score_match = re.search(r"\b(?:utme|cut-off|score)\s*(?:is|of|mark)?\s*:?\s*(1[4-9]\d|[2-3]\d\d|400)\b", text_lower)
+            if score_match:
+                score_val = int(score_match.group(1))
                 results.append(
                     ExtractedRuleCandidate(
-                        rule_type=RuleType.OLEVEL_SITTINGS,
-                        rule_code=f"EXT_{programme_code}_SITTINGS_{sittings}",
-                        description=f"Candidate qualifications accepted in maximum of {sittings} sitting(s)",
-                        criterion=CriterionType.MAX_SITTINGS,
-                        operator=ComparisonOperator.LTE,
-                        target_value={"max_sittings": sittings},
-                        confidence_score=0.95,
+                        rule_type=RuleType.UTME_SCORE,
+                        rule_code=f"EXT_{programme_code}_SCORE_{score_val}",
+                        description=f"Minimum UTME composite score of {score_val} required for admission",
+                        criterion=CriterionType.MIN_SCORE,
+                        operator=ComparisonOperator.GTE,
+                        target_value={"min_score": score_val},
+                        confidence_score=0.90,
                         source_citation=citation,
                         source_page=page,
                         raw_text=raw_text,
                     )
                 )
 
-        # 3. Subject-Related Rules (UTME vs O-Level Partitioning)
-        subject_ents = entities_by_label.get("SUBJECT", [])
-        if subject_ents:
-            normalized_subjects = []
-            for sent in subject_ents:
-                norm = normalize_subject(sent["text"])
-                if norm and norm not in normalized_subjects:
-                    normalized_subjects.append(norm)
-
-            if normalized_subjects:
-                # Check for O-Level context
-                has_olevel = (
-                    "QUALIFICATION_TYPE" in entities_by_label
-                    or any(k in text_lower for k in ("credit", "credits", "o-level", "ssce", "waec", "neco"))
-                )
-                if has_olevel and len(normalized_subjects) >= 3:
-                    total_credits, min_grade = extract_credit_count(raw_text)
+        # 2. O-Level Sitting Restriction Rule
+        sitting_handled = False
+        for clause in clauses:
+            cl = clause.lower()
+            if any(k in cl for k in ("sitting", "sittings", "diet")):
+                sittings = normalize_sittings(clause)
+                if sittings is not None:
+                    desc = f"Maximum of {sittings} examination sitting{'s' if sittings > 1 else ''}"
                     results.append(
                         ExtractedRuleCandidate(
-                            rule_type=RuleType.OLEVEL_COMPULSORY,
-                            rule_code=f"EXT_{programme_code}_OLEVEL_COMP",
-                            description=(
-                                f"Requires minimum {total_credits} credit passes ({min_grade} or higher) "
-                                f"including: {', '.join(normalized_subjects)}"
-                            ),
-                            criterion=CriterionType.MIN_GRADE,
+                            rule_type=RuleType.OLEVEL_SITTINGS,
+                            rule_code=f"EXT_{programme_code}_SITTINGS_{sittings}",
+                            description=desc,
+                            criterion=CriterionType.MAX_SITTINGS,
                             operator=ComparisonOperator.LTE,
-                            target_value={
-                                "compulsory_subjects": normalized_subjects,
-                                "min_grade": min_grade,
-                                "min_credits": total_credits,
-                            },
-                            confidence_score=0.89,
+                            target_value={"max_sittings": sittings},
+                            confidence_score=0.95,
                             source_citation=citation,
                             source_page=page,
-                            raw_text=raw_text,
+                            raw_text=clause,
                         )
                     )
+                    sitting_handled = True
+                    break
 
-                # Check for UTME Subject context
-                has_utme = any(k in text_lower for k in ("utme", "jamb", "plus english", "subject combination"))
-                if has_utme and len(normalized_subjects) >= 3:
-                    utme_subs = list(normalized_subjects)
-                    if "English Language" not in utme_subs:
-                        utme_subs.insert(0, "English Language")
+        if not sitting_handled:
+            sittings = normalize_sittings(raw_text)
+            if sittings is not None:
+                results.append(
+                    ExtractedRuleCandidate(
+                        rule_type=RuleType.OLEVEL_SITTINGS,
+                        rule_code=f"EXT_{programme_code}_SITTINGS_{sittings}",
+                        description=f"Maximum of {sittings} examination sitting{'s' if sittings > 1 else ''}",
+                        criterion=CriterionType.MAX_SITTINGS,
+                        operator=ComparisonOperator.LTE,
+                        target_value={"max_sittings": sittings},
+                        confidence_score=0.92,
+                        source_citation=citation,
+                        source_page=page,
+                        raw_text=raw_text,
+                    )
+                )
+
+        # 3. UTME Subject Combination Rule (Clause-specific parsing)
+        for clause in clauses:
+            cl = clause.lower()
+            is_utme_sub_clause = any(k in cl for k in ("utme subject", "utme:", "jamb subject", "subject combination")) or (
+                "utme" in cl and any(k in cl for k in ("english", "mathematics", "physics", "chemistry", "biology", "economics", "any three"))
+            )
+            if is_utme_sub_clause and not ("o-level" in cl or "o'level" in cl or "credits" in cl):
+                clause_subs = []
+                for s_key, s_canonical in CANONICAL_SUBJECTS.items():
+                    if re.search(r"\b" + re.escape(s_key) + r"\b", cl):
+                        if s_canonical not in clause_subs:
+                            clause_subs.append(s_canonical)
+
+                if clause_subs:
+                    compulsory = []
+                    electives = []
+                    split_parts = re.split(r"\b(?:and\s+any\s+(?:one|two|three)|any\s+(?:one|two|three)\s+of)\b", cl)
+                    if len(split_parts) > 1:
+                        core_part = split_parts[0]
+                        elec_part = split_parts[1]
+                        for s in clause_subs:
+                            if s.lower() in core_part:
+                                compulsory.append(s)
+                            elif s.lower() in elec_part:
+                                electives.append(s)
+                    else:
+                        compulsory = clause_subs
+
+                    if "English Language" not in compulsory and "english" in cl:
+                        compulsory.insert(0, "English Language")
+                    elif not compulsory and "English Language" in clause_subs:
+                        compulsory = ["English Language"]
+
+                    target_val = {"required_subjects": compulsory if compulsory else clause_subs}
+                    if electives:
+                        target_val["electives"] = electives
+
                     results.append(
                         ExtractedRuleCandidate(
                             rule_type=RuleType.UTME_SUBJECTS,
                             rule_code=f"EXT_{programme_code}_UTME_SUBS",
-                            description=f"Mandatory UTME Subject Combination: {', '.join(utme_subs[:4])}",
+                            description=f"Mandatory UTME Subject Combination: {', '.join(compulsory if compulsory else clause_subs)}",
                             criterion=CriterionType.REQUIRED_SUBJECT_SET,
                             operator=ComparisonOperator.SUBSET_OF,
-                            target_value={"required_subjects": utme_subs[:4]},
+                            target_value=target_val,
+                            confidence_score=0.90,
+                            source_citation=citation,
+                            source_page=page,
+                            raw_text=clause,
+                        )
+                    )
+                    break
+
+        # 4. O-Level Compulsory & Credit Requirement Rule (Clause-specific parsing)
+        for clause in clauses:
+            cl = clause.lower()
+            is_olevel_clause = any(k in cl for k in ("credit", "credits", "o-level", "o'level", "ssce", "waec", "neco", "passes"))
+            if is_olevel_clause and not (cl.startswith("minimum utme") or cl.startswith("utme cut-off")):
+                total_credits, min_grade = extract_credit_count(clause)
+                if total_credits is None or total_credits == 0:
+                    total_credits = 5
+                if min_grade is None:
+                    min_grade = "C6"
+
+                clause_subs = []
+                inc_match = re.search(r"\bincluding\s+([^.;\n]+)", cl)
+                search_text = inc_match.group(1) if inc_match else cl
+
+                for s_key, s_canonical in CANONICAL_SUBJECTS.items():
+                    if re.search(r"\b" + re.escape(s_key) + r"\b", search_text):
+                        if s_canonical not in clause_subs:
+                            clause_subs.append(s_canonical)
+
+                split_parts = re.split(r"\b(?:and\s+any\s+(?:one|two|three|four)\s+other|and\s+any\s+(?:other|one|two))\b", cl)
+                if len(split_parts) > 1:
+                    core_part = split_parts[0]
+                    core_subs = [s for s in clause_subs if s.lower() in core_part]
+                    if core_subs:
+                        clause_subs = core_subs
+
+                target_val = {
+                    "compulsory_subjects": clause_subs,
+                    "min_credits": total_credits,
+                    "max_grade": min_grade,
+                }
+                desc = (
+                    f"Requires {total_credits} O-Level credit passes ({min_grade} or higher) "
+                    f"including {', '.join(clause_subs)}" if clause_subs
+                    else f"Requires {total_credits} O-Level credit passes ({min_grade} or higher)"
+                )
+                results.append(
+                    ExtractedRuleCandidate(
+                        rule_type=RuleType.OLEVEL_COMPULSORY,
+                        rule_code=f"EXT_{programme_code}_OLEVEL_CREDITS",
+                        description=desc,
+                        criterion=CriterionType.MIN_GRADE if not clause_subs else CriterionType.COMPULSORY_SUBJECTS,
+                        operator=ComparisonOperator.SUBSET_OF if clause_subs else ComparisonOperator.LTE,
+                        target_value=target_val,
+                        confidence_score=0.91,
+                        source_citation=citation,
+                        source_page=page,
+                        raw_text=clause,
+                    )
+                )
+                break
+
+        # 5. Special Considerations, Waivers & Institutional Remarks
+        for clause in clauses:
+            cl = clause.lower()
+            is_waiver = any(k in cl for k in (
+                "special consideration", "special waiver", "waiver", "concession",
+                "accepts a pass", "acceptable", "age", "sixteen"
+            ))
+            if is_waiver:
+                age_match = re.search(r"\b(?:attained\s+)?(sixteen|16)\s*(?:\(\d+\)\s*)?years?\b", cl)
+                if age_match:
+                    results.append(
+                        ExtractedRuleCandidate(
+                            rule_type=RuleType.INSTITUTIONAL_EXCEPTION,
+                            rule_code=f"EXT_{programme_code}_AGE_LIMIT",
+                            description="Minimum age requirement of 16 years by matriculation deadline",
+                            criterion=CriterionType.SPECIAL_OVERRIDE,
+                            operator=ComparisonOperator.GTE,
+                            target_value={"waiver_type": "MIN_AGE", "min_age": 16},
+                            confidence_score=0.92,
+                            source_citation=citation,
+                            source_page=page,
+                            raw_text=clause,
+                        )
+                    )
+
+                concession_sub = None
+                for s_key, s_canonical in CANONICAL_SUBJECTS.items():
+                    if f"pass in {s_key}" in cl or f"{s_key} pass" in cl:
+                        concession_sub = s_canonical
+                        break
+                if concession_sub:
+                    allowed = "D7" if "d7" in cl else ("E8" if "e8" in cl else "PASS")
+                    results.append(
+                        ExtractedRuleCandidate(
+                            rule_type=RuleType.INSTITUTIONAL_EXCEPTION,
+                            rule_code=f"EXT_{programme_code}_CONCESSION_{concession_sub.upper()[:4]}",
+                            description=f"Concessional pass ({allowed}) acceptable in {concession_sub}",
+                            criterion=CriterionType.SPECIAL_OVERRIDE,
+                            operator=ComparisonOperator.CUSTOM,
+                            target_value={"waiver_type": "CONCESSIONAL_PASS", "subject": concession_sub, "allowed_pass": allowed},
                             confidence_score=0.88,
                             source_citation=citation,
                             source_page=page,
-                            raw_text=raw_text,
+                            raw_text=clause,
                         )
                     )
 

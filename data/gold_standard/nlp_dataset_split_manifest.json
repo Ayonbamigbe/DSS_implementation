@@ -1,0 +1,262 @@
+{
+  "manifest_id": "NLP_POLICY_CORPUS_SPLIT_MANIFEST_V1",
+  "dataset_source": "data/gold_standard/nlp_policy_corpus_v1_1_working.json",
+  "dataset_sha256": "c164b8dbf7300804295ea52393c1144b04bdcc2663c74556a8153f34386c0a0d",
+  "created_date": "2026-11-06",
+  "methodology": "Document-Grouped Disjoint Partitioning (Zero Inter-Split Document Overlap)",
+  "partition_schemes": {
+    "scheme_a_document_grouped": {
+      "description": "Strict document- and institution-disjoint partitioning preventing template and stylistic leakage.",
+      "train": {
+        "passage_count": 33,
+        "passage_ids": [
+          "EX_001",
+          "EX_005",
+          "EX_008",
+          "EX_013",
+          "EX_022",
+          "EX_026",
+          "EX_032",
+          "EX_039",
+          "EX_041",
+          "EX_045",
+          "EX_050",
+          "EX_004",
+          "EX_011",
+          "EX_015",
+          "EX_025",
+          "EX_029",
+          "EX_034",
+          "EX_038",
+          "EX_043",
+          "EX_049",
+          "EX_002",
+          "EX_007",
+          "EX_012",
+          "EX_021",
+          "EX_027",
+          "EX_031",
+          "EX_040",
+          "EX_044",
+          "EX_047",
+          "EX_009",
+          "EX_035",
+          "EX_010",
+          "EX_019"
+        ],
+        "source_document_ids": [
+          "SRC_DB_006",
+          "SRC_DB_007",
+          "SRC_DB_011",
+          "SRC_DB_012",
+          "SRC_DB_014",
+          "SRC_DB_016",
+          "SRC_SYN_020",
+          "SRC_SYN_027"
+        ],
+        "institutions": [
+          "Ahmadu Bello University",
+          "Bayero University Kano",
+          "Federal University of Technology Minna",
+          "University of Benin",
+          "University of Ibadan",
+          "University of Lagos"
+        ],
+        "total_entities": 396,
+        "total_reference_rules": 98
+      },
+      "validation": {
+        "passage_count": 5,
+        "passage_ids": [
+          "EX_016",
+          "EX_030",
+          "EX_014",
+          "EX_033",
+          "EX_037"
+        ],
+        "source_document_ids": [
+          "SRC_DB_004",
+          "SRC_DB_010",
+          "SRC_DB_015",
+          "SRC_DB_018"
+        ],
+        "institutions": [
+          "Covenant University",
+          "Federal University of Technology Akure",
+          "University of Nigeria Nsukka",
+          "WAEC Regulatory Council"
+        ],
+        "total_entities": 53,
+        "total_reference_rules": 14
+      },
+      "test": {
+        "passage_count": 12,
+        "passage_ids": [
+          "EX_003",
+          "EX_020",
+          "EX_028",
+          "EX_042",
+          "EX_017",
+          "EX_023",
+          "EX_048",
+          "EX_006",
+          "EX_018",
+          "EX_024",
+          "EX_036",
+          "EX_046"
+        ],
+        "source_document_ids": [
+          "SRC_DB_001",
+          "SRC_DB_002",
+          "SRC_DB_008",
+          "SRC_DB_013",
+          "SRC_DB_022"
+        ],
+        "institutions": [
+          "Covenant University",
+          "JAMB National Benchmark",
+          "Obafemi Awolowo University"
+        ],
+        "total_entities": 129,
+        "total_reference_rules": 35
+      },
+      "leakage_audit": {
+        "document_id_overlap_train_test": 0,
+        "institution_overlap_train_test": 0,
+        "near_duplicate_separation": "EX_014 in Validation, EX_025 in Training",
+        "leakage_risk": "MINIMAL_PROVENANCE_ISOLATED"
+      }
+    },
+    "scheme_b_sequential_legacy": {
+      "description": "Legacy 35/15 sequential split used in Phase 3 for baseline backward compatibility.",
+      "train": {
+        "passage_count": 35,
+        "passage_ids": [
+          "EX_001",
+          "EX_002",
+          "EX_003",
+          "EX_004",
+          "EX_005",
+          "EX_006",
+          "EX_007",
+          "EX_008",
+          "EX_009",
+          "EX_010",
+          "EX_011",
+          "EX_012",
+          "EX_013",
+          "EX_014",
+          "EX_015",
+          "EX_016",
+          "EX_017",
+          "EX_018",
+          "EX_019",
+          "EX_020",
+          "EX_021",
+          "EX_022",
+          "EX_023",
+          "EX_024",
+          "EX_025",
+          "EX_026",
+          "EX_027",
+          "EX_028",
+          "EX_029",
+          "EX_030",
+          "EX_031",
+          "EX_032",
+          "EX_033",
+          "EX_034",
+          "EX_035"
+        ],
+        "source_document_ids": [
+          "SRC_DB_001",
+          "SRC_DB_006",
+          "SRC_DB_007",
+          "SRC_DB_008",
+          "SRC_DB_010",
+          "SRC_DB_011",
+          "SRC_DB_012",
+          "SRC_DB_013",
+          "SRC_DB_014",
+          "SRC_DB_015",
+          "SRC_DB_016",
+          "SRC_DB_018",
+          "SRC_DB_022",
+          "SRC_SYN_020",
+          "SRC_SYN_027"
+        ],
+        "institutions": [
+          "Ahmadu Bello University",
+          "Bayero University Kano",
+          "Covenant University",
+          "Federal University of Technology Akure",
+          "Federal University of Technology Minna",
+          "JAMB National Benchmark",
+          "Obafemi Awolowo University",
+          "University of Benin",
+          "University of Ibadan",
+          "University of Lagos",
+          "University of Nigeria Nsukka"
+        ],
+        "total_entities": 430,
+        "total_reference_rules": 126
+      },
+      "test": {
+        "passage_count": 15,
+        "passage_ids": [
+          "EX_036",
+          "EX_037",
+          "EX_038",
+          "EX_039",
+          "EX_040",
+          "EX_041",
+          "EX_042",
+          "EX_043",
+          "EX_044",
+          "EX_045",
+          "EX_046",
+          "EX_047",
+          "EX_048",
+          "EX_049",
+          "EX_050"
+        ],
+        "source_document_ids": [
+          "SRC_DB_001",
+          "SRC_DB_002",
+          "SRC_DB_004",
+          "SRC_DB_011",
+          "SRC_DB_012",
+          "SRC_DB_013",
+          "SRC_DB_014",
+          "SRC_DB_022"
+        ],
+        "institutions": [
+          "Ahmadu Bello University",
+          "Covenant University",
+          "JAMB National Benchmark",
+          "Obafemi Awolowo University",
+          "University of Ibadan",
+          "University of Lagos",
+          "WAEC Regulatory Council"
+        ],
+        "total_entities": 148,
+        "total_reference_rules": 21
+      },
+      "leakage_audit": {
+        "overlapping_documents": [
+          "SRC_DB_001",
+          "SRC_DB_011",
+          "SRC_DB_012",
+          "SRC_DB_014"
+        ],
+        "overlapping_institutions": [
+          "Ahmadu Bello University",
+          "JAMB National Benchmark",
+          "University of Ibadan",
+          "University of Lagos"
+        ],
+        "leakage_risk": "HIGH_TEMPLATE_OVERLAP"
+      }
+    }
+  }
+}

@@ -1,12 +1,13 @@
 {
   "experiment_id": "EXP-01-RULE-BASED-BASELINE",
-  "timestamp": "2026-11-06T16:00:00Z",
+  "timestamp": "2026-11-06T17:00:00Z",
   "status": "PILOT_EXPLORATORY_EVALUATION",
-  "note": "Pilot evaluation executed against authentic 50-passage corpus. Corpus annotations remain PENDING_REVIEW; metrics represent exploratory baseline.",
+  "dataset_version": "1.1.0-working-reconciled",
+  "note": "Pilot evaluation executed against reconciled 50-passage corpus. Corpus annotations remain PENDING_REVIEW; metrics represent exploratory baseline.",
   "corpus_summary": {
     "total_passages": 50,
     "total_reference_entities": 578,
-    "total_reference_rules": 144
+    "total_reference_rules": 147
   },
   "entity_extraction_metrics": {
     "micro": {
@@ -90,10 +91,15 @@
     }
   },
   "rule_extraction_metrics": {
-    "total_reference_rules": 144,
+    "total_reference_rules": 147,
     "total_predicted_rules": 188,
-    "exact_matches": 114,
-    "exact_match_accuracy": 0.7917
+    "strict_exact_matches": 117,
+    "partial_matches": 137,
+    "strict_exact_match_accuracy": 0.7959,
+    "partial_rule_accuracy": 0.932,
+    "rule_precision": 0.6223,
+    "rule_recall": 0.7959,
+    "rule_f1_score": 0.6985
   },
   "predictions": [
     {
@@ -5665,9 +5671,9 @@
       "passage_text": "Minimum UTME score of 210. Five credits in English Language, Mathematics, Biology, Chemistry and Physics at not more than two sittings.",
       "reference_entity_count": 9,
       "predicted_entity_count": 9,
-      "reference_rule_count": 0,
+      "reference_rule_count": 3,
       "predicted_rule_count": 4,
-      "rule_exact_matches": 0,
+      "rule_exact_matches": 3,
       "predicted_entities": [
         {
           "start_char": 8,

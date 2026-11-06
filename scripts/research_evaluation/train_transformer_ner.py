@@ -25,8 +25,8 @@ from backend.app.nlp.transformer_extractor import (
     DEFAULT_MODEL_DIR,
 )
 
-CORPUS_PATH = "data/gold_standard/nlp_policy_corpus_50_passages.json"
-TRAIN_SPLIT_SIZE = 35
+CORPUS_PATH = "data/gold_standard/nlp_policy_corpus_v1_1_working.json"
+SPLIT_MANIFEST_PATH = "data/gold_standard/nlp_dataset_split_manifest.json"
 
 
 class AdmissionNERDataset(Dataset):
@@ -95,24 +95,30 @@ def train_transformer_ner():
     random.seed(42)
     torch.manual_seed(42)
 
-    # 1. Load Corpus
+    # 1. Load Corpus & Split Manifest
     with open(CORPUS_PATH, "r", encoding="utf-8") as f:
         corpus = json.load(f)
 
-    all_examples = corpus.get("annotations", [])
-    if len(all_examples) < 50:
-        raise ValueError(f"Corpus must contain 50 passages; found {len(all_examples)}")
+    with open(SPLIT_MANIFEST_PATH, "r", encoding="utf-8") as f:
+        manifest = json.load(f)
 
-    # 2. Strict Train / Held-Out Test Separation (Prevent Leakage)
-    train_examples = all_examples[:TRAIN_SPLIT_SIZE]
-    test_examples = all_examples[TRAIN_SPLIT_SIZE:]
-    train_range = f"{train_examples[0]['example_id']} to {train_examples[-1]['example_id']}"
-    test_range = f"{test_examples[0]['example_id']} to {test_examples[-1]['example_id']}"
-    print(f"[DATA SPLIT] Training Passages: {len(train_examples)} ({train_range})")
-    print(f"[DATA SPLIT] Held-Out Test Passages: {len(test_examples)} ({test_range})")
-    print("  -> Held-out test split is strictly isolated and will NEVER be seen during training.")
+    all_examples = {a["example_id"]: a for a in corpus.get("annotations", [])}
+    scheme = manifest["partition_schemes"]["scheme_a_document_grouped"]
 
-    # 3. Initialize Tokenizer & Model
+    train_pids = scheme["train"]["passage_ids"]
+    val_pids = scheme["validation"]["passage_ids"]
+    test_pids = scheme["test"]["passage_ids"]
+
+    train_examples = [all_examples[pid] for pid in train_pids]
+    val_examples = [all_examples[pid] for pid in val_pids]
+    test_examples = [all_examples[pid] for pid in test_pids]
+
+    print(f"[DATA SPLIT] Training Passages ({len(train_examples)}): {scheme['train']['institutions']}")
+    print(f"[DATA SPLIT] Validation Passages ({len(val_examples)}): {scheme['validation']['institutions']}")
+    print(f"[DATA SPLIT] Held-Out Test Passages ({len(test_examples)}): {scheme['test']['institutions']}")
+    print("  -> Inter-split document overlap = 0. Zero institution overlap with test set.")
+
+    # 2. Initialize Tokenizer & Model
     try:
         tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_ID, local_files_only=True)
         model = AutoModelForTokenClassification.from_pretrained(
@@ -138,17 +144,21 @@ def train_transformer_ner():
     print(f"[COMPUTE] Training device: {device}")
     model.to(device)
 
-    # 4. Prepare DataLoader
+    # 3. Prepare DataLoaders
     train_dataset = AdmissionNERDataset(train_examples, tokenizer)
     train_loader = DataLoader(train_dataset, batch_size=4, shuffle=True)
 
-    # 5. Optimizer & Hyperparameters
+    val_dataset = AdmissionNERDataset(val_examples, tokenizer)
+    val_loader = DataLoader(val_dataset, batch_size=4, shuffle=False)
+
+    # 4. Optimizer & Hyperparameters
     optimizer = torch.optim.AdamW(model.parameters(), lr=4e-5, weight_decay=0.01)
     num_epochs = 8
+    epoch_logs = []
 
-    print(f"\n[TRAINING] Commencing {num_epochs} training epochs...")
-    model.train()
+    print(f"\n[TRAINING] Commencing {num_epochs} training epochs on Document-Grouped split...")
     for epoch in range(1, num_epochs + 1):
+        model.train()
         total_loss = 0.0
         step_count = 0
         for batch in train_loader:
@@ -169,10 +179,30 @@ def train_transformer_ner():
             total_loss += loss.item()
             step_count += 1
 
-        avg_loss = total_loss / step_count if step_count > 0 else 0.0
-        print(f"  Epoch {epoch}/{num_epochs} - Mean Batch Loss: {avg_loss:.4f}")
+        avg_train_loss = total_loss / step_count if step_count > 0 else 0.0
 
-    # 6. Save Fine-Tuned Model Checkpoint
+        # Validation Loss
+        model.eval()
+        val_loss = 0.0
+        val_steps = 0
+        with torch.no_grad():
+            for batch in val_loader:
+                input_ids = batch["input_ids"].to(device)
+                attention_mask = batch["attention_mask"].to(device)
+                labels = batch["labels"].to(device)
+                outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
+                val_loss += outputs.loss.item()
+                val_steps += 1
+        avg_val_loss = val_loss / val_steps if val_steps > 0 else 0.0
+
+        epoch_logs.append({
+            "epoch": epoch,
+            "train_loss": round(avg_train_loss, 4),
+            "val_loss": round(avg_val_loss, 4),
+        })
+        print(f"  Epoch {epoch}/{num_epochs} - Train Loss: {avg_train_loss:.4f} | Val Loss: {avg_val_loss:.4f}")
+
+    # 5. Save Fine-Tuned Model Checkpoint
     os.makedirs(DEFAULT_MODEL_DIR, exist_ok=True)
     model.save_pretrained(DEFAULT_MODEL_DIR)
     tokenizer.save_pretrained(DEFAULT_MODEL_DIR)
@@ -181,18 +211,32 @@ def train_transformer_ner():
     # Write training metadata log
     meta = {
         "base_model": BASE_MODEL_ID,
+        "dataset_version": corpus.get("dataset_metadata", {}).get("version", "1.1.0-working-reconciled"),
+        "dataset_sha256": manifest["dataset_sha256"],
+        "split_manifest_id": manifest["manifest_id"],
+        "split_scheme": "scheme_a_document_grouped",
+        "random_seed": 42,
         "epochs": num_epochs,
         "learning_rate": 4e-5,
+        "weight_decay": 0.01,
         "train_passages": len(train_examples),
+        "validation_passages": len(val_examples),
         "held_out_test_passages": len(test_examples),
-        "train_range": f"{train_examples[0]['example_id']} to {train_examples[-1]['example_id']}",
-        "test_range": f"{test_examples[0]['example_id']} to {test_examples[-1]['example_id']}",
+        "train_passage_ids": train_pids,
+        "val_passage_ids": val_pids,
+        "test_passage_ids": test_pids,
+        "train_institutions": scheme["train"]["institutions"],
+        "test_institutions": scheme["test"]["institutions"],
         "device": str(device),
-        "final_loss": round(avg_loss, 4),
+        "epoch_losses": epoch_logs,
+        "final_train_loss": round(avg_train_loss, 4),
+        "final_val_loss": round(avg_val_loss, 4),
         "labels": LABELS,
     }
     with open(os.path.join(DEFAULT_MODEL_DIR, "training_meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
+
+    print("[SUCCESS] Transformer fine-tuning complete with document-grouped test isolation.")
 
     print("[SUCCESS] Transformer fine-tuning complete with verified train/test isolation.")
 
