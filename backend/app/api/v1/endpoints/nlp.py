@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+import json
+import re
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from datetime import datetime
@@ -15,6 +17,7 @@ from backend.app.models.rule import (
 )
 from backend.app.models.policy import PolicyVersion, PolicyStatus, PolicyDocument
 from backend.app.models.programme import Programme
+from backend.app.models.institution import Institution
 from backend.app.nlp.parser import document_parser
 from backend.app.schemas.pending_rule import (
     ExtractRulesRequest,
@@ -99,6 +102,119 @@ def extract_rules_from_text(payload: ExtractRulesRequest, db: Session = Depends(
         )
 
     return ExtractRulesResponse(count=len(out_candidates), candidates=out_candidates)
+
+
+def _is_national_document(doc: PolicyDocument) -> bool:
+    """Checks whether a policy document is an authoritative national publication governing all institutions."""
+    title = (doc.title or "").lower()
+    auth = (doc.issuing_authority or "").lower()
+    dtype = (doc.document_type or "").lower()
+
+    national_markers = (
+        "jamb",
+        "joint admissions and matriculation",
+        "ibass",
+        "waec",
+        "west african examinations",
+        "neco",
+        "national examinations",
+        "federal ministry of education",
+        "national universities commission",
+        "nuc",
+    )
+    return any(m in title or m in auth or m in dtype for m in national_markers)
+
+
+def _validate_document_institution_compatibility(
+    db: Session, doc: PolicyDocument, inst: Optional[Institution]
+) -> None:
+    """Ensures an institutional document is not being attached to an unrelated or conflicting university."""
+    if not inst or not doc:
+        return
+
+    # National statutory publications (e.g. JAMB Brochure, WAEC syllabus) apply across all institutions
+    if _is_national_document(doc):
+        return
+
+    inst_name = (inst.name or "").lower().strip()
+    inst_code = (inst.code or "").lower().strip()
+    doc_title = (doc.title or "").lower().strip()
+    doc_auth = (doc.issuing_authority or "").lower().strip()
+
+    title_words = set(re.findall(r"\b[a-zA-Z0-9]+\b", doc_title))
+    auth_words = set(re.findall(r"\b[a-zA-Z0-9]+\b", doc_auth))
+
+    # Matches current institution: full name or whole abbreviation token
+    if len(inst_name) > 6 and (inst_name in doc_title or inst_name in doc_auth):
+        return
+    if inst_code and (inst_code in title_words or inst_code in auth_words):
+        return
+
+    # Check if document explicitly belongs to a different university
+    other_institutions = db.query(Institution).filter(Institution.id != inst.id).all()
+    for other in other_institutions:
+        other_name = (other.name or "").lower().strip()
+        other_code = (other.code or "").lower().strip()
+        name_match = len(other_name) > 6 and (other_name in doc_title or other_name in doc_auth)
+        code_match = len(other_code) >= 2 and (other_code in title_words or other_code in auth_words)
+        if name_match or code_match:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=(
+                    f"Policy document institutional mismatch: Document '{doc.title}' belongs to "
+                    f"'{other.name}', which cannot govern statutory admission rules for '{inst.name}'."
+                ),
+            )
+
+
+def _evaluate_rule_verification_status(
+    payload: ApproveRuleRequest,
+    pending: PendingExtractedRule,
+    doc: Optional[PolicyDocument],
+    prog: Programme,
+    inst: Optional[Institution],
+    cycle: str,
+) -> tuple[str, list[str]]:
+    """
+    Evaluates whether an approved rule candidate satisfies strict primary-source criteria
+    for VERIFIED status under Phase 2C.1 guidelines. Rules lacking required evidence remain PROVISIONAL.
+    """
+    missing_criteria = []
+
+    # 1. Auditor explicit evidence inspection confirmation
+    if not getattr(payload, "evidence_confirmed", False):
+        missing_criteria.append("Auditor did not confirm primary source evidence inspection")
+
+    # 2. Official Document Identity
+    if not doc or not doc.title or not doc.issuing_authority:
+        missing_criteria.append("Missing authoritative policy document identity")
+
+    # 3. Exact Source Passage / Location
+    citation = (payload.source_citation or pending.source_citation or "").strip()
+    if not citation or len(citation) < 5:
+        missing_criteria.append("Missing verifiable source citation text")
+
+    page = payload.source_page if payload.source_page is not None else pending.source_page
+    has_page_marker = any(m in citation.lower() for m in ("p.", "page", "section", "table", "item"))
+    if page is None and not has_page_marker:
+        missing_criteria.append("Missing exact source page, table, or section location")
+
+    # 4. Authentic Source Snippet
+    snippet = (pending.raw_text_snippet or "").strip()
+    if not snippet or len(snippet) < 10 or snippet == "N/A":
+        missing_criteria.append("Missing authentic source policy text excerpt")
+
+    # 5. Programme and Institution Catalog Alignment
+    if not prog or not inst:
+        missing_criteria.append("Missing verified degree programme or institution catalog alignment")
+
+    # 6. Admission Cycle
+    if not cycle or len(cycle.strip()) < 4:
+        missing_criteria.append("Missing valid admission cycle")
+
+    if not missing_criteria:
+        return "VERIFIED", []
+    return "PROVISIONAL", missing_criteria
 
 
 def _get_prog_and_inst_names(programme):
@@ -198,8 +314,13 @@ def approve_pending_rule(
             detail=f"Target degree programme #{target_programme_id} does not exist in the institutional catalog.",
         )
 
-    # 2. Resolve PolicyVersion: Strictly bound to THIS programme (No global fallbacks!)
+    # 2. Resolve & Validate Programme Institution
+    inst = prog.faculty.institution if (prog.faculty and prog.faculty.institution) else None
+
+    # 3. Resolve PolicyVersion & PolicyDocument Association without arbitrary fallbacks
+    target_doc_id = payload.document_id
     p_ver = None
+
     if pending.policy_version_id:
         p_ver = (
             db.query(PolicyVersion)
@@ -221,38 +342,76 @@ def approve_pending_rule(
             .first()
         )
 
-    # If no active policy version exists for this specific programme, establish one safely
-    if not p_ver:
-        any_pver = db.query(PolicyVersion).filter(PolicyVersion.programme_id == prog.id).first()
-        if any_pver:
-            p_ver = any_pver
-        else:
-            # Resolve authoritative policy document for the programme's institution or JAMB default
-            inst_doc = (
-                db.query(PolicyDocument)
-                .filter(PolicyDocument.title.ilike(f"%{prog.faculty.name}%"))
-                .first()
-            ) or db.query(PolicyDocument).first()
+    active_doc = None
+    admission_cycle = "2025/2026"
 
-            if not inst_doc:
-                raise HTTPException(
-                    status_code=400,
-                    detail=(
-                        f"Cannot approve rule: Programme '{prog.name}' has no active policy version and "
-                        "no authoritative policy document could be resolved to anchor the policy cycle."
-                    ),
-                )
-
-            p_ver = PolicyVersion(
-                programme_id=prog.id,
-                document_id=inst_doc.id,
-                admission_cycle="2025/2026",
-                version_tag="v1.0-audited",
-                status=PolicyStatus.ACTIVE,
-                created_at=datetime.utcnow(),
+    if p_ver:
+        # If active policy version exists, validate its document association
+        doc_id_to_check = target_doc_id or p_ver.document_id
+        active_doc = db.query(PolicyDocument).filter(PolicyDocument.id == doc_id_to_check).first()
+        if not active_doc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=(
+                    f"Active policy version #{p_ver.id} references invalid or non-existent "
+                    f"policy document #{doc_id_to_check}."
+                ),
             )
-            db.add(p_ver)
-            db.flush()
+
+        # Validate institution compatibility
+        _validate_document_institution_compatibility(db, active_doc, inst)
+
+        if target_doc_id and p_ver.document_id != target_doc_id:
+            p_ver.document_id = active_doc.id
+
+        # Validate admission cycle consistency
+        if payload.admission_cycle and payload.admission_cycle.strip() != p_ver.admission_cycle.strip():
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=(
+                    f"Admission cycle mismatch: Specified cycle '{payload.admission_cycle}' "
+                    f"contradicts active policy version cycle '{p_ver.admission_cycle}'."
+                ),
+            )
+        admission_cycle = p_ver.admission_cycle
+
+    else:
+        # NO active policy version exists for this programme.
+        # Reject automatic creation unless an explicit, verified document_id was designated
+        if not target_doc_id:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=(
+                    f"Cannot activate rule: Programme '{prog.name}' ({inst.name if inst else ''}) "
+                    "has no active policy version, and no authoritative policy document was specified. "
+                    "An explicit document_id and admission_cycle are required to anchor the policy version."
+                ),
+            )
+
+        active_doc = db.query(PolicyDocument).filter(PolicyDocument.id == target_doc_id).first()
+        if not active_doc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=f"Designated policy document #{target_doc_id} does not exist in the policy repository.",
+            )
+
+        _validate_document_institution_compatibility(db, active_doc, inst)
+
+        admission_cycle = payload.admission_cycle or (
+            f"{active_doc.publication_year}/{active_doc.publication_year + 1}"
+            if active_doc.publication_year else "2025/2026"
+        )
+
+        p_ver = PolicyVersion(
+            programme_id=prog.id,
+            document_id=active_doc.id,
+            admission_cycle=admission_cycle,
+            version_tag="v1.0-audited",
+            status=PolicyStatus.ACTIVE,
+            created_at=datetime.utcnow(),
+        )
+        db.add(p_ver)
+        db.flush()
 
     # Integrity verification: PolicyVersion must belong to target programme
     if p_ver.programme_id != prog.id:
@@ -391,8 +550,25 @@ def approve_pending_rule(
             ),
         )
 
-    # 5. Atomic Transaction Commit
+    # 5. Evaluate Evidence-Based Verification Status (Phase 2C.1)
+    v_status, missing_criteria = _evaluate_rule_verification_status(
+        payload=payload,
+        pending=pending,
+        doc=active_doc,
+        prog=prog,
+        inst=inst,
+        cycle=admission_cycle,
+    )
+
+    # 6. Atomic Transaction Commit
     try:
+        citation_text = (
+            payload.source_citation
+            or pending.source_citation
+            or (active_doc.title if active_doc else "Official Policy")
+        )
+        page_val = payload.source_page if payload.source_page is not None else pending.source_page
+
         new_rule = AdmissionRule(
             policy_version_id=p_ver.id,
             document_id=p_ver.document_id,
@@ -400,9 +576,9 @@ def approve_pending_rule(
             rule_code=pending.extracted_rule_code,
             description=pending.description,
             is_mandatory=payload.is_mandatory,
-            source_citation=pending.source_citation,
-            source_page=pending.source_page,
-            verification_status="VERIFIED",
+            source_citation=citation_text,
+            source_page=page_val,
+            verification_status=v_status,
         )
         db.add(new_rule)
         db.flush()
@@ -417,7 +593,24 @@ def approve_pending_rule(
 
         auditor_name = current_admin.get("sub", "admin")
         timestamp_str = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
-        notes_record = f"{payload.notes} [Audited & verified by {auditor_name} at {timestamp_str}]"
+
+        # Compile audit trail with primary source verification evidence
+        audit_trail_items = [
+            f"Audited as {v_status} by {auditor_name} at {timestamp_str}",
+            f"Evidence Verified: {getattr(payload, 'evidence_confirmed', False)}",
+        ]
+        if missing_criteria:
+            audit_trail_items.append(f"Pending Evidence: {', '.join(missing_criteria)}")
+
+        # Track parameter overrides in correction history
+        if payload.modified_conditions and payload.modified_conditions != pending.extracted_conditions:
+            audit_trail_items.append(f"Condition Override: {json.dumps(payload.modified_conditions)}")
+        if payload.modified_rule_type and payload.modified_rule_type != pending.extracted_rule_type:
+            audit_trail_items.append(
+                f"RuleType Override: {pending.extracted_rule_type.value} -> {rule_type.value}"
+            )
+
+        notes_record = f"{payload.notes} [{'; '.join(audit_trail_items)}]"
 
         pending.programme_id = prog.id
         pending.policy_version_id = p_ver.id
@@ -430,6 +623,15 @@ def approve_pending_rule(
 
         db.commit()
         db.refresh(pending)
+
+        # Invalidate in-memory caches so subsequent evaluation and programme queries pick up approved rules
+        try:
+            from backend.app.api.v1.endpoints.evaluation import invalidate_catalog_cache
+            from backend.app.api.v1.endpoints.programmes import invalidate_programmes_cache
+            invalidate_catalog_cache()
+            invalidate_programmes_cache()
+        except Exception:
+            pass
     except HTTPException:
         db.rollback()
         raise

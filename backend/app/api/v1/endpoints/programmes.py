@@ -1,3 +1,4 @@
+import time
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
@@ -7,6 +8,17 @@ from backend.app.schemas.programme import ProgrammeBase, ProgrammeDetailOut, Adm
 
 router = APIRouter()
 
+# In-memory cache for all programmes to eliminate multi-second remote database query latency
+_PROGRAMMES_CACHE: Optional[List[ProgrammeBase]] = None
+_PROGRAMMES_CACHE_TIME: float = 0.0
+
+
+def invalidate_programmes_cache():
+    """Invalidates the in-memory programmes list cache when programmes or rules change."""
+    global _PROGRAMMES_CACHE, _PROGRAMMES_CACHE_TIME
+    _PROGRAMMES_CACHE = None
+    _PROGRAMMES_CACHE_TIME = 0.0
+
 
 @router.get("", response_model=List[ProgrammeBase])
 def list_programmes(
@@ -15,18 +27,26 @@ def list_programmes(
     search: Optional[str] = Query(None, description="Search by programme name"),
     db: Session = Depends(get_db),
 ):
+    global _PROGRAMMES_CACHE, _PROGRAMMES_CACHE_TIME
+    now = time.time()
+
+    # Serve from in-memory cache if available and fresh (1 hour TTL)
+    if _PROGRAMMES_CACHE is not None and (now - _PROGRAMMES_CACHE_TIME < 3600):
+        cached = _PROGRAMMES_CACHE
+        if institution_id:
+            cached = [p for p in cached if p.institution_id == institution_id]
+        if faculty_id:
+            cached = [p for p in cached if p.faculty_id == faculty_id]
+        if search:
+            s_lower = search.lower()
+            cached = [p for p in cached if s_lower in p.name.lower()]
+        return cached
+
     query = (
         db.query(Programme, Faculty, Institution)
         .join(Faculty, Programme.faculty_id == Faculty.id)
         .join(Institution, Faculty.institution_id == Institution.id)
     )
-
-    if institution_id:
-        query = query.filter(Faculty.institution_id == institution_id)
-    if faculty_id:
-        query = query.filter(Programme.faculty_id == faculty_id)
-    if search:
-        query = query.filter(Programme.name.ilike(f"%{search}%"))
 
     rows = query.order_by(Programme.name).all()
     if not rows:
@@ -70,7 +90,19 @@ def list_programmes(
                 min_score=min_score,
             )
         )
-    return results
+
+    _PROGRAMMES_CACHE = results
+    _PROGRAMMES_CACHE_TIME = now
+
+    filtered = results
+    if institution_id:
+        filtered = [p for p in filtered if p.institution_id == institution_id]
+    if faculty_id:
+        filtered = [p for p in filtered if p.faculty_id == faculty_id]
+    if search:
+        s_lower = search.lower()
+        filtered = [p for p in filtered if s_lower in p.name.lower()]
+    return filtered
 
 
 @router.get("/{programme_id}", response_model=ProgrammeDetailOut)
@@ -112,7 +144,13 @@ def get_programme_detail(programme_id: int, db: Session = Depends(get_db)):
                 for c in r.conditions
             ]
             if r.rule_type.value == "UTME_SCORE" and r.conditions:
-                min_score = r.conditions[0].target_value.get("min_score", 180)
+                tv = r.conditions[0].target_value
+                if isinstance(tv, dict):
+                    min_score = tv.get("min_score") or tv.get("score") or 180
+                elif isinstance(tv, (int, float)):
+                    min_score = int(tv)
+                else:
+                    min_score = 180
 
             doc = r.document or (active_pv.document if active_pv else None)
             doc_title = doc.title if doc else None

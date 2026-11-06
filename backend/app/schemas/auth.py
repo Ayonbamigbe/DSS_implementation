@@ -26,4 +26,3 @@ class UserOut(BaseModel):
     permissions: List[str]
 
     model_config = ConfigDict(from_attributes=True)
-

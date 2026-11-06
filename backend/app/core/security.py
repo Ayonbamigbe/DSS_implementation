@@ -4,9 +4,35 @@ import hmac
 import json
 import secrets
 import time
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, Set
 from fastapi import HTTPException, Header, status
 from backend.app.core.config import settings
+
+# Thread-safe in-process token revocation registry
+REVOKED_TOKENS: Set[str] = set()
+
+
+def revoke_token(token: str) -> None:
+    """Revokes an active token, preventing its reuse."""
+    if token and isinstance(token, str):
+        # Store signature or full token identifier in revocation set
+        parts = token.strip().split(".")
+        token_identifier = parts[1] if len(parts) == 2 else token.strip()
+        REVOKED_TOKENS.add(token_identifier)
+
+
+def is_token_revoked(token: str) -> bool:
+    """Checks whether a token has been explicitly revoked."""
+    if not token or not isinstance(token, str):
+        return True
+    parts = token.strip().split(".")
+    token_identifier = parts[1] if len(parts) == 2 else token.strip()
+    return token_identifier in REVOKED_TOKENS
+
+
+def clear_revoked_tokens() -> None:
+    """Clears the revocation registry (used in isolated test setups)."""
+    REVOKED_TOKENS.clear()
 
 
 def hash_password(password: str, salt: Optional[str] = None) -> str:
@@ -22,40 +48,68 @@ def hash_password(password: str, salt: Optional[str] = None) -> str:
     return f"pbkdf2:sha256:100000${salt}${key.hex()}"
 
 
-def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verifies a plain password against PBKDF2 hash or configured admin secrets."""
-    # Direct timing-safe comparison with configured admin password / passcode for convenience
+def verify_password(plain_password: str, hashed_or_secret: Optional[str] = None) -> bool:
+    """Verifies credentials against configured secrets or PBKDF2 hash using timing-safe comparisons."""
+    if not plain_password or not isinstance(plain_password, str):
+        return False
+
+    # Check configured admin password hash if present
+    if settings.ADMIN_PASSWORD_HASH:
+        try:
+            parts = settings.ADMIN_PASSWORD_HASH.split("$")
+            if len(parts) == 3:
+                salt = parts[1]
+                expected_key = parts[2]
+                computed_key = hashlib.pbkdf2_hmac(
+                    "sha256",
+                    plain_password.encode("utf-8"),
+                    salt.encode("utf-8"),
+                    100000,
+                ).hex()
+                if hmac.compare_digest(computed_key, expected_key):
+                    return True
+        except Exception:
+            pass
+
+    # Timing-safe comparison with configured admin password and administrative security passcode
     if hmac.compare_digest(plain_password, settings.ADMIN_PASSWORD) or hmac.compare_digest(
         plain_password, settings.ADMIN_PASSCODE
     ):
         return True
 
-    try:
-        parts = hashed_password.split("$")
-        if len(parts) == 3:
-            salt = parts[1]
-            expected_key = parts[2]
-            computed_key = hashlib.pbkdf2_hmac(
-                "sha256",
-                plain_password.encode("utf-8"),
-                salt.encode("utf-8"),
-                100000,
-            ).hex()
-            return hmac.compare_digest(computed_key, expected_key)
-    except Exception:
-        pass
+    # Fallback comparison if an explicit hash was passed as argument
+    if hashed_or_secret and isinstance(hashed_or_secret, str) and "$" in hashed_or_secret:
+        try:
+            parts = hashed_or_secret.split("$")
+            if len(parts) == 3:
+                salt = parts[1]
+                expected_key = parts[2]
+                computed_key = hashlib.pbkdf2_hmac(
+                    "sha256",
+                    plain_password.encode("utf-8"),
+                    salt.encode("utf-8"),
+                    100000,
+                ).hex()
+                return hmac.compare_digest(computed_key, expected_key)
+        except Exception:
+            pass
+
     return False
 
 
 def create_access_token(data: Dict[str, Any], expires_minutes: Optional[int] = None) -> str:
-    """Creates a cryptographically signed bearer token with HMAC-SHA256."""
+    """Creates a cryptographically signed bearer token with HMAC-SHA256 and verified claims."""
     if expires_minutes is None:
         expires_minutes = settings.ACCESS_TOKEN_EXPIRE_MINUTES
 
     now = int(time.time())
     exp = now + (expires_minutes * 60)
+    jti = secrets.token_hex(16)
 
     payload = dict(data)
+    payload["sub"] = str(data.get("sub", settings.ADMIN_USERNAME))
+    payload["role"] = str(data.get("role", "ADMIN"))
+    payload["jti"] = jti
     payload["iat"] = now
     payload["exp"] = exp
 
@@ -72,15 +126,15 @@ def create_access_token(data: Dict[str, Any], expires_minutes: Optional[int] = N
 
 
 def verify_token(token: str) -> Dict[str, Any]:
-    """Validates token signature, structure, and expiration."""
-    if not token or "." not in token:
+    """Validates token signature, structure, non-revocation status, and required claims."""
+    if not token or not isinstance(token, str) or "." not in token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid authentication token format.",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    parts = token.split(".")
+    parts = token.strip().split(".")
     if len(parts) != 2:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -89,6 +143,14 @@ def verify_token(token: str) -> Dict[str, Any]:
         )
 
     b64_payload, signature = parts
+
+    # Check revocation status
+    if is_token_revoked(token):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Session token has been revoked. Please log in again.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
 
     # Constant-time signature verification
     expected_sig = hmac.new(
@@ -119,12 +181,33 @@ def verify_token(token: str) -> Dict[str, Any]:
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    # Check expiration
+    # Required claims validation: expiration, subject, and role
     now = int(time.time())
-    if "exp" in payload and payload["exp"] < now:
+    if "exp" not in payload or not isinstance(payload["exp"], (int, float)):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token missing valid expiration claim.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    if payload["exp"] < now:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Session expired. Please log in again.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    if "sub" not in payload or not isinstance(payload["sub"], str) or not payload["sub"].strip():
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token missing valid subject claim.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    if "role" not in payload or payload["role"] not in ("ADMIN", "POLICY_OFFICER"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Token does not possess authorized administrative role claims.",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
@@ -150,13 +233,6 @@ def get_current_admin(authorization: Optional[str] = Header(None)) -> Dict[str, 
 
     token = parts[1]
     payload = verify_token(token)
-
-    if payload.get("role") not in ("ADMIN", "POLICY_OFFICER"):
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Access restricted: administrative privileges required.",
-        )
-
     return payload
 
 
@@ -168,4 +244,3 @@ def get_optional_admin(authorization: Optional[str] = Header(None)) -> Optional[
         return get_current_admin(authorization)
     except HTTPException:
         return None
-
