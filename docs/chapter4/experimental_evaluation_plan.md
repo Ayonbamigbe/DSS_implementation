@@ -315,3 +315,4 @@ Saved to `data/experiments/exp06_user_study/`:
 | **Phase 2** | Formalize 50-Passage Policy Corpus & 50-Case Candidate Dataset | `nlp_policy_corpus_50.json`, `eligibility_benchmark_50.json` | Next Priority |
 | **Phase 3** | Execute EXP-01 (NLP Extraction), EXP-02 (Eligibility), EXP-04 (Latency) | Authentic JSON results in `data/experiments/` | Phase 3 |
 | **Phase 4** | Execute EXP-05 (Real LLM Calls) & EXP-06 (Survey Administration) | `llm_raw_responses.json`, `survey_genuine.csv` | Phase 4 |
+

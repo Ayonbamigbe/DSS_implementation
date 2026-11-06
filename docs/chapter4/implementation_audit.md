@@ -304,3 +304,4 @@ flowchart TD
 ```
 
 This audit establishes the boundary between what the system genuinely does today and what must be prepared for Chapter Four. The accompanying `docs/chapter4/experimental_evaluation_plan.md` details the execution protocols.
+

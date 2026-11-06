@@ -110,3 +110,4 @@ Passing all 28 automated tests demonstrates high software engineering quality, b
    Populate `data/gold_standard/candidate_benchmark_50_cases.json` covering 5 institutions (UI, UNILAG, ABU, OAU, CU) across all 6 test categories without duplicates.
 4. **Execute EXP-02 (Deterministic Eligibility Assessment)**:
    Run the First-Order Logic reasoning engine against the deduplicated benchmark, recording individual rule evaluation traces and computing authentic decision accuracy.
+
