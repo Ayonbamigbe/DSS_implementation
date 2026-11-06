@@ -45,6 +45,8 @@ def _build_rule_data(rule):
     cond = rule.conditions[0].target_value if rule.conditions else {}
     doc = rule.document or (rule.policy_version.document if rule.policy_version else None)
     return {
+        "id": rule.id,
+        "policy_version_id": rule.policy_version_id,
         "rule_code": rule.rule_code,
         "rule_type": rule.rule_type.value,
         "description": rule.description,
@@ -177,6 +179,7 @@ def evaluate_candidate(
         rules_data=rules_data,
         candidate_catalog=catalog,
         institution_id=inst.id,
+        policy_version_id=active_pv.id,
     )
 
     # 4. Save Candidate Profile and Assessment for Audit Logging
@@ -249,6 +252,8 @@ def evaluate_candidate(
         institution_name=inst.name,
         institution_code=inst.code,
         admission_cycle=active_pv.admission_cycle,
+        policy_version_id=active_pv.id,
+        contributing_rule_ids=[r["id"] for r in rules_data if "id" in r],
         summary_explanation=result.summary_explanation,
         traces=result.traces,
         satisfied_rules=result.satisfied_rules,

@@ -28,6 +28,8 @@ class EvaluateCandidateResponse(BaseModel):
     institution_name: str
     institution_code: str
     admission_cycle: str
+    policy_version_id: Optional[int] = None
+    contributing_rule_ids: List[int] = Field(default_factory=list)
     summary_explanation: str
     traces: List[RuleTrace]
     satisfied_rules: List[RuleTrace]

@@ -49,6 +49,8 @@ class CandidateProfileInput(BaseModel):
 
 
 class RuleTrace(BaseModel):
+    rule_id: Optional[int] = None
+    policy_version_id: Optional[int] = None
     rule_code: str
     rule_type: str
     description: str
@@ -85,6 +87,8 @@ class EvaluationResult(BaseModel):
     programme_name: str
     institution_name: str
     admission_cycle: str
+    policy_version_id: Optional[int] = None
+    contributing_rule_ids: List[int] = Field(default_factory=list)
     summary_explanation: str
     traces: List[RuleTrace]
     satisfied_rules: List[RuleTrace]

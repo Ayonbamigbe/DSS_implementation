@@ -19,6 +19,7 @@ from backend.app.models.assessment import (
 )
 
 from backend.app.models.pending_rule import PendingExtractedRule, PendingStatus
+from backend.app.models.revoked_token import RevokedToken
 
 __all__ = [
     "Institution",
@@ -42,4 +43,5 @@ __all__ = [
     "ConstraintStatus",
     "PendingExtractedRule",
     "PendingStatus",
+    "RevokedToken",
 ]

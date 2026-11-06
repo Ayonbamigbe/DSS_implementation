@@ -174,47 +174,75 @@ def _evaluate_rule_verification_status(
     prog: Programme,
     inst: Optional[Institution],
     cycle: str,
-) -> tuple[str, list[str]]:
+) -> tuple[str, list[str], dict]:
     """
     Evaluates whether an approved rule candidate satisfies strict primary-source criteria
-    for VERIFIED status under Phase 2C.1 guidelines. Rules lacking required evidence remain PROVISIONAL.
+    for VERIFIED status under Phase 2C.2 authoritative guidelines.
+
+    Distinguishes four distinct evidence tiers:
+      1. Reviewer Attestation (human expert attestation; not automated verification)
+      2. Source-Document Availability (identifiable official issuing publication)
+      3. Verified Passage Location (exact page number or section locator)
+      4. Independently Corroborated Policy Content (authentic raw snippet matching extracted rule)
+
+    Rules lacking required primary evidence remain PROVISIONAL.
     """
     missing_criteria = []
+    provenance_tiers = {}
 
-    # 1. Auditor explicit evidence inspection confirmation
-    if not getattr(payload, "evidence_confirmed", False):
+    # Tier 1: Reviewer Human Expert Attestation
+    attested = bool(getattr(payload, "evidence_confirmed", False))
+    provenance_tiers["reviewer_attestation"] = {
+        "status": "CONFIRMED" if attested else "UNATTESTED",
+        "description": "Human reviewer attestation of document inspection (manual review, not automated verification)",
+    }
+    if not attested:
         missing_criteria.append("Auditor did not confirm primary source evidence inspection")
 
-    # 2. Official Document Identity
-    if not doc or not doc.title or not doc.issuing_authority:
-        missing_criteria.append("Missing authoritative policy document identity")
+    # Tier 2: Source-Document Availability
+    doc_available = bool(doc and doc.title and doc.issuing_authority)
+    provenance_tiers["source_document_availability"] = {
+        "status": "AVAILABLE" if doc_available else "UNAVAILABLE",
+        "document_title": doc.title if doc else None,
+        "issuing_authority": doc.issuing_authority if doc else None,
+        "source_url": doc.source_url if doc else None,
+    }
+    if not doc_available:
+        missing_criteria.append("Tier 2: Official issuing document identity or authority is missing or unverified")
 
-    # 3. Exact Source Passage / Location
+    # Tier 3: Verified Passage Location
     citation = (payload.source_citation or pending.source_citation or "").strip()
-    if not citation or len(citation) < 5:
-        missing_criteria.append("Missing verifiable source citation text")
-
     page = payload.source_page if payload.source_page is not None else pending.source_page
     has_page_marker = any(m in citation.lower() for m in ("p.", "page", "section", "table", "item"))
-    if page is None and not has_page_marker:
-        missing_criteria.append("Missing exact source page, table, or section location")
+    location_ok = bool((page is not None or has_page_marker) and len(citation) >= 5)
+    provenance_tiers["passage_location"] = {
+        "status": "VERIFIED" if location_ok else "UNVERIFIED",
+        "source_citation": citation,
+        "source_page": page,
+    }
+    if not location_ok:
+        missing_criteria.append("Tier 3: Exact passage location (page number, table, or section) unverified")
 
-    # 4. Authentic Source Snippet
+    # Tier 4: Independently Corroborated Policy Content
     snippet = (pending.raw_text_snippet or "").strip()
-    if not snippet or len(snippet) < 10 or snippet == "N/A":
-        missing_criteria.append("Missing authentic source policy text excerpt")
-
-    # 5. Programme and Institution Catalog Alignment
+    snippet_ok = bool(snippet and len(snippet) >= 10 and snippet.upper() != "N/A")
+    provenance_tiers["corroborated_content"] = {
+        "status": "CORROBORATED" if snippet_ok else "UNCORROBORATED",
+        "snippet_length": len(snippet),
+        "catalog_aligned": bool(prog and inst),
+    }
+    if not snippet_ok:
+        missing_criteria.append("Tier 4: Authentic primary source policy excerpt is missing or uncorroborated")
     if not prog or not inst:
-        missing_criteria.append("Missing verified degree programme or institution catalog alignment")
+        missing_criteria.append("Tier 4: Programme or institution catalog alignment unverified")
 
-    # 6. Admission Cycle
+    # Admission Cycle Check
     if not cycle or len(cycle.strip()) < 4:
-        missing_criteria.append("Missing valid admission cycle")
+        missing_criteria.append("Admission cycle is invalid or unspecified")
 
     if not missing_criteria:
-        return "VERIFIED", []
-    return "PROVISIONAL", missing_criteria
+        return "VERIFIED", [], provenance_tiers
+    return "PROVISIONAL", missing_criteria, provenance_tiers
 
 
 def _get_prog_and_inst_names(programme):
@@ -550,8 +578,8 @@ def approve_pending_rule(
             ),
         )
 
-    # 5. Evaluate Evidence-Based Verification Status (Phase 2C.1)
-    v_status, missing_criteria = _evaluate_rule_verification_status(
+    # 5. Evaluate Evidence-Based Verification Status across 4 Provenance Tiers (Phase 2C.2)
+    v_status, missing_criteria, provenance_tiers = _evaluate_rule_verification_status(
         payload=payload,
         pending=pending,
         doc=active_doc,
@@ -594,10 +622,17 @@ def approve_pending_rule(
         auditor_name = current_admin.get("sub", "admin")
         timestamp_str = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
 
-        # Compile audit trail with primary source verification evidence
+        # Compile audit trail with 4-tier primary source verification evidence
+        prov_summary = (
+            f"Provenance: Attestation={provenance_tiers['reviewer_attestation']['status']}, "
+            f"Document={provenance_tiers['source_document_availability']['status']}, "
+            f"Location={provenance_tiers['passage_location']['status']}, "
+            f"Corroboration={provenance_tiers['corroborated_content']['status']}"
+        )
         audit_trail_items = [
             f"Audited as {v_status} by {auditor_name} at {timestamp_str}",
             f"Evidence Verified: {getattr(payload, 'evidence_confirmed', False)}",
+            prov_summary,
         ]
         if missing_criteria:
             audit_trail_items.append(f"Pending Evidence: {', '.join(missing_criteria)}")

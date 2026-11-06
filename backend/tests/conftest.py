@@ -1,12 +1,19 @@
+import os
 import pytest
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
-from fastapi.testclient import TestClient
-from backend.app.db.session import Base, get_db
-from backend.app.main import app
-import backend.app.db.session as db_session_module
-import scripts.seed_db as seed_db_module
+
+# Ensure all test executions enforce strict test isolation
+os.environ["TESTING"] = "1"
+os.environ["ENVIRONMENT"] = "test"
+os.environ["DATABASE_URL"] = "sqlite:///:memory:"
+
+from sqlalchemy import create_engine  # noqa: E402
+from sqlalchemy.orm import sessionmaker  # noqa: E402
+from sqlalchemy.pool import StaticPool  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from backend.app.db.session import Base, get_db  # noqa: E402
+from backend.app.main import app  # noqa: E402
+import backend.app.db.session as db_session_module  # noqa: E402
+import scripts.seed_db as seed_db_module  # noqa: E402
 
 TEST_DATABASE_URL = "sqlite:///:memory:"
 
@@ -29,6 +36,24 @@ def setup_database():
     seed_db_module.SessionLocal = TestingSessionLocal
 
     seed_db_module.seed_database("data/seed/institutions_programmes_rules.json")
+
+    # In test fixture: mark benchmark UNILAG CS rules as VERIFIED to support verified decision evaluation tests
+    from backend.app.models.programme import Programme
+    from backend.app.models.institution import Faculty, Institution
+    db = TestingSessionLocal()
+    unilag_cs = (
+        db.query(Programme)
+        .join(Faculty, Programme.faculty_id == Faculty.id)
+        .join(Institution, Faculty.institution_id == Institution.id)
+        .filter(Programme.name == "Computer Science", Institution.code == "UNILAG")
+        .first()
+    )
+    if unilag_cs and unilag_cs.policy_versions:
+        for pv in unilag_cs.policy_versions:
+            for r in pv.rules:
+                r.verification_status = "VERIFIED"
+        db.commit()
+    db.close()
 
     yield
 

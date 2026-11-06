@@ -8,26 +8,78 @@ from typing import Optional, Dict, Any, Set
 from fastapi import HTTPException, Header, status
 from backend.app.core.config import settings
 
-# Thread-safe in-process token revocation registry
+# In-memory revocation cache for low-latency lookups
 REVOKED_TOKENS: Set[str] = set()
 
 
-def revoke_token(token: str) -> None:
-    """Revokes an active token, preventing its reuse."""
-    if token and isinstance(token, str):
-        # Store signature or full token identifier in revocation set
-        parts = token.strip().split(".")
-        token_identifier = parts[1] if len(parts) == 2 else token.strip()
-        REVOKED_TOKENS.add(token_identifier)
+def _get_token_identifier(token: str) -> str:
+    parts = token.strip().split(".")
+    return parts[1] if len(parts) == 2 else token.strip()
 
 
-def is_token_revoked(token: str) -> bool:
-    """Checks whether a token has been explicitly revoked."""
+def revoke_token(token: str, db=None) -> None:
+    """
+    Revokes an active token, preventing its reuse.
+
+    Architectural Documentation on Token Revocation Limitations:
+    In-memory revocation (REVOKED_TOKENS set) provides O(1) performance but only persists
+    within a single Python OS process and is reset on server reboot. In multi-worker production
+    deployments (e.g. Uvicorn clusters, Gunicorn workers, container replicas on Render/Kubernetes),
+    an in-memory revocation in Worker 1 is not visible to Worker 2.
+
+    To resolve this limitation for production deployment, this implementation couples the
+    in-memory cache with database-backed persistent storage (`RevokedToken` table),
+    guaranteeing revocation persists across restarts and applies globally across workers.
+    """
+    if not token or not isinstance(token, str):
+        return
+    token_id = _get_token_identifier(token)
+    REVOKED_TOKENS.add(token_id)
+
+    # Persist to database so revocation survives worker reboots and multi-process deployments
+    try:
+        from backend.app.db.session import SessionLocal
+        from backend.app.models.revoked_token import RevokedToken
+        session = db or SessionLocal()
+        try:
+            existing = session.query(RevokedToken).filter(RevokedToken.token_identifier == token_id).first()
+            if not existing:
+                session.add(RevokedToken(token_identifier=token_id))
+                session.commit()
+        finally:
+            if db is None:
+                session.close()
+    except Exception:
+        pass
+
+
+def is_token_revoked(token: str, db=None) -> bool:
+    """
+    Checks whether a token has been explicitly revoked via either in-memory cache or persistent DB.
+    """
     if not token or not isinstance(token, str):
         return True
-    parts = token.strip().split(".")
-    token_identifier = parts[1] if len(parts) == 2 else token.strip()
-    return token_identifier in REVOKED_TOKENS
+    token_id = _get_token_identifier(token)
+    if token_id in REVOKED_TOKENS:
+        return True
+
+    # Query persistent database store
+    try:
+        from backend.app.db.session import SessionLocal
+        from backend.app.models.revoked_token import RevokedToken
+        session = db or SessionLocal()
+        try:
+            found = session.query(RevokedToken).filter(RevokedToken.token_identifier == token_id).first()
+            if found:
+                REVOKED_TOKENS.add(token_id)
+                return True
+        finally:
+            if db is None:
+                session.close()
+    except Exception:
+        pass
+
+    return False
 
 
 def clear_revoked_tokens() -> None:

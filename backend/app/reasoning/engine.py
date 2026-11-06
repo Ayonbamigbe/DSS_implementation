@@ -42,6 +42,36 @@ class ConstraintReasoningEngine:
             doc_type = rule.get("document_type")
             doc_auth = rule.get("issuing_authority")
             cond = rule.get("condition", {})
+            v_status = rule.get("verification_status", "PROVISIONAL") or "PROVISIONAL"
+            r_id = rule.get("id") or rule.get("rule_id")
+            pv_id = rule.get("policy_version_id")
+
+            # UNSUPPORTED rules are non-authoritative and cannot enforce constraints
+            if v_status == "UNSUPPORTED":
+                traces.append(
+                    RuleTrace(
+                        rule_id=r_id,
+                        policy_version_id=pv_id,
+                        rule_code=code,
+                        rule_type=rtype or "UNKNOWN",
+                        description=desc,
+                        status=RuleEvaluationStatus.INDETERMINATE,
+                        candidate_value="N/A",
+                        required_value="UNSUPPORTED",
+                        trace_message=(
+                            f"Rule '{code}' is marked UNSUPPORTED by official publications "
+                            f"and cannot be authoritatively enforced."
+                        ),
+                        policy_citation=citation,
+                        source_page=page,
+                        document_title=doc_title,
+                        document_type=doc_type,
+                        issuing_authority=doc_auth,
+                        source_url=rule.get("source_url"),
+                        verification_status="UNSUPPORTED",
+                    )
+                )
+                continue
 
             trace = None
             if rtype == "UTME_SCORE":
@@ -98,8 +128,10 @@ class ConstraintReasoningEngine:
                 )
 
             if trace:
+                trace.rule_id = r_id
+                trace.policy_version_id = pv_id
                 trace.source_url = rule.get("source_url")
-                trace.verification_status = rule.get("verification_status", "PROVISIONAL") or "PROVISIONAL"
+                trace.verification_status = v_status
                 traces.append(trace)
 
         return traces
@@ -116,8 +148,15 @@ class ConstraintReasoningEngine:
         rules_data: List[Dict[str, Any]],
         candidate_catalog: Optional[List[Dict[str, Any]]] = None,
         institution_id: Optional[int] = None,
+        policy_version_id: Optional[int] = None,
     ) -> EvaluationResult:
-        """Evaluates a candidate profile against target programme rules and computes alternatives."""
+        """
+        Evaluates a candidate profile against target programme rules under authoritative evaluation policy:
+         - VERIFIED, applicable rules may support definitive eligibility decisions.
+         - UNSUPPORTED rules are never treated as authoritative.
+         - PROVISIONAL rules must not silently determine definitive eligibility.
+         - If mandatory policy coverage is incomplete/provisional, the system communicates uncertainty.
+        """
         start_time = time.perf_counter()
 
         traces = cls.evaluate_programme_rules(candidate, rules_data)
@@ -126,16 +165,39 @@ class ConstraintReasoningEngine:
         violated = [t for t in traces if t.status == RuleEvaluationStatus.VIOLATED]
         indeterminate = [t for t in traces if t.status == RuleEvaluationStatus.INDETERMINATE]
 
-        # Tri-State Logic:
-        # 1. Any hard constraint violated -> INELIGIBLE
-        # 2. Else any hard constraint indeterminate -> INDETERMINATE
-        # 3. Else all satisfied -> ELIGIBLE
-        if len(violated) > 0:
+        # Authoritative Policy Partition
+        verified_violated = [
+            t for t in violated if getattr(t, "verification_status", "PROVISIONAL") == "VERIFIED"
+        ]
+        provisional_violated = [
+            t for t in violated if getattr(t, "verification_status", "PROVISIONAL") == "PROVISIONAL"
+        ]
+        all_rules_verified = len(traces) > 0 and all(
+            getattr(t, "verification_status", "PROVISIONAL") == "VERIFIED" for t in traces
+        )
+
+        # Tri-State Authoritative Decision Model:
+        # 1. Any hard constraint verified as violated -> definitively INELIGIBLE
+        # 2. Provisional rule violation without verified violation -> INDETERMINATE
+        #    (unverified rule cannot authoritatively disqualify)
+        # 3. Missing profile credential or indeterminate condition -> INDETERMINATE
+        # 4. Profile satisfies all rules, but policy coverage contains PROVISIONAL rules
+        #    -> INDETERMINATE (communicates uncertainty)
+        # 5. Profile satisfies all mandatory constraints AND all rules are VERIFIED -> definitively ELIGIBLE
+        if len(verified_violated) > 0:
             verdict = EvaluationVerdict.INELIGIBLE
+        elif len(provisional_violated) > 0:
+            verdict = EvaluationVerdict.INDETERMINATE
         elif len(indeterminate) > 0:
+            verdict = EvaluationVerdict.INDETERMINATE
+        elif not all_rules_verified:
             verdict = EvaluationVerdict.INDETERMINATE
         else:
             verdict = EvaluationVerdict.ELIGIBLE
+
+        contributing_rule_ids = [
+            t.rule_id for t in traces if t.rule_id is not None
+        ] or [r["id"] for r in rules_data if "id" in r]
 
         explanation = generate_explanation(
             verdict=verdict,
@@ -180,6 +242,8 @@ class ConstraintReasoningEngine:
             programme_name=programme_name,
             institution_name=institution_name,
             admission_cycle=admission_cycle,
+            policy_version_id=policy_version_id,
+            contributing_rule_ids=contributing_rule_ids,
             summary_explanation=explanation,
             traces=traces,
             satisfied_rules=satisfied,

@@ -59,16 +59,48 @@ def generate_explanation(
         return "\n".join(summary_lines)
 
     else:  # INDETERMINATE
+        # Distinguish between missing candidate credentials, provisional rule coverage, and unsupported rules
+        provisional = [t for t in traces if getattr(t, "verification_status", "PROVISIONAL") == "PROVISIONAL"]
+        unsupported = [t for t in traces if getattr(t, "verification_status", "PROVISIONAL") == "UNSUPPORTED"]
+        missing_info = [
+            t for t in indeterminate
+            if getattr(t, "verification_status", "PROVISIONAL") not in ("UNSUPPORTED",)
+        ]
+
         summary_lines = [
             f"Eligibility for {programme_name} at {institution_name} ({admission_cycle}) "
-            "is currently **INDETERMINATE** because essential information is missing from the profile:",
+            "is currently **INDETERMINATE**:",
             "",
         ]
-        for trace in indeterminate:
-            summary_lines.append(f"- **Missing {trace.rule_type}**: {trace.trace_message}")
 
-        summary_lines.append("")
-        summary_lines.append(
-            "Please provide the missing academic credentials to complete formal eligibility evaluation."
-        )
+        if provisional and not missing_info and not violated:
+            summary_lines.append(
+                "**Policy Uncertainty Notice**: Candidate academic profile meets the numerical thresholds "
+                "in the active policy, but one or more mandatory admission rules remain **PROVISIONAL** "
+                "(unverified primary-source provenance). Under authoritative evaluation policy, a definitive "
+                "ELIGIBLE decision cannot be granted until official policy rules are audited as VERIFIED."
+            )
+            summary_lines.append("")
+            summary_lines.append("Provisional requirements evaluated:")
+            for trace in provisional:
+                summary_lines.append(f"- {trace.rule_type}: {trace.trace_message} *(Status: PROVISIONAL)*")
+
+        elif missing_info:
+            summary_lines.append("Essential information is missing from the candidate profile:")
+            for trace in missing_info:
+                summary_lines.append(f"- **Missing {trace.rule_type}**: {trace.trace_message}")
+            summary_lines.append("")
+            summary_lines.append(
+                "Please provide the missing academic credentials to complete formal eligibility evaluation."
+            )
+
+        if unsupported:
+            summary_lines.append("")
+            summary_lines.append("Notice on Unsupported Rules:")
+            for trace in unsupported:
+                summary_lines.append(
+                    f"- **{trace.rule_type}**: Marked UNSUPPORTED by official publications "
+                    "and cannot authoritatively enforce criteria."
+                )
+
         return "\n".join(summary_lines)

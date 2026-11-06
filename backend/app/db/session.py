@@ -2,10 +2,14 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.orm import declarative_base, sessionmaker
 from sqlalchemy.pool import NullPool
 from backend.app.core.config import settings
+from backend.app.core.database_safety import verify_database_safety
 
 db_url = settings.DATABASE_URL
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
+
+# Fail-safe: prevent automated tests from modifying operational or production databases
+verify_database_safety(db_url)
 
 if db_url.startswith("sqlite"):
     connect_args = {"check_same_thread": False, "timeout": 30}
