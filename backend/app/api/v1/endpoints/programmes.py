@@ -112,7 +112,13 @@ def get_programme_detail(programme_id: int, db: Session = Depends(get_db)):
                 for c in r.conditions
             ]
             if r.rule_type.value == "UTME_SCORE" and r.conditions:
-                min_score = r.conditions[0].target_value.get("min_score", 180)
+                tv = r.conditions[0].target_value
+                if isinstance(tv, dict):
+                    min_score = tv.get("min_score") or tv.get("score") or 180
+                elif isinstance(tv, (int, float)):
+                    min_score = int(tv)
+                else:
+                    min_score = 180
 
             doc = r.document or (active_pv.document if active_pv else None)
             doc_title = doc.title if doc else None

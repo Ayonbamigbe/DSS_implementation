@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from backend.app.core.config import settings
 from backend.app.api.v1.router import api_router
@@ -7,6 +8,31 @@ from backend.app.db.session import engine, Base
 
 # Ensure tables exist
 Base.metadata.create_all(bind=engine)
+
+
+def ensure_schema_migrations():
+    """Runs non-destructive, idempotent column additions for PostgreSQL & SQLite."""
+    try:
+        from sqlalchemy import inspect, text
+        inspector = inspect(engine)
+        if "admission_rules" in inspector.get_table_names():
+            columns = [col["name"] for col in inspector.get_columns("admission_rules")]
+            if "verification_status" not in columns:
+                print("[MIGRATION] Adding missing column 'verification_status' to admission_rules...")
+                with engine.connect() as conn:
+                    conn.execute(
+                        text(
+                            "ALTER TABLE admission_rules "
+                            "ADD COLUMN verification_status VARCHAR(50) DEFAULT 'PROVISIONAL'"
+                        )
+                    )
+                    conn.commit()
+                print("[MIGRATION] 'verification_status' column added successfully.")
+    except Exception as e:
+        print(f"[MIGRATION-NOTE] Schema migration check: {e}")
+
+
+ensure_schema_migrations()
 
 
 @asynccontextmanager
@@ -64,6 +90,23 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    import traceback
+    traceback.print_exc()
+    origin = request.headers.get("origin") or "*"
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Internal Server Error: {str(exc)}"},
+        headers={
+            "Access-Control-Allow-Origin": origin,
+            "Access-Control-Allow-Credentials": "true",
+            "Access-Control-Allow-Methods": "*",
+            "Access-Control-Allow-Headers": "*",
+        },
+    )
 
 app.include_router(api_router, prefix=settings.API_V1_STR)
 

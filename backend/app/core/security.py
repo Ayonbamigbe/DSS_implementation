@@ -168,4 +168,3 @@ def get_optional_admin(authorization: Optional[str] = Header(None)) -> Optional[
         return get_current_admin(authorization)
     except HTTPException:
         return None
-

@@ -11,6 +11,7 @@ class Settings(BaseSettings):
         "http://127.0.0.1:3000",
         "http://localhost:8000",
         "http://127.0.0.1:8000",
+        "https://dss-implementation.vercel.app",
     ]
     CORS_ORIGIN_REGEX: str = r"https://.*(\.vercel\.app|\.netlify\.app|\.onrender\.com|\.koyeb\.app)"
 

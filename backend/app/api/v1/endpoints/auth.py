@@ -63,4 +63,3 @@ def get_current_user_profile(current_user: dict = Depends(get_current_admin)):
 def logout_admin(current_user: dict = Depends(get_current_admin)):
     """Terminates administrative session."""
     return {"message": "Administrative session successfully terminated."}
-
