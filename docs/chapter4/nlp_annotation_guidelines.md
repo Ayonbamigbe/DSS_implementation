@@ -189,3 +189,4 @@ All 50 curated passages are currently in status `PENDING_REVIEW`. Qualified admi
 2. Enter reviewer's institutional email or unique ID in `reviewer_id`.
 3. Add any clarifying rationale in `reviewer_notes`.
 4. Run `python scripts/research_evaluation/validate_nlp_annotations.py` to ensure schema integrity remains 100% compliant before committing to the experimental baseline.
+

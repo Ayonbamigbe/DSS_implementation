@@ -166,3 +166,4 @@ Every single one of the 578 entity text strings matches its character slice in t
 With Phase 2A complete and verified:
 1. **Independent Verification Protocol**: Subject the draft annotations in [`nlp_policy_corpus_50_passages.json`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my work/DSS_implementation/data/gold_standard/nlp_policy_corpus_50_passages.json) to expert sign-off.
 2. **Execute EXP-01 (Rule-Based NLP Baseline)**: Build and run `scripts/research_evaluation/run_exp01_nlp_extraction.py` to evaluate the existing `PolicyExtractor` against this gold standard, recording authentic item-level predictions and calculating genuine $TP, FP, FN$, Precision, Recall, and F1-scores.
+
