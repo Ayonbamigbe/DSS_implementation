@@ -249,3 +249,4 @@ With source authenticity established, provenance documented, and human review wo
 2. **Empirical Performance Measurement**: Record genuine per-entity, per-relation, and per-rule extraction predictions without hardcoding or simulation.
 3. **Confusion Matrix & Precision/Recall/F1**: Compute exact macro and micro F1 scores, logging actual error modes (e.g., complex conjunct parsing, implicit sitting limits, waiver misattribution).
 4. **Human Verification Workflow**: Evaluate the implemented human-in-the-loop validation interface that gates rule promotion to the production knowledge base.
+
