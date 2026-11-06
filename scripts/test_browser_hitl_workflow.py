@@ -22,12 +22,15 @@ import subprocess
 import sys
 import time
 import urllib.request
+import uuid
 import websockets
 
 from backend.app.core.config import settings
 from backend.app.core.database_safety import (
     create_isolated_test_database,
     cleanup_isolated_test_database,
+    find_free_port,
+    verify_test_runner_isolation,
 )
 
 SCREENSHOTS_DIR = os.path.abspath("docs/chapter4/screenshots")
@@ -128,13 +131,21 @@ async def run_hitl_browser_workflow():
         cleanup_isolated_test_database(actual_path)
     print(f"[TEST ISOLATION] Dedicated isolated database ready: {TEST_DB_PATH}")
 
+    # Dynamically select free ports for test runner isolation
+    backend_port = find_free_port()
+    frontend_port = find_free_port()
+    test_instance_id = f"test_hitl_{uuid.uuid4().hex[:8]}"
+    print(f"[TEST ISOLATION] Assigned dynamic ports: Backend={backend_port}, Frontend={frontend_port}")
+    print(f"[TEST ISOLATION] Assigned test instance identity: {test_instance_id}")
+
     # Set environment for spawned servers
     env = os.environ.copy()
     env["TESTING"] = "1"
     env["ENVIRONMENT"] = "test"
     env["DATABASE_URL"] = TEST_DB_URL
     env["ADMIN_PASSCODE"] = settings.ADMIN_PASSCODE
-    env["NEXT_PUBLIC_API_URL"] = f"http://127.0.0.1:{BACKEND_PORT}/api/v1"
+    env["INSTANCE_ID"] = test_instance_id
+    env["NEXT_PUBLIC_API_URL"] = f"http://127.0.0.1:{backend_port}/api/v1"
 
     backend_proc = None
     frontend_proc = None
@@ -143,7 +154,7 @@ async def run_hitl_browser_workflow():
 
     try:
         # 2. Spawn FastAPI Backend
-        print(f"[SERVER] Starting Backend on port {BACKEND_PORT}...")
+        print(f"[SERVER] Starting Backend on isolated port {backend_port}...")
         backend_cmd = [
             sys.executable,
             "-m",
@@ -152,22 +163,26 @@ async def run_hitl_browser_workflow():
             "--host",
             "127.0.0.1",
             "--port",
-            str(BACKEND_PORT),
+            str(backend_port),
             "--log-level",
             "warning",
         ]
         backend_proc = subprocess.Popen(backend_cmd, env=env)
-        if not wait_for_http(f"http://127.0.0.1:{BACKEND_PORT}/api/v1/health", timeout=15):
+        if not wait_for_http(f"http://127.0.0.1:{backend_port}/api/v1/health", timeout=15):
             raise RuntimeError("Backend server failed to start within 15 seconds")
         print("  -> Backend online and healthy.")
 
+        # Explicitly verify test runner isolation and instance identity
+        verify_test_runner_isolation(f"http://127.0.0.1:{backend_port}/api/v1", test_instance_id)
+        print(f"  -> Test runner isolation verified: connected to verified instance '{test_instance_id}'.")
+
         # 3. Spawn Static Frontend Server (serving pre-built production export)
-        print(f"[SERVER] Starting Frontend static server on port {FRONTEND_PORT}...")
+        print(f"[SERVER] Starting Frontend static server on isolated port {frontend_port}...")
         frontend_cmd = [
             sys.executable,
             "-m",
             "http.server",
-            str(FRONTEND_PORT),
+            str(frontend_port),
             "--directory",
             "frontend/out",
         ]
@@ -176,7 +191,7 @@ async def run_hitl_browser_workflow():
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
-        if not wait_for_http(f"http://127.0.0.1:{FRONTEND_PORT}", timeout=15):
+        if not wait_for_http(f"http://127.0.0.1:{frontend_port}", timeout=15):
             raise RuntimeError("Frontend server failed to start within 15 seconds")
         print("  -> Frontend online and accessible.")
 
@@ -214,8 +229,11 @@ async def run_hitl_browser_workflow():
         # -------------------------------------------------------------
         # STEP 1: LOGIN MODAL & AUTHENTICATION
         # -------------------------------------------------------------
-        print("\n[Step 1] Navigating to http://localhost:3000 and testing Auth Modal...")
-        await cdp_client.send("Page.navigate", {"url": f"http://127.0.0.1:{FRONTEND_PORT}"})
+        print(f"\n[Step 1] Navigating to http://127.0.0.1:{frontend_port}/?api_port={backend_port}...")
+        await cdp_client.send(
+            "Page.navigate",
+            {"url": f"http://127.0.0.1:{frontend_port}/?api_port={backend_port}"},
+        )
 
         # Wait for page header to mount
         has_staff_btn = await wait_for_condition(

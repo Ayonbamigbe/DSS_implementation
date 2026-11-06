@@ -652,3 +652,137 @@ def test_correction_history_tracking(client, admin_headers):
     data = appr.json()
     assert "Condition Override:" in data["reviewer_notes"]
     assert '"min_score": 275' in data["reviewer_notes"]
+
+
+def test_test_runner_isolation_and_instance_identity(client):
+    """Phase 3 Task 1: Asserts dynamic port allocation, database safety, and instance identity verification."""
+    from backend.app.core.database_safety import (
+        find_free_port,
+        verify_database_safety,
+        verify_test_runner_isolation,
+    )
+
+    # 1. Port allocation returns a valid positive integer port
+    port = find_free_port()
+    assert isinstance(port, int)
+    assert 1024 < port < 65535
+
+    # 2. Database safety blocks operational database connections in test environment
+    import pytest
+    with pytest.raises(RuntimeError, match="CRITICAL TEST ISOLATION FAIL-SAFE"):
+        verify_database_safety("sqlite:///./admission_dss.db")
+
+    with pytest.raises(RuntimeError, match="CRITICAL TEST ISOLATION FAIL-SAFE"):
+        verify_database_safety("postgresql://user:pass@ep-cool-db.aivencloud.com:5432/defaultdb")
+
+    # 3. Instance identity check succeeds with matching instance ID against /health
+    health_resp = client.get("/api/v1/health")
+    assert health_resp.status_code == 200
+    actual_instance_id = health_resp.json()["instance_id"]
+    assert actual_instance_id.startswith("dss_inst_")
+
+    # 4. Instance identity check raises RuntimeError on mismatched instance ID
+    err_match = "TEST RUNNER ISOLATION BREACH: Test runner connected to wrong server instance"
+    with pytest.raises(RuntimeError, match=err_match):
+        import json
+        from unittest.mock import patch, MagicMock
+        with patch("urllib.request.urlopen") as mock_open:
+            mock_ctx = MagicMock()
+            mock_ctx.__enter__.return_value.read.return_value = json.dumps({
+                "status": "healthy",
+                "instance_id": "different_instance_9999",
+                "environment": "test",
+                "testing_mode": True,
+            }).encode("utf-8")
+            mock_open.return_value = mock_ctx
+            verify_test_runner_isolation("http://127.0.0.1:8999/api/v1", "expected_instance_1111")
+
+
+def test_prevent_misleading_verified_on_arbitrary_snippet(client, admin_headers):
+    """Phase 3 Task 1: Asserts that arbitrary filler text fails Tier 4 corroboration and remains PROVISIONAL."""
+    from backend.app.models.pending_rule import PendingExtractedRule, PendingStatus
+    from backend.app.models.rule import RuleType
+    from backend.app.db.session import SessionLocal
+
+    # 1. Create a pending rule candidate with arbitrary non-corroborating text
+    db = SessionLocal()
+    pending = PendingExtractedRule(
+        raw_text_snippet="The quick brown fox jumps over the lazy dog repeatedly without mentioning any criteria.",
+        source_citation="Official Policy Document Volume 1, p. 12",
+        source_page=12,
+        programme_id=1,
+        extracted_rule_type=RuleType.UTME_SCORE,
+        extracted_rule_code="TEST_ARBITRARY_SCORE",
+        description="Minimum UTME score requirement",
+        extracted_conditions={
+            "criterion": "MIN_SCORE",
+            "operator": "GTE",
+            "target_value": {"min_score": 220},
+        },
+        confidence_score=0.9,
+        status=PendingStatus.PENDING_REVIEW,
+    )
+    db.add(pending)
+    db.commit()
+    db.refresh(pending)
+    p_id = pending.id
+    db.close()
+
+    # Attempt to approve with reviewer attestation (evidence_confirmed=True)
+    appr = client.post(
+        f"/api/v1/nlp/pending/{p_id}/approve",
+        headers=admin_headers,
+        json={
+            "notes": "Reviewer attestation provided",
+            "evidence_confirmed": True,
+            "source_citation": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026, p. 12",
+            "source_page": 12,
+        },
+    )
+    assert appr.status_code == 200
+    data = appr.json()
+    # Must NOT be VERIFIED! Must be downgraded to PROVISIONAL because snippet fails substantive corroboration
+    assert "Audited as PROVISIONAL" in data["reviewer_notes"]
+    assert "Tier 4" in data["reviewer_notes"]
+
+    # 2. In contrast, when the snippet authentically corroborates the rule condition
+    good_text = (
+        "Minimum UTME aggregate cut-off score of 220 points required for admission consideration in Botany."
+    )
+    db = SessionLocal()
+    pending_good = PendingExtractedRule(
+        raw_text_snippet=good_text,
+        source_citation="JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026, p. 12",
+        source_page=12,
+        programme_id=1,
+        extracted_rule_type=RuleType.UTME_SCORE,
+        extracted_rule_code="TEST_VALID_SCORE",
+        description="Minimum UTME score requirement",
+        extracted_conditions={
+            "criterion": "MIN_SCORE",
+            "operator": "GTE",
+            "target_value": {"min_score": 220},
+        },
+        confidence_score=0.9,
+        status=PendingStatus.PENDING_REVIEW,
+    )
+    db.add(pending_good)
+    db.commit()
+    db.refresh(pending_good)
+    good_id = pending_good.id
+    db.close()
+
+    appr_good = client.post(
+        f"/api/v1/nlp/pending/{good_id}/approve",
+        headers=admin_headers,
+        json={
+            "notes": "Verified against authentic primary source text",
+            "evidence_confirmed": True,
+            "source_citation": "JAMB Unified Tertiary Matriculation Examination Brochure (IBASS) 2025/2026, p. 12",
+            "source_page": 12,
+        },
+    )
+    assert appr_good.status_code == 200
+    data_good = appr_good.json()
+    assert "Audited as VERIFIED" in data_good["reviewer_notes"]
+    assert "Evidence Verified: True" in data_good["reviewer_notes"]

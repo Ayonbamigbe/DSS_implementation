@@ -51,3 +51,8 @@ frontend/out/
 *.db
 *.sqlite3
 !admission_dss.db
+
+# Large Neural Network Weights & Checkpoints
+*.safetensors
+*.bin
+*.pt

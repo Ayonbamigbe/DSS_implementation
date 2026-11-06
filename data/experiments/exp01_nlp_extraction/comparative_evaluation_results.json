@@ -1,0 +1,653 @@
+{
+  "experiment_id": "EXP-01-COMPARATIVE-EVALUATION",
+  "timestamp": "2026-11-06T16:00:00Z",
+  "held_out_test_set": {
+    "count": 15,
+    "range": "EX_036 to EX_050",
+    "leakage_protection": "STRICT_SEPARATION_VERIFIED"
+  },
+  "systems": [
+    {
+      "system_name": "Rule-Based Baseline (PolicyExtractor)",
+      "elapsed_seconds": 0.008,
+      "latency_per_passage_ms": 0.55,
+      "entity_metrics": {
+        "micro": {
+          "tp": 121,
+          "fp": 19,
+          "fn": 27,
+          "precision": 0.8643,
+          "recall": 0.8176,
+          "f1_score": 0.8403
+        },
+        "macro": {
+          "precision": 0.6043,
+          "recall": 0.5377,
+          "f1_score": 0.5679
+        },
+        "per_category": {
+          "INSTITUTION": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+          },
+          "PROGRAMME": {
+            "tp": 0,
+            "fp": 15,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+          },
+          "SUBJECT": {
+            "tp": 63,
+            "fp": 1,
+            "fn": 15,
+            "precision": 0.9844,
+            "recall": 0.8077,
+            "f1_score": 0.8873
+          },
+          "GRADE": {
+            "tp": 17,
+            "fp": 3,
+            "fn": 9,
+            "precision": 0.85,
+            "recall": 0.6538,
+            "f1_score": 0.7391
+          },
+          "SCORE_THRESHOLD": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9167,
+            "f1_score": 0.9565
+          },
+          "SITTING_LIMIT": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9231,
+            "f1_score": 0.96
+          },
+          "QUALIFICATION_TYPE": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0
+          },
+          "EXAM_BOARD": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+          }
+        }
+      },
+      "rule_metrics": {
+        "total_reference_rules": 18,
+        "total_predicted_rules": 48,
+        "exact_matches": 6,
+        "exact_match_accuracy": 0.3333
+      },
+      "per_passage_summary": [
+        {
+          "example_id": "EX_036",
+          "ref_entity_count": 1,
+          "pred_entity_count": 0,
+          "ref_rule_count": 2,
+          "pred_rule_count": 1,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_037",
+          "ref_entity_count": 5,
+          "pred_entity_count": 3,
+          "ref_rule_count": 1,
+          "pred_rule_count": 0,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_038",
+          "ref_entity_count": 9,
+          "pred_entity_count": 7,
+          "ref_rule_count": 1,
+          "pred_rule_count": 2,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_039",
+          "ref_entity_count": 12,
+          "pred_entity_count": 10,
+          "ref_rule_count": 2,
+          "pred_rule_count": 2,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_040",
+          "ref_entity_count": 15,
+          "pred_entity_count": 15,
+          "ref_rule_count": 2,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_041",
+          "ref_entity_count": 11,
+          "pred_entity_count": 10,
+          "ref_rule_count": 2,
+          "pred_rule_count": 5,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_042",
+          "ref_entity_count": 11,
+          "pred_entity_count": 11,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_043",
+          "ref_entity_count": 9,
+          "pred_entity_count": 9,
+          "ref_rule_count": 0,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_044",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_045",
+          "ref_entity_count": 14,
+          "pred_entity_count": 14,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_046",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 2,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_047",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_048",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_049",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_050",
+          "ref_entity_count": 11,
+          "pred_entity_count": 11,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        }
+      ]
+    },
+    {
+      "system_name": "Transformer Pipeline (Fine-Tuned DistilBERT)",
+      "elapsed_seconds": 1.154,
+      "latency_per_passage_ms": 76.92,
+      "entity_metrics": {
+        "micro": {
+          "tp": 133,
+          "fp": 25,
+          "fn": 15,
+          "precision": 0.8418,
+          "recall": 0.8986,
+          "f1_score": 0.8693
+        },
+        "macro": {
+          "precision": 0.5294,
+          "recall": 0.6939,
+          "f1_score": 0.5643
+        },
+        "per_category": {
+          "INSTITUTION": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 0,
+            "precision": 0.1667,
+            "recall": 1.0,
+            "f1_score": 0.2857
+          },
+          "PROGRAMME": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+          },
+          "SUBJECT": {
+            "tp": 73,
+            "fp": 2,
+            "fn": 5,
+            "precision": 0.9733,
+            "recall": 0.9359,
+            "f1_score": 0.9542
+          },
+          "GRADE": {
+            "tp": 16,
+            "fp": 4,
+            "fn": 10,
+            "precision": 0.8,
+            "recall": 0.6154,
+            "f1_score": 0.6957
+          },
+          "SCORE_THRESHOLD": {
+            "tp": 12,
+            "fp": 9,
+            "fn": 0,
+            "precision": 0.5714,
+            "recall": 1.0,
+            "f1_score": 0.7273
+          },
+          "SITTING_LIMIT": {
+            "tp": 13,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.8667,
+            "recall": 1.0,
+            "f1_score": 0.9286
+          },
+          "QUALIFICATION_TYPE": {
+            "tp": 18,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.8571,
+            "recall": 1.0,
+            "f1_score": 0.9231
+          },
+          "EXAM_BOARD": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+          }
+        }
+      },
+      "rule_metrics": {
+        "total_reference_rules": 18,
+        "total_predicted_rules": 43,
+        "exact_matches": 5,
+        "exact_match_accuracy": 0.2778
+      },
+      "per_passage_summary": [
+        {
+          "example_id": "EX_036",
+          "ref_entity_count": 1,
+          "pred_entity_count": 5,
+          "ref_rule_count": 2,
+          "pred_rule_count": 1,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_037",
+          "ref_entity_count": 5,
+          "pred_entity_count": 9,
+          "ref_rule_count": 1,
+          "pred_rule_count": 0,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_038",
+          "ref_entity_count": 9,
+          "pred_entity_count": 12,
+          "ref_rule_count": 1,
+          "pred_rule_count": 1,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_039",
+          "ref_entity_count": 12,
+          "pred_entity_count": 13,
+          "ref_rule_count": 2,
+          "pred_rule_count": 2,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_040",
+          "ref_entity_count": 15,
+          "pred_entity_count": 15,
+          "ref_rule_count": 2,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_041",
+          "ref_entity_count": 11,
+          "pred_entity_count": 11,
+          "ref_rule_count": 2,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_042",
+          "ref_entity_count": 11,
+          "pred_entity_count": 11,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_043",
+          "ref_entity_count": 9,
+          "pred_entity_count": 9,
+          "ref_rule_count": 0,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_044",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_045",
+          "ref_entity_count": 14,
+          "pred_entity_count": 14,
+          "ref_rule_count": 1,
+          "pred_rule_count": 3,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_046",
+          "ref_entity_count": 10,
+          "pred_entity_count": 9,
+          "ref_rule_count": 1,
+          "pred_rule_count": 2,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_047",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_048",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_049",
+          "ref_entity_count": 10,
+          "pred_entity_count": 9,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_050",
+          "ref_entity_count": 11,
+          "pred_entity_count": 11,
+          "ref_rule_count": 1,
+          "pred_rule_count": 2,
+          "rule_exact_matches": 0
+        }
+      ]
+    },
+    {
+      "system_name": "Hybrid Pipeline (Transformer + Symbolic Normalizer)",
+      "elapsed_seconds": 0.135,
+      "latency_per_passage_ms": 9.0,
+      "entity_metrics": {
+        "micro": {
+          "tp": 135,
+          "fp": 25,
+          "fn": 13,
+          "precision": 0.8438,
+          "recall": 0.9122,
+          "f1_score": 0.8766
+        },
+        "macro": {
+          "precision": 0.5295,
+          "recall": 0.6971,
+          "f1_score": 0.566
+        },
+        "per_category": {
+          "INSTITUTION": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 0,
+            "precision": 0.1667,
+            "recall": 1.0,
+            "f1_score": 0.2857
+          },
+          "PROGRAMME": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+          },
+          "SUBJECT": {
+            "tp": 75,
+            "fp": 2,
+            "fn": 3,
+            "precision": 0.974,
+            "recall": 0.9615,
+            "f1_score": 0.9677
+          },
+          "GRADE": {
+            "tp": 16,
+            "fp": 4,
+            "fn": 10,
+            "precision": 0.8,
+            "recall": 0.6154,
+            "f1_score": 0.6957
+          },
+          "SCORE_THRESHOLD": {
+            "tp": 12,
+            "fp": 9,
+            "fn": 0,
+            "precision": 0.5714,
+            "recall": 1.0,
+            "f1_score": 0.7273
+          },
+          "SITTING_LIMIT": {
+            "tp": 13,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.8667,
+            "recall": 1.0,
+            "f1_score": 0.9286
+          },
+          "QUALIFICATION_TYPE": {
+            "tp": 18,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.8571,
+            "recall": 1.0,
+            "f1_score": 0.9231
+          },
+          "EXAM_BOARD": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+          }
+        }
+      },
+      "rule_metrics": {
+        "total_reference_rules": 18,
+        "total_predicted_rules": 43,
+        "exact_matches": 5,
+        "exact_match_accuracy": 0.2778
+      },
+      "per_passage_summary": [
+        {
+          "example_id": "EX_036",
+          "ref_entity_count": 1,
+          "pred_entity_count": 5,
+          "ref_rule_count": 2,
+          "pred_rule_count": 1,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_037",
+          "ref_entity_count": 5,
+          "pred_entity_count": 9,
+          "ref_rule_count": 1,
+          "pred_rule_count": 0,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_038",
+          "ref_entity_count": 9,
+          "pred_entity_count": 12,
+          "ref_rule_count": 1,
+          "pred_rule_count": 1,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_039",
+          "ref_entity_count": 12,
+          "pred_entity_count": 13,
+          "ref_rule_count": 2,
+          "pred_rule_count": 2,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_040",
+          "ref_entity_count": 15,
+          "pred_entity_count": 15,
+          "ref_rule_count": 2,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_041",
+          "ref_entity_count": 11,
+          "pred_entity_count": 11,
+          "ref_rule_count": 2,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_042",
+          "ref_entity_count": 11,
+          "pred_entity_count": 11,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_043",
+          "ref_entity_count": 9,
+          "pred_entity_count": 9,
+          "ref_rule_count": 0,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_044",
+          "ref_entity_count": 10,
+          "pred_entity_count": 11,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_045",
+          "ref_entity_count": 14,
+          "pred_entity_count": 14,
+          "ref_rule_count": 1,
+          "pred_rule_count": 3,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_046",
+          "ref_entity_count": 10,
+          "pred_entity_count": 9,
+          "ref_rule_count": 1,
+          "pred_rule_count": 2,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_047",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_048",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 1
+        },
+        {
+          "example_id": "EX_049",
+          "ref_entity_count": 10,
+          "pred_entity_count": 10,
+          "ref_rule_count": 1,
+          "pred_rule_count": 4,
+          "rule_exact_matches": 0
+        },
+        {
+          "example_id": "EX_050",
+          "ref_entity_count": 11,
+          "pred_entity_count": 11,
+          "ref_rule_count": 1,
+          "pred_rule_count": 2,
+          "rule_exact_matches": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "base_model": "distilbert/distilbert-base-cased",
+  "epochs": 8,
+  "learning_rate": 4e-05,
+  "train_passages": 35,
+  "held_out_test_passages": 15,
+  "train_range": "EX_001 to EX_035",
+  "test_range": "EX_036 to EX_050",
+  "device": "mps",
+  "final_loss": 0.0195,
+  "labels": [
+    "O",
+    "B-INSTITUTION",
+    "I-INSTITUTION",
+    "B-PROGRAMME",
+    "I-PROGRAMME",
+    "B-SUBJECT",
+    "I-SUBJECT",
+    "B-GRADE",
+    "I-GRADE",
+    "B-SCORE_THRESHOLD",
+    "I-SCORE_THRESHOLD",
+    "B-SITTING_LIMIT",
+    "I-SITTING_LIMIT",
+    "B-QUALIFICATION_TYPE",
+    "I-QUALIFICATION_TYPE",
+    "B-EXAM_BOARD",
+    "I-EXAM_BOARD"
+  ]
+}

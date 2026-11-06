@@ -1,0 +1,6669 @@
+{
+  "experiment_id": "EXP-01-RULE-BASED-BASELINE",
+  "timestamp": "2026-11-06T16:00:00Z",
+  "status": "PILOT_EXPLORATORY_EVALUATION",
+  "note": "Pilot evaluation executed against authentic 50-passage corpus. Corpus annotations remain PENDING_REVIEW; metrics represent exploratory baseline.",
+  "corpus_summary": {
+    "total_passages": 50,
+    "total_reference_entities": 578,
+    "total_reference_rules": 144
+  },
+  "entity_extraction_metrics": {
+    "micro": {
+      "tp": 515,
+      "fp": 49,
+      "fn": 63,
+      "precision": 0.9131,
+      "recall": 0.891,
+      "f1_score": 0.9019
+    },
+    "macro": {
+      "precision": 0.7456,
+      "recall": 0.7668,
+      "f1_score": 0.7278
+    },
+    "per_category": {
+      "INSTITUTION": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "PROGRAMME": {
+        "tp": 1,
+        "fp": 45,
+        "fn": 1,
+        "precision": 0.0217,
+        "recall": 0.5,
+        "f1_score": 0.0417
+      },
+      "SUBJECT": {
+        "tp": 286,
+        "fp": 1,
+        "fn": 45,
+        "precision": 0.9965,
+        "recall": 0.864,
+        "f1_score": 0.9256
+      },
+      "GRADE": {
+        "tp": 53,
+        "fp": 3,
+        "fn": 9,
+        "precision": 0.9464,
+        "recall": 0.8548,
+        "f1_score": 0.8983
+      },
+      "SCORE_THRESHOLD": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9565,
+        "f1_score": 0.9778
+      },
+      "SITTING_LIMIT": {
+        "tp": 47,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9592,
+        "f1_score": 0.9792
+      },
+      "QUALIFICATION_TYPE": {
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "EXAM_BOARD": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      }
+    }
+  },
+  "rule_extraction_metrics": {
+    "total_reference_rules": 144,
+    "total_predicted_rules": 188,
+    "exact_matches": 114,
+    "exact_match_accuracy": 0.7917
+  },
+  "predictions": [
+    {
+      "example_id": "EX_001",
+      "institution": "University of Ibadan",
+      "programme": "Medicine and Surgery (MBBS)",
+      "passage_text": "Candidates must possess five (5) O-Level credit passes in English Language, Mathematics, Biology, Chemistry, and Physics at not more than one (1) sitting in WAEC/NECO. Minimum UTME score is 280. UTME Subjects: English Language, Biology, Chemistry, and Physics.",
+      "reference_entity_count": 17,
+      "predicted_entity_count": 17,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 3,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 33,
+          "end_char": 40,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O-Level"
+        },
+        {
+          "start_char": 41,
+          "end_char": 54,
+          "label": "GRADE",
+          "text": "credit passes"
+        },
+        {
+          "start_char": 58,
+          "end_char": 74,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 76,
+          "end_char": 87,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 89,
+          "end_char": 96,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 98,
+          "end_char": 107,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 113,
+          "end_char": 120,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 138,
+          "end_char": 153,
+          "label": "SITTING_LIMIT",
+          "text": "one (1) sitting"
+        },
+        {
+          "start_char": 157,
+          "end_char": 161,
+          "label": "EXAM_BOARD",
+          "text": "WAEC"
+        },
+        {
+          "start_char": 162,
+          "end_char": 166,
+          "label": "EXAM_BOARD",
+          "text": "NECO"
+        },
+        {
+          "start_char": 176,
+          "end_char": 180,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 190,
+          "end_char": 193,
+          "label": "SCORE_THRESHOLD",
+          "text": "280"
+        },
+        {
+          "start_char": 195,
+          "end_char": 199,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 210,
+          "end_char": 226,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 228,
+          "end_char": 235,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 237,
+          "end_char": 246,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 252,
+          "end_char": 259,
+          "label": "SUBJECT",
+          "text": "Physics"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 280
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_002",
+      "institution": "University of Lagos",
+      "programme": "Medicine and Surgery (MBBS)",
+      "passage_text": "Five credits at one sitting in English Language, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Physics, Chemistry, and Biology. Institutional screening threshold: 250.",
+      "reference_entity_count": 13,
+      "predicted_entity_count": 12,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 5,
+          "end_char": 12,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 16,
+          "end_char": 27,
+          "label": "SITTING_LIMIT",
+          "text": "one sitting"
+        },
+        {
+          "start_char": 31,
+          "end_char": 47,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 49,
+          "end_char": 60,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 62,
+          "end_char": 69,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 71,
+          "end_char": 80,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 86,
+          "end_char": 93,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 95,
+          "end_char": 99,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 110,
+          "end_char": 117,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 119,
+          "end_char": 126,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 128,
+          "end_char": 137,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 143,
+          "end_char": 150,
+          "label": "SUBJECT",
+          "text": "Biology"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 250
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_003",
+      "institution": "Obafemi Awolowo University",
+      "programme": "Nursing Science (B.N.Sc)",
+      "passage_text": "Candidates must score at least 240 in UTME. O'Level requirements: 5 credits at a single sitting in English, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Biology, Chemistry, Physics.",
+      "reference_entity_count": 15,
+      "predicted_entity_count": 15,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 31,
+          "end_char": 34,
+          "label": "SCORE_THRESHOLD",
+          "text": "240"
+        },
+        {
+          "start_char": 38,
+          "end_char": 42,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 44,
+          "end_char": 51,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O'Level"
+        },
+        {
+          "start_char": 68,
+          "end_char": 75,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 81,
+          "end_char": 95,
+          "label": "SITTING_LIMIT",
+          "text": "single sitting"
+        },
+        {
+          "start_char": 99,
+          "end_char": 106,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 108,
+          "end_char": 119,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 121,
+          "end_char": 128,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 130,
+          "end_char": 139,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 145,
+          "end_char": 152,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 154,
+          "end_char": 158,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 169,
+          "end_char": 176,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 178,
+          "end_char": 185,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 187,
+          "end_char": 196,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 198,
+          "end_char": 205,
+          "label": "SUBJECT",
+          "text": "Physics"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 240
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Mathematics",
+              "Chemistry",
+              "English Language",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_004",
+      "institution": "Ahmadu Bello University",
+      "programme": "Pharmacy (Pharm.D)",
+      "passage_text": "Minimum UTME score of 230. Candidates must have five credit passes in Mathematics, English Language, Physics, Chemistry and Biology at not more than two sittings.",
+      "reference_entity_count": 9,
+      "predicted_entity_count": 9,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 22,
+          "end_char": 25,
+          "label": "SCORE_THRESHOLD",
+          "text": "230"
+        },
+        {
+          "start_char": 53,
+          "end_char": 66,
+          "label": "GRADE",
+          "text": "credit passes"
+        },
+        {
+          "start_char": 70,
+          "end_char": 81,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 83,
+          "end_char": 99,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 101,
+          "end_char": 108,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 110,
+          "end_char": 119,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 124,
+          "end_char": 131,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 149,
+          "end_char": 161,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 230
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_005",
+      "institution": "University of Ibadan",
+      "programme": "Dentistry (BDS)",
+      "passage_text": "Five O-Level credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting. UTME score >= 270. UTME: English, Biology, Chemistry, Physics.",
+      "reference_entity_count": 15,
+      "predicted_entity_count": 15,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 5,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O-Level"
+        },
+        {
+          "start_char": 13,
+          "end_char": 20,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 24,
+          "end_char": 40,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 42,
+          "end_char": 53,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 55,
+          "end_char": 62,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 64,
+          "end_char": 73,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 75,
+          "end_char": 82,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 86,
+          "end_char": 97,
+          "label": "SITTING_LIMIT",
+          "text": "one sitting"
+        },
+        {
+          "start_char": 99,
+          "end_char": 103,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 113,
+          "end_char": 116,
+          "label": "SCORE_THRESHOLD",
+          "text": "270"
+        },
+        {
+          "start_char": 118,
+          "end_char": 122,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 124,
+          "end_char": 131,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 133,
+          "end_char": 140,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 142,
+          "end_char": 151,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 153,
+          "end_char": 160,
+          "label": "SUBJECT",
+          "text": "Physics"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 270
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_006",
+      "institution": "JAMB National Benchmark",
+      "programme": "Physiology",
+      "passage_text": "UTME Subjects: English Language, Biology, Chemistry, and Physics. Five SSCE credit passes in English Language, Mathematics, Physics, Chemistry and Biology in not more than two sittings. National minimum cut-off is 160.",
+      "reference_entity_count": 14,
+      "predicted_entity_count": 14,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 15,
+          "end_char": 31,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 33,
+          "end_char": 40,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 42,
+          "end_char": 51,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 57,
+          "end_char": 64,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 71,
+          "end_char": 75,
+          "label": "QUALIFICATION_TYPE",
+          "text": "SSCE"
+        },
+        {
+          "start_char": 76,
+          "end_char": 89,
+          "label": "GRADE",
+          "text": "credit passes"
+        },
+        {
+          "start_char": 93,
+          "end_char": 109,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 111,
+          "end_char": 122,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 124,
+          "end_char": 131,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 133,
+          "end_char": 142,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 147,
+          "end_char": 154,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 172,
+          "end_char": 184,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        },
+        {
+          "start_char": 214,
+          "end_char": 217,
+          "label": "SCORE_THRESHOLD",
+          "text": "160"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 160
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_007",
+      "institution": "University of Lagos",
+      "programme": "Physiotherapy",
+      "passage_text": "Candidates must obtain five credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting only. Minimum score in UTME is 230.",
+      "reference_entity_count": 9,
+      "predicted_entity_count": 9,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 28,
+          "end_char": 35,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 39,
+          "end_char": 55,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 57,
+          "end_char": 68,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 70,
+          "end_char": 77,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 79,
+          "end_char": 88,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 90,
+          "end_char": 97,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 101,
+          "end_char": 112,
+          "label": "SITTING_LIMIT",
+          "text": "one sitting"
+        },
+        {
+          "start_char": 136,
+          "end_char": 140,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 144,
+          "end_char": 147,
+          "label": "SCORE_THRESHOLD",
+          "text": "230"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 230
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_008",
+      "institution": "University of Ibadan",
+      "programme": "Medical Laboratory Science (BMLS)",
+      "passage_text": "UTME cut-off is 240. O'Level: 5 credits in English, Maths, Physics, Chemistry and Biology at one sitting. Special remark: UI does not accept combined sittings for Medical Laboratory Science.",
+      "reference_entity_count": 13,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 5,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 16,
+          "end_char": 19,
+          "label": "SCORE_THRESHOLD",
+          "text": "240"
+        },
+        {
+          "start_char": 21,
+          "end_char": 28,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O'Level"
+        },
+        {
+          "start_char": 32,
+          "end_char": 39,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 43,
+          "end_char": 50,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 52,
+          "end_char": 57,
+          "label": "SUBJECT",
+          "text": "Maths"
+        },
+        {
+          "start_char": 59,
+          "end_char": 66,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 68,
+          "end_char": 77,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 82,
+          "end_char": 89,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 93,
+          "end_char": 104,
+          "label": "SITTING_LIMIT",
+          "text": "one sitting"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 240
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Chemistry",
+              "Physics",
+              "Biology",
+              "Mathematics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Chemistry",
+              "English Language",
+              "Physics",
+              "Biology",
+              "Mathematics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        },
+        {
+          "rule_type": "INSTITUTIONAL_EXCEPTION",
+          "criterion": "SPECIAL_OVERRIDE",
+          "operator": "CUSTOM",
+          "target_value": {
+            "institution_code": "UI",
+            "text_clause": "UTME cut-off is 240. O'Level: 5 credits in English, Maths, Physics, Chemistry and Biology at one sitting. Special remark: UI does not accept combined sittings for Medical Laboratory Science.",
+            "extracted_subjects": [
+              "Chemistry",
+              "English Language",
+              "Physics",
+              "Biology",
+              "Mathematics"
+            ]
+          },
+          "confidence_score": 0.85
+        }
+      ]
+    },
+    {
+      "example_id": "EX_009",
+      "institution": "University of Benin",
+      "programme": "Medicine and Surgery",
+      "passage_text": "Minimum UTME cut-off is 260. Single sitting requirement of five credit passes in English Language, Mathematics, Physics, Chemistry, Biology.",
+      "reference_entity_count": 9,
+      "predicted_entity_count": 9,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 24,
+          "end_char": 27,
+          "label": "SCORE_THRESHOLD",
+          "text": "260"
+        },
+        {
+          "start_char": 29,
+          "end_char": 43,
+          "label": "SITTING_LIMIT",
+          "text": "Single sitting"
+        },
+        {
+          "start_char": 64,
+          "end_char": 77,
+          "label": "GRADE",
+          "text": "credit passes"
+        },
+        {
+          "start_char": 81,
+          "end_char": 97,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 99,
+          "end_char": 110,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 112,
+          "end_char": 119,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 121,
+          "end_char": 130,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 132,
+          "end_char": 139,
+          "label": "SUBJECT",
+          "text": "Biology"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 260
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_010",
+      "institution": "Bayero University Kano",
+      "programme": "Radiography",
+      "passage_text": "Cut-off mark of 220 in UTME. Five credits in English Language, Mathematics, Physics, Chemistry, Biology at not more than two sittings. UTME: English, Physics, Chemistry, Biology.",
+      "reference_entity_count": 14,
+      "predicted_entity_count": 14,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 16,
+          "end_char": 19,
+          "label": "SCORE_THRESHOLD",
+          "text": "220"
+        },
+        {
+          "start_char": 23,
+          "end_char": 27,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 34,
+          "end_char": 41,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 45,
+          "end_char": 61,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 63,
+          "end_char": 74,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 76,
+          "end_char": 83,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 85,
+          "end_char": 94,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 96,
+          "end_char": 103,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 121,
+          "end_char": 133,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        },
+        {
+          "start_char": 135,
+          "end_char": 139,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 141,
+          "end_char": 148,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 150,
+          "end_char": 157,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 159,
+          "end_char": 168,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 170,
+          "end_char": 177,
+          "label": "SUBJECT",
+          "text": "Biology"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 220
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_011",
+      "institution": "Ahmadu Bello University",
+      "programme": "Mechanical Engineering (B.Eng)",
+      "passage_text": "Candidates must score a minimum of 220 in UTME. Five credit passes in English Language, Mathematics, Physics, Chemistry and any other science subject in not more than two sittings. Special Consideration: ABU accepts Further Mathematics or Technical Drawing in place of Chemistry.",
+      "reference_entity_count": 12,
+      "predicted_entity_count": 11,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 5,
+      "rule_exact_matches": 2,
+      "predicted_entities": [
+        {
+          "start_char": 35,
+          "end_char": 38,
+          "label": "SCORE_THRESHOLD",
+          "text": "220"
+        },
+        {
+          "start_char": 42,
+          "end_char": 46,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 53,
+          "end_char": 66,
+          "label": "GRADE",
+          "text": "credit passes"
+        },
+        {
+          "start_char": 70,
+          "end_char": 86,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 88,
+          "end_char": 99,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 101,
+          "end_char": 108,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 110,
+          "end_char": 119,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 167,
+          "end_char": 179,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        },
+        {
+          "start_char": 216,
+          "end_char": 235,
+          "label": "SUBJECT",
+          "text": "Further Mathematics"
+        },
+        {
+          "start_char": 239,
+          "end_char": 256,
+          "label": "SUBJECT",
+          "text": "Technical Drawing"
+        },
+        {
+          "start_char": 269,
+          "end_char": 278,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 220
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Further Mathematics",
+              "Technical Drawing",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Further Mathematics",
+              "Technical Drawing",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        },
+        {
+          "rule_type": "INSTITUTIONAL_EXCEPTION",
+          "criterion": "SPECIAL_OVERRIDE",
+          "operator": "CUSTOM",
+          "target_value": {
+            "institution_code": "ABU",
+            "text_clause": "Candidates must score a minimum of 220 in UTME. Five credit passes in English Language, Mathematics, Physics, Chemistry and any other science subject in not more than two sittings. Special Consideration: ABU accepts Further Mathematics or Technical Drawing in place of Chemistry.",
+            "extracted_subjects": [
+              "Further Mathematics",
+              "Technical Drawing",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ]
+          },
+          "confidence_score": 0.85
+        }
+      ]
+    },
+    {
+      "example_id": "EX_012",
+      "institution": "University of Lagos",
+      "programme": "Electrical and Electronics Engineering",
+      "passage_text": "UTME subjects required: English Language, Mathematics, Physics, and Chemistry. Minimum departmental cut-off score is 240. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry at not more than two sittings.",
+      "reference_entity_count": 14,
+      "predicted_entity_count": 14,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 24,
+          "end_char": 40,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 42,
+          "end_char": 53,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 55,
+          "end_char": 62,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 68,
+          "end_char": 77,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 117,
+          "end_char": 120,
+          "label": "SCORE_THRESHOLD",
+          "text": "240"
+        },
+        {
+          "start_char": 127,
+          "end_char": 134,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O-Level"
+        },
+        {
+          "start_char": 135,
+          "end_char": 142,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 146,
+          "end_char": 162,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 164,
+          "end_char": 175,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 177,
+          "end_char": 196,
+          "label": "SUBJECT",
+          "text": "Further Mathematics"
+        },
+        {
+          "start_char": 198,
+          "end_char": 205,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 210,
+          "end_char": 219,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 237,
+          "end_char": 249,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 240
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Further Mathematics",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Further Mathematics",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_013",
+      "institution": "University of Ibadan",
+      "programme": "Mechanical Engineering",
+      "passage_text": "Minimum UTME cut-off is 240. 5 credits in English Language, Mathematics, Physics, Chemistry and Further Mathematics at not more than two sittings. UTME combination: English, Mathematics, Physics, Chemistry.",
+      "reference_entity_count": 14,
+      "predicted_entity_count": 14,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 24,
+          "end_char": 27,
+          "label": "SCORE_THRESHOLD",
+          "text": "240"
+        },
+        {
+          "start_char": 31,
+          "end_char": 38,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 42,
+          "end_char": 58,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 60,
+          "end_char": 71,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 73,
+          "end_char": 80,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 82,
+          "end_char": 91,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 96,
+          "end_char": 115,
+          "label": "SUBJECT",
+          "text": "Further Mathematics"
+        },
+        {
+          "start_char": 133,
+          "end_char": 145,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        },
+        {
+          "start_char": 147,
+          "end_char": 151,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 165,
+          "end_char": 172,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 174,
+          "end_char": 185,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 187,
+          "end_char": 194,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 196,
+          "end_char": 205,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 240
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Further Mathematics",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Further Mathematics",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_014",
+      "institution": "Federal University of Technology Akure",
+      "programme": "Civil Engineering",
+      "passage_text": "UTME score of 200 and above. UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English, Maths, Physics, Chemistry, and any other science subject in not more than 2 sittings.",
+      "reference_entity_count": 13,
+      "predicted_entity_count": 13,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 14,
+          "end_char": 17,
+          "label": "SCORE_THRESHOLD",
+          "text": "200"
+        },
+        {
+          "start_char": 29,
+          "end_char": 33,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 44,
+          "end_char": 60,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 62,
+          "end_char": 73,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 75,
+          "end_char": 82,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 87,
+          "end_char": 96,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 103,
+          "end_char": 110,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 114,
+          "end_char": 121,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 123,
+          "end_char": 128,
+          "label": "SUBJECT",
+          "text": "Maths"
+        },
+        {
+          "start_char": 130,
+          "end_char": 137,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 139,
+          "end_char": 148,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 197,
+          "end_char": 207,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 200
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.9
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_015",
+      "institution": "Ahmadu Bello University",
+      "programme": "Chemical Engineering",
+      "passage_text": "UTME Cut-off mark: 220. Five O'level credit passes in English Language, Mathematics, Physics, Chemistry and Biology or Further Mathematics. Not more than two sittings.",
+      "reference_entity_count": 11,
+      "predicted_entity_count": 11,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 2,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 19,
+          "end_char": 22,
+          "label": "SCORE_THRESHOLD",
+          "text": "220"
+        },
+        {
+          "start_char": 29,
+          "end_char": 36,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O'level"
+        },
+        {
+          "start_char": 37,
+          "end_char": 50,
+          "label": "GRADE",
+          "text": "credit passes"
+        },
+        {
+          "start_char": 54,
+          "end_char": 70,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 72,
+          "end_char": 83,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 85,
+          "end_char": 92,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 94,
+          "end_char": 103,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 108,
+          "end_char": 115,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 119,
+          "end_char": 138,
+          "label": "SUBJECT",
+          "text": "Further Mathematics"
+        },
+        {
+          "start_char": 154,
+          "end_char": 166,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 220
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Further Mathematics",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Further Mathematics",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_016",
+      "institution": "University of Nigeria Nsukka",
+      "programme": "Electronic Engineering",
+      "passage_text": "Minimum UTME score of 220. UTME: English Language, Mathematics, Physics, Chemistry. Five credits in WAEC/NECO at not more than two sittings.",
+      "reference_entity_count": 11,
+      "predicted_entity_count": 11,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 22,
+          "end_char": 25,
+          "label": "SCORE_THRESHOLD",
+          "text": "220"
+        },
+        {
+          "start_char": 27,
+          "end_char": 31,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 33,
+          "end_char": 49,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 51,
+          "end_char": 62,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 64,
+          "end_char": 71,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 73,
+          "end_char": 82,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 89,
+          "end_char": 96,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 100,
+          "end_char": 104,
+          "label": "EXAM_BOARD",
+          "text": "WAEC"
+        },
+        {
+          "start_char": 105,
+          "end_char": 109,
+          "label": "EXAM_BOARD",
+          "text": "NECO"
+        },
+        {
+          "start_char": 127,
+          "end_char": 139,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 220
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.9
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_017",
+      "institution": "Covenant University",
+      "programme": "Petroleum Engineering",
+      "passage_text": "Candidate must score at least 200 in UTME. Five credits at not more than two sittings in English Language, Mathematics, Physics, Chemistry and Further Mathematics or Technical Drawing.",
+      "reference_entity_count": 10,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 2,
+      "predicted_entities": [
+        {
+          "start_char": 30,
+          "end_char": 33,
+          "label": "SCORE_THRESHOLD",
+          "text": "200"
+        },
+        {
+          "start_char": 37,
+          "end_char": 41,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 48,
+          "end_char": 55,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 73,
+          "end_char": 85,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        },
+        {
+          "start_char": 89,
+          "end_char": 105,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 107,
+          "end_char": 118,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 120,
+          "end_char": 127,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 129,
+          "end_char": 138,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 143,
+          "end_char": 162,
+          "label": "SUBJECT",
+          "text": "Further Mathematics"
+        },
+        {
+          "start_char": 166,
+          "end_char": 183,
+          "label": "SUBJECT",
+          "text": "Technical Drawing"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 200
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Further Mathematics",
+              "Technical Drawing",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Further Mathematics",
+              "Technical Drawing",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_018",
+      "institution": "JAMB National Benchmark",
+      "programme": "Agricultural Engineering",
+      "passage_text": "UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English Language, Mathematics, Physics, Chemistry and Biology/Agricultural Science in not more than 2 sittings.",
+      "reference_entity_count": 13,
+      "predicted_entity_count": 13,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 3,
+      "rule_exact_matches": 1,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 15,
+          "end_char": 31,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 33,
+          "end_char": 44,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 46,
+          "end_char": 53,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 58,
+          "end_char": 67,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 74,
+          "end_char": 81,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 85,
+          "end_char": 101,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 103,
+          "end_char": 114,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 116,
+          "end_char": 123,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 125,
+          "end_char": 134,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 139,
+          "end_char": 146,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 147,
+          "end_char": 167,
+          "label": "SUBJECT",
+          "text": "Agricultural Science"
+        },
+        {
+          "start_char": 185,
+          "end_char": 195,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Agricultural Science",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Agricultural Science",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_019",
+      "institution": "Federal University of Technology Minna",
+      "programme": "Telecommunication Engineering",
+      "passage_text": "Minimum UTME score of 190. Candidates must present five credit passes in not more than 2 sittings including English Language, Mathematics, Physics and Chemistry.",
+      "reference_entity_count": 8,
+      "predicted_entity_count": 8,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 22,
+          "end_char": 25,
+          "label": "SCORE_THRESHOLD",
+          "text": "190"
+        },
+        {
+          "start_char": 56,
+          "end_char": 69,
+          "label": "GRADE",
+          "text": "credit passes"
+        },
+        {
+          "start_char": 87,
+          "end_char": 97,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        },
+        {
+          "start_char": 108,
+          "end_char": 124,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 126,
+          "end_char": 137,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 139,
+          "end_char": 146,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 151,
+          "end_char": 160,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 190
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.9
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_020",
+      "institution": "Obafemi Awolowo University",
+      "programme": "Computer Engineering",
+      "passage_text": "Departmental cut-off is 250 in UTME. UTME Subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English, Maths, Physics, Chemistry and Further Maths at one or two sittings.",
+      "reference_entity_count": 14,
+      "predicted_entity_count": 14,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 24,
+          "end_char": 27,
+          "label": "SCORE_THRESHOLD",
+          "text": "250"
+        },
+        {
+          "start_char": 31,
+          "end_char": 35,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 37,
+          "end_char": 41,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 52,
+          "end_char": 68,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 70,
+          "end_char": 81,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 83,
+          "end_char": 90,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 95,
+          "end_char": 104,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 111,
+          "end_char": 118,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 122,
+          "end_char": 129,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 131,
+          "end_char": 136,
+          "label": "SUBJECT",
+          "text": "Maths"
+        },
+        {
+          "start_char": 138,
+          "end_char": 145,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 147,
+          "end_char": 156,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 161,
+          "end_char": 174,
+          "label": "SUBJECT",
+          "text": "Further Maths"
+        },
+        {
+          "start_char": 185,
+          "end_char": 197,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 250
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Further Mathematics",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Further Mathematics",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_021",
+      "institution": "University of Lagos",
+      "programme": "Computer Science (B.Sc)",
+      "passage_text": "UTME Score threshold: 220. UTME Subjects: English Language, Mathematics, Physics and Chemistry. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry in not more than two sittings.",
+      "reference_entity_count": 15,
+      "predicted_entity_count": 15,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 22,
+          "end_char": 25,
+          "label": "SCORE_THRESHOLD",
+          "text": "220"
+        },
+        {
+          "start_char": 27,
+          "end_char": 31,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 42,
+          "end_char": 58,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 60,
+          "end_char": 71,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 73,
+          "end_char": 80,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 85,
+          "end_char": 94,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 101,
+          "end_char": 108,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O-Level"
+        },
+        {
+          "start_char": 109,
+          "end_char": 116,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 120,
+          "end_char": 136,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 138,
+          "end_char": 149,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 151,
+          "end_char": 170,
+          "label": "SUBJECT",
+          "text": "Further Mathematics"
+        },
+        {
+          "start_char": 172,
+          "end_char": 179,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 184,
+          "end_char": 193,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 211,
+          "end_char": 223,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 220
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Further Mathematics",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Further Mathematics",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_022",
+      "institution": "University of Ibadan",
+      "programme": "Computer Science",
+      "passage_text": "Minimum UTME cut-off is 220. 5 credit passes in English Language, Mathematics, Physics, Chemistry and Biology at not more than two sittings. Special note: UI requires Biology as the fifth credit for Computer Science.",
+      "reference_entity_count": 13,
+      "predicted_entity_count": 12,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 5,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 24,
+          "end_char": 27,
+          "label": "SCORE_THRESHOLD",
+          "text": "220"
+        },
+        {
+          "start_char": 31,
+          "end_char": 44,
+          "label": "GRADE",
+          "text": "credit passes"
+        },
+        {
+          "start_char": 48,
+          "end_char": 64,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 66,
+          "end_char": 77,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 79,
+          "end_char": 86,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 88,
+          "end_char": 97,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 102,
+          "end_char": 109,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 127,
+          "end_char": 139,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        },
+        {
+          "start_char": 167,
+          "end_char": 174,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 188,
+          "end_char": 194,
+          "label": "GRADE",
+          "text": "credit"
+        },
+        {
+          "start_char": 199,
+          "end_char": 215,
+          "label": "PROGRAMME",
+          "text": "Computer Science"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 220
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        },
+        {
+          "rule_type": "INSTITUTIONAL_EXCEPTION",
+          "criterion": "SPECIAL_OVERRIDE",
+          "operator": "CUSTOM",
+          "target_value": {
+            "institution_code": "UI",
+            "text_clause": "Minimum UTME cut-off is 220. 5 credit passes in English Language, Mathematics, Physics, Chemistry and Biology at not more than two sittings. Special note: UI requires Biology as the fifth credit for Computer Science.",
+            "extracted_subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ]
+          },
+          "confidence_score": 0.85
+        }
+      ]
+    },
+    {
+      "example_id": "EX_023",
+      "institution": "Covenant University",
+      "programme": "Management Information Systems",
+      "passage_text": "Cut-off score of 190. Five credits in English Language, Mathematics, Economics, and two other science or social science subjects in not more than 2 sittings.",
+      "reference_entity_count": 6,
+      "predicted_entity_count": 6,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 3,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 17,
+          "end_char": 20,
+          "label": "SCORE_THRESHOLD",
+          "text": "190"
+        },
+        {
+          "start_char": 27,
+          "end_char": 34,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 38,
+          "end_char": 54,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 56,
+          "end_char": 67,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 69,
+          "end_char": 78,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 146,
+          "end_char": 156,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 190
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_024",
+      "institution": "JAMB National Benchmark",
+      "programme": "Cyber Security",
+      "passage_text": "UTME: English Language, Mathematics, Physics and one of Biology, Chemistry, Agricultural Science, Economics. 5 credits in English, Maths, Physics and two other subjects in not more than 2 sittings. Minimum score: 180.",
+      "reference_entity_count": 14,
+      "predicted_entity_count": 14,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 2,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 6,
+          "end_char": 22,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 24,
+          "end_char": 35,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 37,
+          "end_char": 44,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 56,
+          "end_char": 63,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 65,
+          "end_char": 74,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 76,
+          "end_char": 96,
+          "label": "SUBJECT",
+          "text": "Agricultural Science"
+        },
+        {
+          "start_char": 98,
+          "end_char": 107,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 111,
+          "end_char": 118,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 122,
+          "end_char": 129,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 131,
+          "end_char": 136,
+          "label": "SUBJECT",
+          "text": "Maths"
+        },
+        {
+          "start_char": 138,
+          "end_char": 145,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 186,
+          "end_char": 196,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        },
+        {
+          "start_char": 213,
+          "end_char": 216,
+          "label": "SCORE_THRESHOLD",
+          "text": "180"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 180
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Agricultural Science",
+              "Mathematics",
+              "Chemistry",
+              "Economics",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Agricultural Science",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Economics",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_025",
+      "institution": "Ahmadu Bello University",
+      "programme": "Software Engineering",
+      "passage_text": "UTME score of 210 or above. UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English Language, Mathematics, Physics, Chemistry and any other science subject in not more than two sittings.",
+      "reference_entity_count": 13,
+      "predicted_entity_count": 13,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 14,
+          "end_char": 17,
+          "label": "SCORE_THRESHOLD",
+          "text": "210"
+        },
+        {
+          "start_char": 28,
+          "end_char": 32,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 43,
+          "end_char": 59,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 61,
+          "end_char": 72,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 74,
+          "end_char": 81,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 86,
+          "end_char": 95,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 102,
+          "end_char": 109,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 113,
+          "end_char": 129,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 131,
+          "end_char": 142,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 144,
+          "end_char": 151,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 153,
+          "end_char": 162,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 210,
+          "end_char": 222,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 210
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.9
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_026",
+      "institution": "University of Ibadan",
+      "programme": "Law (LL.B)",
+      "passage_text": "Minimum UTME cut-off is 270. UTME Subjects: English Language, Literature in English, Government and Economics. Five O-Level credits in English Language, Literature in English, Mathematics, Government and CRS at not more than two sittings.",
+      "reference_entity_count": 15,
+      "predicted_entity_count": 15,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 24,
+          "end_char": 27,
+          "label": "SCORE_THRESHOLD",
+          "text": "270"
+        },
+        {
+          "start_char": 29,
+          "end_char": 33,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 44,
+          "end_char": 60,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 62,
+          "end_char": 83,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 85,
+          "end_char": 95,
+          "label": "SUBJECT",
+          "text": "Government"
+        },
+        {
+          "start_char": 100,
+          "end_char": 109,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 116,
+          "end_char": 123,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O-Level"
+        },
+        {
+          "start_char": 124,
+          "end_char": 131,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 135,
+          "end_char": 151,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 153,
+          "end_char": 174,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 176,
+          "end_char": 187,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 189,
+          "end_char": 199,
+          "label": "SUBJECT",
+          "text": "Government"
+        },
+        {
+          "start_char": 204,
+          "end_char": 207,
+          "label": "SUBJECT",
+          "text": "CRS"
+        },
+        {
+          "start_char": 225,
+          "end_char": 237,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 270
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Literature in English",
+              "Mathematics",
+              "Government",
+              "Economics",
+              "Christian Religious Studies"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Literature in English",
+              "English Language",
+              "Mathematics",
+              "Government",
+              "Economics",
+              "Christian Religious Studies"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_027",
+      "institution": "University of Lagos",
+      "programme": "Law (LL.B)",
+      "passage_text": "Candidates must score 260 and above in UTME. UTME: English Language, Literature in English and any two Arts or Social Science subjects. Five credits in English Language, Mathematics, Literature in English and two other Arts or Social Science subjects at one sitting only.",
+      "reference_entity_count": 10,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 22,
+          "end_char": 25,
+          "label": "SCORE_THRESHOLD",
+          "text": "260"
+        },
+        {
+          "start_char": 39,
+          "end_char": 43,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 45,
+          "end_char": 49,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 51,
+          "end_char": 67,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 69,
+          "end_char": 90,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 141,
+          "end_char": 148,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 152,
+          "end_char": 168,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 170,
+          "end_char": 181,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 183,
+          "end_char": 204,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 254,
+          "end_char": 265,
+          "label": "SITTING_LIMIT",
+          "text": "one sitting"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 260
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Literature in English",
+              "Mathematics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Literature in English",
+              "English Language",
+              "Mathematics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_028",
+      "institution": "Obafemi Awolowo University",
+      "programme": "Law (LL.B)",
+      "passage_text": "Cut-off score: 270. UTME: English Language, Literature in English, Government and one Arts/Social Science subject. 5 credits in English Language, Literature in English, Mathematics, Government and any other subject in not more than 2 sittings.",
+      "reference_entity_count": 11,
+      "predicted_entity_count": 11,
+      "reference_rule_count": 4,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 4,
+      "predicted_entities": [
+        {
+          "start_char": 15,
+          "end_char": 18,
+          "label": "SCORE_THRESHOLD",
+          "text": "270"
+        },
+        {
+          "start_char": 20,
+          "end_char": 24,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 26,
+          "end_char": 42,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 44,
+          "end_char": 65,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 67,
+          "end_char": 77,
+          "label": "SUBJECT",
+          "text": "Government"
+        },
+        {
+          "start_char": 117,
+          "end_char": 124,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 128,
+          "end_char": 144,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 146,
+          "end_char": 167,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 169,
+          "end_char": 180,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 182,
+          "end_char": 192,
+          "label": "SUBJECT",
+          "text": "Government"
+        },
+        {
+          "start_char": 232,
+          "end_char": 242,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 270
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Literature in English",
+              "Mathematics",
+              "Government"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.9
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Literature in English",
+              "English Language",
+              "Mathematics",
+              "Government"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_029",
+      "institution": "Ahmadu Bello University",
+      "programme": "Civil Law",
+      "passage_text": "UTME score of 230 or above. English Language, Literature in English, Government and any other subject. Five credits in English Language, Literature in English, Government, Mathematics and any other subject in not more than two sittings.",
+      "reference_entity_count": 11,
+      "predicted_entity_count": 11,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 14,
+          "end_char": 17,
+          "label": "SCORE_THRESHOLD",
+          "text": "230"
+        },
+        {
+          "start_char": 28,
+          "end_char": 44,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 46,
+          "end_char": 67,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 69,
+          "end_char": 79,
+          "label": "SUBJECT",
+          "text": "Government"
+        },
+        {
+          "start_char": 108,
+          "end_char": 115,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 119,
+          "end_char": 135,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 137,
+          "end_char": 158,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 160,
+          "end_char": 170,
+          "label": "SUBJECT",
+          "text": "Government"
+        },
+        {
+          "start_char": 172,
+          "end_char": 183,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 223,
+          "end_char": 235,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 230
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Literature in English",
+              "Mathematics",
+              "Government"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.9
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Literature in English",
+              "English Language",
+              "Mathematics",
+              "Government"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_030",
+      "institution": "University of Nigeria Nsukka",
+      "programme": "Mass Communication",
+      "passage_text": "Minimum UTME score of 220. UTME: English Language, Literature in English and any two Arts/Social Science subjects. Five O'level credits including English Language, Literature in English and Mathematics in not more than two sittings.",
+      "reference_entity_count": 11,
+      "predicted_entity_count": 11,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 2,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 22,
+          "end_char": 25,
+          "label": "SCORE_THRESHOLD",
+          "text": "220"
+        },
+        {
+          "start_char": 27,
+          "end_char": 31,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 33,
+          "end_char": 49,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 51,
+          "end_char": 72,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 120,
+          "end_char": 127,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O'level"
+        },
+        {
+          "start_char": 128,
+          "end_char": 135,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 146,
+          "end_char": 162,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 164,
+          "end_char": 185,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 190,
+          "end_char": 201,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 219,
+          "end_char": 231,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 220
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Literature in English",
+              "Mathematics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Literature in English",
+              "English Language",
+              "Mathematics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_031",
+      "institution": "University of Lagos",
+      "programme": "Accounting (B.Sc)",
+      "passage_text": "UTME threshold is 230. UTME Subjects: English Language, Mathematics, Economics and Financial Accounting. Five credits in English Language, Mathematics, Economics, Financial Accounting and any other subject in not more than two sittings.",
+      "reference_entity_count": 13,
+      "predicted_entity_count": 13,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 18,
+          "end_char": 21,
+          "label": "SCORE_THRESHOLD",
+          "text": "230"
+        },
+        {
+          "start_char": 23,
+          "end_char": 27,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 38,
+          "end_char": 54,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 56,
+          "end_char": 67,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 69,
+          "end_char": 78,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 93,
+          "end_char": 103,
+          "label": "PROGRAMME",
+          "text": "Accounting"
+        },
+        {
+          "start_char": 110,
+          "end_char": 117,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 121,
+          "end_char": 137,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 139,
+          "end_char": 150,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 152,
+          "end_char": 161,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 173,
+          "end_char": 183,
+          "label": "PROGRAMME",
+          "text": "Accounting"
+        },
+        {
+          "start_char": 223,
+          "end_char": 235,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 230
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Principles of Accounts",
+              "Mathematics",
+              "Economics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.9
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Principles of Accounts",
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_032",
+      "institution": "University of Ibadan",
+      "programme": "Economics",
+      "passage_text": "Minimum UTME cut-off is 230. UTME: English Language, Mathematics, Economics and any of Government, History, Geography, Literature. Five O-Level credits in English Language, Mathematics, Economics and two other subjects in not more than two sittings.",
+      "reference_entity_count": 16,
+      "predicted_entity_count": 16,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 1,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 24,
+          "end_char": 27,
+          "label": "SCORE_THRESHOLD",
+          "text": "230"
+        },
+        {
+          "start_char": 29,
+          "end_char": 33,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 35,
+          "end_char": 51,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 53,
+          "end_char": 64,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 66,
+          "end_char": 75,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 87,
+          "end_char": 97,
+          "label": "SUBJECT",
+          "text": "Government"
+        },
+        {
+          "start_char": 99,
+          "end_char": 106,
+          "label": "SUBJECT",
+          "text": "History"
+        },
+        {
+          "start_char": 108,
+          "end_char": 117,
+          "label": "SUBJECT",
+          "text": "Geography"
+        },
+        {
+          "start_char": 119,
+          "end_char": 129,
+          "label": "SUBJECT",
+          "text": "Literature"
+        },
+        {
+          "start_char": 136,
+          "end_char": 143,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O-Level"
+        },
+        {
+          "start_char": 144,
+          "end_char": 151,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 155,
+          "end_char": 171,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 173,
+          "end_char": 184,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 186,
+          "end_char": 195,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 236,
+          "end_char": 248,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 230
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Literature in English",
+              "Government",
+              "Economics",
+              "Geography",
+              "History"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Literature in English",
+              "Government",
+              "Economics",
+              "Geography",
+              "History"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_033",
+      "institution": "Covenant University",
+      "programme": "Accounting",
+      "passage_text": "UTME cut-off mark of 200. UTME: English Language, Mathematics, Economics, Financial Accounting. Five credits in English Language, Mathematics, Economics and Financial Accounting in not more than 2 sittings.",
+      "reference_entity_count": 13,
+      "predicted_entity_count": 13,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 21,
+          "end_char": 24,
+          "label": "SCORE_THRESHOLD",
+          "text": "200"
+        },
+        {
+          "start_char": 26,
+          "end_char": 30,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 32,
+          "end_char": 48,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 50,
+          "end_char": 61,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 63,
+          "end_char": 72,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 84,
+          "end_char": 94,
+          "label": "PROGRAMME",
+          "text": "Accounting"
+        },
+        {
+          "start_char": 101,
+          "end_char": 108,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 112,
+          "end_char": 128,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 130,
+          "end_char": 141,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 143,
+          "end_char": 152,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 167,
+          "end_char": 177,
+          "label": "PROGRAMME",
+          "text": "Accounting"
+        },
+        {
+          "start_char": 195,
+          "end_char": 205,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 200
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Principles of Accounts",
+              "Mathematics",
+              "Economics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.9
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Principles of Accounts",
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_034",
+      "institution": "Ahmadu Bello University",
+      "programme": "Business Administration",
+      "passage_text": "UTME score of 200 or above. English Language, Mathematics, Economics and any other subject. Five credits in English Language, Mathematics, Economics and two other subjects in not more than two sittings.",
+      "reference_entity_count": 10,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 14,
+          "end_char": 17,
+          "label": "SCORE_THRESHOLD",
+          "text": "200"
+        },
+        {
+          "start_char": 28,
+          "end_char": 44,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 46,
+          "end_char": 57,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 59,
+          "end_char": 68,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 97,
+          "end_char": 104,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 108,
+          "end_char": 124,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 126,
+          "end_char": 137,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 139,
+          "end_char": 148,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 189,
+          "end_char": 201,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 200
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_035",
+      "institution": "University of Benin",
+      "programme": "Banking and Finance",
+      "passage_text": "Minimum UTME score of 210. UTME: English Language, Mathematics, Economics and one other subject. Five credits in English Language, Mathematics, Economics and any two other social science subjects in not more than two sittings.",
+      "reference_entity_count": 11,
+      "predicted_entity_count": 11,
+      "reference_rule_count": 3,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 3,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 22,
+          "end_char": 25,
+          "label": "SCORE_THRESHOLD",
+          "text": "210"
+        },
+        {
+          "start_char": 27,
+          "end_char": 31,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 33,
+          "end_char": 49,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 51,
+          "end_char": 62,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 64,
+          "end_char": 73,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 102,
+          "end_char": 109,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 113,
+          "end_char": 129,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 131,
+          "end_char": 142,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 144,
+          "end_char": 153,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 213,
+          "end_char": 225,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 210
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_036",
+      "institution": "JAMB National Benchmark",
+      "programme": "General University Directives",
+      "passage_text": "National minimum institutional cut-off mark for degree-awarding institutions is 140. Candidates must have attained sixteen (16) years of age by 31st August.",
+      "reference_entity_count": 1,
+      "predicted_entity_count": 0,
+      "reference_rule_count": 2,
+      "predicted_rule_count": 1,
+      "rule_exact_matches": 1,
+      "predicted_entities": [],
+      "predicted_rules": [
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 140
+          },
+          "confidence_score": 0.92
+        }
+      ]
+    },
+    {
+      "example_id": "EX_037",
+      "institution": "WAEC Regulatory Council",
+      "programme": "All Undergraduate Degrees",
+      "passage_text": "A candidate must obtain grade C6 or better in five subjects to qualify for tertiary matriculation credit requirements. Grades D7 and E8 are recorded as passes, while F9 is fail.",
+      "reference_entity_count": 5,
+      "predicted_entity_count": 3,
+      "reference_rule_count": 1,
+      "predicted_rule_count": 0,
+      "rule_exact_matches": 0,
+      "predicted_entities": [
+        {
+          "start_char": 30,
+          "end_char": 32,
+          "label": "GRADE",
+          "text": "C6"
+        },
+        {
+          "start_char": 98,
+          "end_char": 104,
+          "label": "GRADE",
+          "text": "credit"
+        },
+        {
+          "start_char": 152,
+          "end_char": 158,
+          "label": "GRADE",
+          "text": "passes"
+        }
+      ],
+      "predicted_rules": []
+    },
+    {
+      "example_id": "EX_038",
+      "institution": "Ahmadu Bello University",
+      "programme": "Agricultural Science",
+      "passage_text": "Special waiver: ABU accepts a pass in Chemistry (D7 or E8) for Agricultural Science provided candidate has a minimum of credit grade in Agricultural Science or Biology and Mathematics.",
+      "reference_entity_count": 9,
+      "predicted_entity_count": 7,
+      "reference_rule_count": 1,
+      "predicted_rule_count": 2,
+      "rule_exact_matches": 0,
+      "predicted_entities": [
+        {
+          "start_char": 30,
+          "end_char": 34,
+          "label": "GRADE",
+          "text": "pass"
+        },
+        {
+          "start_char": 38,
+          "end_char": 47,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 63,
+          "end_char": 83,
+          "label": "PROGRAMME",
+          "text": "Agricultural Science"
+        },
+        {
+          "start_char": 120,
+          "end_char": 126,
+          "label": "GRADE",
+          "text": "credit"
+        },
+        {
+          "start_char": 136,
+          "end_char": 156,
+          "label": "PROGRAMME",
+          "text": "Agricultural Science"
+        },
+        {
+          "start_char": 160,
+          "end_char": 167,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 172,
+          "end_char": 183,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Agricultural Science",
+              "Mathematics",
+              "Chemistry",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        },
+        {
+          "rule_type": "INSTITUTIONAL_EXCEPTION",
+          "criterion": "SPECIAL_OVERRIDE",
+          "operator": "CUSTOM",
+          "target_value": {
+            "institution_code": "ABU",
+            "text_clause": "Special waiver: ABU accepts a pass in Chemistry (D7 or E8) for Agricultural Science provided candidate has a minimum of credit grade in Agricultural Science or Biology and Mathematics.",
+            "extracted_subjects": [
+              "Agricultural Science",
+              "Mathematics",
+              "Chemistry",
+              "Biology"
+            ]
+          },
+          "confidence_score": 0.85
+        }
+      ]
+    },
+    {
+      "example_id": "EX_039",
+      "institution": "University of Ibadan",
+      "programme": "Philosophy",
+      "passage_text": "UTME cut-off: 200. UTME: English Language and any three Arts or Social Science subjects. O-Level: 5 credits including English Language and any four other subjects in not more than two sittings. Mathematics pass (D7/E8) acceptable.",
+      "reference_entity_count": 12,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 2,
+      "predicted_rule_count": 2,
+      "rule_exact_matches": 0,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 14,
+          "end_char": 17,
+          "label": "SCORE_THRESHOLD",
+          "text": "200"
+        },
+        {
+          "start_char": 19,
+          "end_char": 23,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 25,
+          "end_char": 41,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 89,
+          "end_char": 96,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O-Level"
+        },
+        {
+          "start_char": 100,
+          "end_char": 107,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 118,
+          "end_char": 134,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 180,
+          "end_char": 192,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        },
+        {
+          "start_char": 194,
+          "end_char": 205,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 206,
+          "end_char": 210,
+          "label": "GRADE",
+          "text": "pass"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 200
+          },
+          "confidence_score": 0.92
+        }
+      ]
+    },
+    {
+      "example_id": "EX_040",
+      "institution": "University of Lagos",
+      "programme": "Architecture",
+      "passage_text": "UTME score of 220. UTME subjects: English Language, Mathematics, Physics and any one of Chemistry, Geography, Economics, Technical Drawing. Five credits in English Language, Mathematics, Physics and any two other subjects in not more than 2 sittings.",
+      "reference_entity_count": 15,
+      "predicted_entity_count": 15,
+      "reference_rule_count": 2,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 1,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 14,
+          "end_char": 17,
+          "label": "SCORE_THRESHOLD",
+          "text": "220"
+        },
+        {
+          "start_char": 19,
+          "end_char": 23,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 34,
+          "end_char": 50,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 52,
+          "end_char": 63,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 65,
+          "end_char": 72,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 88,
+          "end_char": 97,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 99,
+          "end_char": 108,
+          "label": "SUBJECT",
+          "text": "Geography"
+        },
+        {
+          "start_char": 110,
+          "end_char": 119,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 121,
+          "end_char": 138,
+          "label": "SUBJECT",
+          "text": "Technical Drawing"
+        },
+        {
+          "start_char": 145,
+          "end_char": 152,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 156,
+          "end_char": 172,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 174,
+          "end_char": 185,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 187,
+          "end_char": 194,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 239,
+          "end_char": 249,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 220
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Physics"
+            ],
+            "electives": [
+              "Technical Drawing",
+              "Chemistry",
+              "Economics",
+              "Geography"
+            ],
+            "min_electives": 1
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Technical Drawing",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Economics",
+              "Geography",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_041",
+      "institution": "University of Ibadan",
+      "programme": "Pharmacy",
+      "passage_text": "UTME threshold: 260. 5 O-Level credits in English Language, Mathematics, Physics, Chemistry and Biology at one sitting only. Special Consideration: Combined sittings strictly prohibited.",
+      "reference_entity_count": 11,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 2,
+      "predicted_rule_count": 5,
+      "rule_exact_matches": 1,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 16,
+          "end_char": 19,
+          "label": "SCORE_THRESHOLD",
+          "text": "260"
+        },
+        {
+          "start_char": 23,
+          "end_char": 30,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O-Level"
+        },
+        {
+          "start_char": 31,
+          "end_char": 38,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 42,
+          "end_char": 58,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 60,
+          "end_char": 71,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 73,
+          "end_char": 80,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 82,
+          "end_char": 91,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 96,
+          "end_char": 103,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 107,
+          "end_char": 118,
+          "label": "SITTING_LIMIT",
+          "text": "one sitting"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 260
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        },
+        {
+          "rule_type": "INSTITUTIONAL_EXCEPTION",
+          "criterion": "SPECIAL_OVERRIDE",
+          "operator": "CUSTOM",
+          "target_value": {
+            "institution_code": "GENERAL",
+            "text_clause": "UTME threshold: 260. 5 O-Level credits in English Language, Mathematics, Physics, Chemistry and Biology at one sitting only. Special Consideration: Combined sittings strictly prohibited.",
+            "extracted_subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ]
+          },
+          "confidence_score": 0.85
+        }
+      ]
+    },
+    {
+      "example_id": "EX_042",
+      "institution": "Obafemi Awolowo University",
+      "programme": "Demography and Social Statistics",
+      "passage_text": "UTME cut-off is 200. UTME: English Language, Mathematics, Economics and one other social science subject. Five credits in English Language, Mathematics, Economics in not more than two sittings.",
+      "reference_entity_count": 11,
+      "predicted_entity_count": 11,
+      "reference_rule_count": 1,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 1,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 16,
+          "end_char": 19,
+          "label": "SCORE_THRESHOLD",
+          "text": "200"
+        },
+        {
+          "start_char": 21,
+          "end_char": 25,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 27,
+          "end_char": 43,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 45,
+          "end_char": 56,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 58,
+          "end_char": 67,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 111,
+          "end_char": 118,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 122,
+          "end_char": 138,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 140,
+          "end_char": 151,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 153,
+          "end_char": 162,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 180,
+          "end_char": 192,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 200
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_043",
+      "institution": "Ahmadu Bello University",
+      "programme": "Veterinary Medicine (DVM)",
+      "passage_text": "Minimum UTME score of 210. Five credits in English Language, Mathematics, Biology, Chemistry and Physics at not more than two sittings.",
+      "reference_entity_count": 9,
+      "predicted_entity_count": 9,
+      "reference_rule_count": 0,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 0,
+      "predicted_entities": [
+        {
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 22,
+          "end_char": 25,
+          "label": "SCORE_THRESHOLD",
+          "text": "210"
+        },
+        {
+          "start_char": 32,
+          "end_char": 39,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 43,
+          "end_char": 59,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 61,
+          "end_char": 72,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 74,
+          "end_char": 81,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 83,
+          "end_char": 92,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 97,
+          "end_char": 104,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 122,
+          "end_char": 134,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 210
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_044",
+      "institution": "University of Lagos",
+      "programme": "Building Technology",
+      "passage_text": "UTME cut-off score of 200. Five credits in English Language, Mathematics, Physics, Chemistry and any other subject in not more than two sittings. Technical Drawing credit acceptable.",
+      "reference_entity_count": 10,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 1,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 0,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 22,
+          "end_char": 25,
+          "label": "SCORE_THRESHOLD",
+          "text": "200"
+        },
+        {
+          "start_char": 32,
+          "end_char": 39,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 43,
+          "end_char": 59,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 61,
+          "end_char": 72,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 74,
+          "end_char": 81,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 83,
+          "end_char": 92,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 132,
+          "end_char": 144,
+          "label": "SITTING_LIMIT",
+          "text": "two sittings"
+        },
+        {
+          "start_char": 146,
+          "end_char": 163,
+          "label": "SUBJECT",
+          "text": "Technical Drawing"
+        },
+        {
+          "start_char": 164,
+          "end_char": 170,
+          "label": "GRADE",
+          "text": "credit"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 200
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Technical Drawing",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Technical Drawing",
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_045",
+      "institution": "University of Ibadan",
+      "programme": "Nursing",
+      "passage_text": "Single sitting requirement: 5 credits in English Language, Mathematics, Biology, Chemistry and Physics. Minimum UTME score is 250. UTME: English, Biology, Chemistry, Physics.",
+      "reference_entity_count": 14,
+      "predicted_entity_count": 14,
+      "reference_rule_count": 1,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 1,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 14,
+          "label": "SITTING_LIMIT",
+          "text": "Single sitting"
+        },
+        {
+          "start_char": 30,
+          "end_char": 37,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 41,
+          "end_char": 57,
+          "label": "PROGRAMME",
+          "text": "English Language"
+        },
+        {
+          "start_char": 59,
+          "end_char": 70,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 72,
+          "end_char": 79,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 81,
+          "end_char": 90,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 95,
+          "end_char": 102,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 112,
+          "end_char": 116,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 126,
+          "end_char": 129,
+          "label": "SCORE_THRESHOLD",
+          "text": "250"
+        },
+        {
+          "start_char": 131,
+          "end_char": 135,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 137,
+          "end_char": 144,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 146,
+          "end_char": 153,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 155,
+          "end_char": 164,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 166,
+          "end_char": 173,
+          "label": "SUBJECT",
+          "text": "Physics"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 250
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry",
+              "Physics",
+              "Biology"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_046",
+      "institution": "JAMB National Benchmark",
+      "programme": "Agriculture (General)",
+      "passage_text": "Five credits in English, Maths, Chemistry, Biology/Agric and any one of Physics, Geography, Economics. Not more than 2 sittings.",
+      "reference_entity_count": 10,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 1,
+      "predicted_rule_count": 2,
+      "rule_exact_matches": 0,
+      "predicted_entities": [
+        {
+          "start_char": 5,
+          "end_char": 12,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 16,
+          "end_char": 23,
+          "label": "SUBJECT",
+          "text": "English"
+        },
+        {
+          "start_char": 25,
+          "end_char": 30,
+          "label": "SUBJECT",
+          "text": "Maths"
+        },
+        {
+          "start_char": 32,
+          "end_char": 41,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 43,
+          "end_char": 50,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 51,
+          "end_char": 56,
+          "label": "SUBJECT",
+          "text": "Agric"
+        },
+        {
+          "start_char": 72,
+          "end_char": 79,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 81,
+          "end_char": 90,
+          "label": "SUBJECT",
+          "text": "Geography"
+        },
+        {
+          "start_char": 92,
+          "end_char": 101,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 117,
+          "end_char": 127,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Chemistry",
+              "Economics",
+              "Geography",
+              "English Language",
+              "Physics",
+              "Biology",
+              "Mathematics",
+              "Agricultural Science"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_047",
+      "institution": "University of Lagos",
+      "programme": "Political Science",
+      "passage_text": "UTME score of 220 or above. English Language, Government, and any other two Social Science subjects. 5 credits in English Language, Mathematics, Government, Economics at not more than 2 sittings.",
+      "reference_entity_count": 10,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 1,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 0,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 14,
+          "end_char": 17,
+          "label": "SCORE_THRESHOLD",
+          "text": "220"
+        },
+        {
+          "start_char": 28,
+          "end_char": 44,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 46,
+          "end_char": 56,
+          "label": "SUBJECT",
+          "text": "Government"
+        },
+        {
+          "start_char": 103,
+          "end_char": 110,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 114,
+          "end_char": 130,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 132,
+          "end_char": 143,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 145,
+          "end_char": 155,
+          "label": "SUBJECT",
+          "text": "Government"
+        },
+        {
+          "start_char": 157,
+          "end_char": 166,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 184,
+          "end_char": 194,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 220
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Government",
+              "Economics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.9
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Government",
+              "Economics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_048",
+      "institution": "Covenant University",
+      "programme": "Economics",
+      "passage_text": "UTME cut-off: 190. English Language, Mathematics, Economics and one other subject. 5 credits at not more than 2 sittings including English Language, Mathematics and Economics.",
+      "reference_entity_count": 10,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 1,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 1,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 14,
+          "end_char": 17,
+          "label": "SCORE_THRESHOLD",
+          "text": "190"
+        },
+        {
+          "start_char": 19,
+          "end_char": 35,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 37,
+          "end_char": 48,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 50,
+          "end_char": 59,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 85,
+          "end_char": 92,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 110,
+          "end_char": 120,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        },
+        {
+          "start_char": 131,
+          "end_char": 147,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 149,
+          "end_char": 160,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 165,
+          "end_char": 174,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 190
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_049",
+      "institution": "Ahmadu Bello University",
+      "programme": "Accounting",
+      "passage_text": "Cut-off mark of 210 in UTME. Five credits in English Language, Mathematics, Economics, Financial Accounting and any other subject in not more than 2 sittings. Commerce acceptable in place of Accounting.",
+      "reference_entity_count": 10,
+      "predicted_entity_count": 10,
+      "reference_rule_count": 1,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 0,
+      "predicted_entities": [
+        {
+          "start_char": 16,
+          "end_char": 19,
+          "label": "SCORE_THRESHOLD",
+          "text": "210"
+        },
+        {
+          "start_char": 23,
+          "end_char": 27,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 34,
+          "end_char": 41,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 45,
+          "end_char": 61,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 63,
+          "end_char": 74,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 76,
+          "end_char": 85,
+          "label": "PROGRAMME",
+          "text": "Economics"
+        },
+        {
+          "start_char": 97,
+          "end_char": 107,
+          "label": "PROGRAMME",
+          "text": "Accounting"
+        },
+        {
+          "start_char": 147,
+          "end_char": 157,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        },
+        {
+          "start_char": 159,
+          "end_char": 167,
+          "label": "SUBJECT",
+          "text": "Commerce"
+        },
+        {
+          "start_char": 191,
+          "end_char": 201,
+          "label": "PROGRAMME",
+          "text": "Accounting"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 210
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Principles of Accounts",
+              "Mathematics",
+              "Economics",
+              "Commerce"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Principles of Accounts",
+              "English Language",
+              "Mathematics",
+              "Economics",
+              "Commerce"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    },
+    {
+      "example_id": "EX_050",
+      "institution": "University of Ibadan",
+      "programme": "Theatre Arts",
+      "passage_text": "UTME cut-off is 200. UTME: English Language, Literature in English and any two other Arts subjects. Five credits in English Language, Literature in English and three other subjects at not more than 2 sittings. Mathematics credit is not compulsory.",
+      "reference_entity_count": 11,
+      "predicted_entity_count": 11,
+      "reference_rule_count": 1,
+      "predicted_rule_count": 4,
+      "rule_exact_matches": 0,
+      "predicted_entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 16,
+          "end_char": 19,
+          "label": "SCORE_THRESHOLD",
+          "text": "200"
+        },
+        {
+          "start_char": 21,
+          "end_char": 25,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 27,
+          "end_char": 43,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 45,
+          "end_char": 66,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 105,
+          "end_char": 112,
+          "label": "GRADE",
+          "text": "credits"
+        },
+        {
+          "start_char": 116,
+          "end_char": 132,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 134,
+          "end_char": 155,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        },
+        {
+          "start_char": 198,
+          "end_char": 208,
+          "label": "SITTING_LIMIT",
+          "text": "2 sittings"
+        },
+        {
+          "start_char": 210,
+          "end_char": 221,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 222,
+          "end_char": 228,
+          "label": "GRADE",
+          "text": "credit"
+        }
+      ],
+      "predicted_rules": [
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "confidence_score": 0.95
+        },
+        {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "score": 200
+          },
+          "confidence_score": 0.92
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECT_SET",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Literature in English",
+              "Mathematics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "confidence_score": 0.85
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "MIN_GRADE",
+          "operator": "LTE",
+          "target_value": {
+            "subjects": [
+              "Literature in English",
+              "English Language",
+              "Mathematics"
+            ],
+            "min_grade": "C6",
+            "min_total_credits": 5
+          },
+          "confidence_score": 0.88
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import json
 import re
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
-from typing import List, Optional
+from typing import List, Optional, Any
 from datetime import datetime
 
 from backend.app.db.session import get_db
@@ -167,6 +167,81 @@ def _validate_document_institution_compatibility(
             )
 
 
+def _corroborate_snippet_against_rule(
+    snippet: str,
+    rule_type: Any,
+    conditions: Any,
+) -> tuple[bool, str]:
+    """
+    Validates that a quoted primary source snippet substantively corroborates
+    the extracted rule conditions, preventing misleading VERIFIED statuses based
+    solely on string presence or character length.
+    """
+    clean_snippet = (snippet or "").strip()
+    if len(clean_snippet) < 15 or clean_snippet.upper() in (
+        "N/A", "NONE", "NULL", "UNVERIFIED", "PLACEHOLDER"
+    ):
+        return False, "Snippet is empty, too short, or placeholder text."
+
+    snippet_lower = clean_snippet.lower()
+    rt_str = rule_type.value if hasattr(rule_type, "value") else str(rule_type)
+    target_val = (
+        conditions.get("target_value")
+        if (isinstance(conditions, dict) and "target_value" in conditions)
+        else conditions
+    )
+
+    if rt_str == "UTME_SCORE":
+        score_terms = ("score", "cutoff", "cut-off", "points", "mark", "minimum", "utme", "jamb", "aggregate")
+        has_score_term = any(term in snippet_lower for term in score_terms)
+        has_number = bool(re.search(r"\b\d{2,3}\b", clean_snippet))
+        if not (has_score_term and has_number):
+            return False, "Snippet lacks authentic UTME threshold or cut-off score content."
+
+    elif rt_str == "UTME_SUBJECTS":
+        utme_terms = ("utme", "jamb", "subject", "combination", "english", "plus", "and any", "paper")
+        if not any(term in snippet_lower for term in utme_terms):
+            return False, "Snippet lacks UTME subject combination terminology."
+        if isinstance(target_val, dict):
+            req_subs = (
+                target_val.get("required_subjects")
+                or target_val.get("compulsory")
+                or target_val.get("subjects")
+                or []
+            )
+            if req_subs:
+                matched_subs = [s for s in req_subs if s.lower() in snippet_lower]
+                if not matched_subs:
+                    return False, f"Snippet does not mention any required subject from condition ({req_subs})."
+
+    elif rt_str == "OLEVEL_COMPULSORY":
+        olevel_terms = ("credit", "credits", "o'level", "o level", "ssce", "waec", "neco", "nabteb", "gce", "pass")
+        if not any(term in snippet_lower for term in olevel_terms):
+            return False, "Snippet lacks O-Level qualification or credit requirement terminology."
+        if isinstance(target_val, dict):
+            comp_subs = (
+                target_val.get("compulsory_subjects")
+                or target_val.get("subjects")
+                or []
+            )
+            if comp_subs:
+                matched_subs = [s for s in comp_subs if s.lower() in snippet_lower]
+                if not matched_subs:
+                    return False, f"Snippet does not mention any compulsory subject from condition ({comp_subs})."
+
+    elif rt_str == "OLEVEL_SITTINGS":
+        sitting_terms = ("sitting", "sittings", "single sitting", "one sitting", "two sittings", "diet", "diets")
+        if not any(term in snippet_lower for term in sitting_terms):
+            return False, "Snippet lacks examination sitting restriction terminology."
+
+    elif rt_str == "INSTITUTIONAL_EXCEPTION":
+        exception_terms = ("special", "waiver", "remark", "concession", "accept", "require", "only", "does not")
+        if not any(term in snippet_lower for term in exception_terms):
+            return False, "Snippet lacks institutional exception, waiver, or remark terminology."
+
+    return True, "Snippet substantively corroborates extracted rule conditions."
+
+
 def _evaluate_rule_verification_status(
     payload: ApproveRuleRequest,
     pending: PendingExtractedRule,
@@ -224,15 +299,20 @@ def _evaluate_rule_verification_status(
         missing_criteria.append("Tier 3: Exact passage location (page number, table, or section) unverified")
 
     # Tier 4: Independently Corroborated Policy Content
+    effective_rt = payload.modified_rule_type or pending.extracted_rule_type
+    effective_cond = payload.modified_conditions or pending.extracted_conditions
     snippet = (pending.raw_text_snippet or "").strip()
-    snippet_ok = bool(snippet and len(snippet) >= 10 and snippet.upper() != "N/A")
+    is_corroborated, corroboration_msg = _corroborate_snippet_against_rule(
+        snippet, effective_rt, effective_cond
+    )
     provenance_tiers["corroborated_content"] = {
-        "status": "CORROBORATED" if snippet_ok else "UNCORROBORATED",
+        "status": "CORROBORATED" if is_corroborated else "UNCORROBORATED",
+        "detail": corroboration_msg,
         "snippet_length": len(snippet),
         "catalog_aligned": bool(prog and inst),
     }
-    if not snippet_ok:
-        missing_criteria.append("Tier 4: Authentic primary source policy excerpt is missing or uncorroborated")
+    if not is_corroborated:
+        missing_criteria.append(f"Tier 4: {corroboration_msg}")
     if not prog or not inst:
         missing_criteria.append("Tier 4: Programme or institution catalog alignment unverified")
 
