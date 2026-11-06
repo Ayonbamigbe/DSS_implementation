@@ -592,3 +592,4 @@ export const RuleInspectionDrawer: React.FC<RuleInspectionDrawerProps> = ({
     </div>
   );
 };
+
