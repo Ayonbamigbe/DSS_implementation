@@ -239,10 +239,8 @@ def compare_rules(reference_rules: List[Dict[str, Any]], predicted_rules: List[A
             r_val = ref.get("target_value", {})
 
             # Type equivalence (including waiver alias)
-            type_match = (
-                p_type == r_type
-                or (p_type in ("SPECIAL_WAIVER", "INSTITUTIONAL_EXCEPTION") and r_type in ("SPECIAL_WAIVER", "INSTITUTIONAL_EXCEPTION"))
-            )
+            waiver_types = ("SPECIAL_WAIVER", "INSTITUTIONAL_EXCEPTION")
+            type_match = (p_type == r_type or (p_type in waiver_types and r_type in waiver_types))
             if not type_match:
                 continue
 
@@ -254,7 +252,11 @@ def compare_rules(reference_rules: List[Dict[str, Any]], predicted_rules: List[A
                 p_score = p_val.get("score") or p_val.get("min_score")
                 r_score = r_val.get("score") or r_val.get("min_score")
                 val_match_strict = (p_score == r_score)
-                val_match_partial = val_match_strict or (p_score is not None and r_score is not None and abs(p_score - r_score) <= 20)
+                val_match_partial = (
+                    val_match_strict or (
+                        p_score is not None and r_score is not None and abs(p_score - r_score) <= 20
+                    )
+                )
 
             elif p_type == "OLEVEL_SITTINGS":
                 val_match_strict = (p_val.get("max_sittings") == r_val.get("max_sittings"))

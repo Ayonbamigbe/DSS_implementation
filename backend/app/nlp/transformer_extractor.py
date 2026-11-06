@@ -25,9 +25,9 @@ from transformers import AutoTokenizer, AutoModelForTokenClassification
 from backend.app.models.rule import RuleType, CriterionType, ComparisonOperator
 from backend.app.nlp.extractor import ExtractedRuleCandidate
 from backend.app.nlp.normalizer import (
-    normalize_subject,
     normalize_sittings,
     extract_credit_count,
+    CANONICAL_SUBJECTS,
 )
 
 
@@ -208,7 +208,10 @@ class TransformerAdmissionExtractor:
                     break
 
         if not score_handled:
-            score_match = re.search(r"\b(?:utme|cut-off|score)\s*(?:is|of|mark)?\s*:?\s*(1[4-9]\d|[2-3]\d\d|400)\b", text_lower)
+            score_match = re.search(
+                r"\b(?:utme|cut-off|score)\s*(?:is|of|mark)?\s*:?\s*(1[4-9]\d|[2-3]\d\d|400)\b",
+                text_lower,
+            )
             if score_match:
                 score_val = int(score_match.group(1))
                 results.append(
@@ -272,8 +275,14 @@ class TransformerAdmissionExtractor:
         # 3. UTME Subject Combination Rule (Clause-specific parsing)
         for clause in clauses:
             cl = clause.lower()
-            is_utme_sub_clause = any(k in cl for k in ("utme subject", "utme:", "jamb subject", "subject combination")) or (
-                "utme" in cl and any(k in cl for k in ("english", "mathematics", "physics", "chemistry", "biology", "economics", "any three"))
+            is_utme_sub_clause = any(
+                k in cl for k in ("utme subject", "utme:", "jamb subject", "subject combination")
+            ) or (
+                "utme" in cl and any(
+                    k in cl for k in (
+                        "english", "mathematics", "physics", "chemistry", "biology", "economics", "any three"
+                    )
+                )
             )
             if is_utme_sub_clause and not ("o-level" in cl or "o'level" in cl or "credits" in cl):
                 clause_subs = []
@@ -306,11 +315,13 @@ class TransformerAdmissionExtractor:
                     if electives:
                         target_val["electives"] = electives
 
+                    req_subs = compulsory if compulsory else clause_subs
+                    desc_str = f"Mandatory UTME Subject Combination: {', '.join(req_subs)}"
                     results.append(
                         ExtractedRuleCandidate(
                             rule_type=RuleType.UTME_SUBJECTS,
                             rule_code=f"EXT_{programme_code}_UTME_SUBS",
-                            description=f"Mandatory UTME Subject Combination: {', '.join(compulsory if compulsory else clause_subs)}",
+                            description=desc_str,
                             criterion=CriterionType.REQUIRED_SUBJECT_SET,
                             operator=ComparisonOperator.SUBSET_OF,
                             target_value=target_val,
@@ -325,7 +336,9 @@ class TransformerAdmissionExtractor:
         # 4. O-Level Compulsory & Credit Requirement Rule (Clause-specific parsing)
         for clause in clauses:
             cl = clause.lower()
-            is_olevel_clause = any(k in cl for k in ("credit", "credits", "o-level", "o'level", "ssce", "waec", "neco", "passes"))
+            is_olevel_clause = any(
+                k in cl for k in ("credit", "credits", "o-level", "o'level", "ssce", "waec", "neco", "passes")
+            )
             if is_olevel_clause and not (cl.startswith("minimum utme") or cl.startswith("utme cut-off")):
                 total_credits, min_grade = extract_credit_count(clause)
                 if total_credits is None or total_credits == 0:
@@ -342,7 +355,10 @@ class TransformerAdmissionExtractor:
                         if s_canonical not in clause_subs:
                             clause_subs.append(s_canonical)
 
-                split_parts = re.split(r"\b(?:and\s+any\s+(?:one|two|three|four)\s+other|and\s+any\s+(?:other|one|two))\b", cl)
+                split_parts = re.split(
+                    r"\b(?:and\s+any\s+(?:one|two|three|four)\s+other|and\s+any\s+(?:other|one|two))\b",
+                    cl,
+                )
                 if len(split_parts) > 1:
                     core_part = split_parts[0]
                     core_subs = [s for s in clause_subs if s.lower() in core_part]
@@ -364,7 +380,7 @@ class TransformerAdmissionExtractor:
                         rule_type=RuleType.OLEVEL_COMPULSORY,
                         rule_code=f"EXT_{programme_code}_OLEVEL_CREDITS",
                         description=desc,
-                        criterion=CriterionType.MIN_GRADE if not clause_subs else CriterionType.COMPULSORY_SUBJECTS,
+                        criterion=CriterionType.MIN_GRADE,
                         operator=ComparisonOperator.SUBSET_OF if clause_subs else ComparisonOperator.LTE,
                         target_value=target_val,
                         confidence_score=0.91,
@@ -414,7 +430,11 @@ class TransformerAdmissionExtractor:
                             description=f"Concessional pass ({allowed}) acceptable in {concession_sub}",
                             criterion=CriterionType.SPECIAL_OVERRIDE,
                             operator=ComparisonOperator.CUSTOM,
-                            target_value={"waiver_type": "CONCESSIONAL_PASS", "subject": concession_sub, "allowed_pass": allowed},
+                            target_value={
+                                "waiver_type": "CONCESSIONAL_PASS",
+                                "subject": concession_sub,
+                                "allowed_pass": allowed,
+                            },
                             confidence_score=0.88,
                             source_citation=citation,
                             source_page=page,

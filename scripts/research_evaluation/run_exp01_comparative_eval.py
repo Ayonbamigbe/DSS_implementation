@@ -1,15 +1,24 @@
 """
 EXP-01: Fair Comparative NLP Extraction Evaluation
 MSc Dissertation Chapter Four Experimental Implementation: Objective 1
+Phase 3.1 Corrected Implementation
 
-Compares three admission policy extraction architectures on the held-out test split:
+Compares three admission policy extraction architectures on both:
+  - Scheme A (Document-Grouped Disjoint Test Split): Zero inter-split document/institution overlap.
+  - Scheme B (Sequential Legacy Test Split): Direct comparison against Phase 3 showing leakage impact.
+
+Architectures evaluated:
   1. Rule-Based Baseline (PolicyExtractor & Gazetteers)
-  2. Fine-Tuned Transformer Pipeline (DistilBERT Admission NER & Projection)
+  2. Fine-Tuned Transformer Pipeline (DistilBERT Admission NER & Clause Synthesis)
   3. Hybrid Neuro-Symbolic Pipeline (Transformer NER + Symbolic Normalization)
 
-Evaluation Set: 15 Held-Out Test Passages (EX_036 to EX_050)
-Leakage Prevention: Held-out passages were NEVER seen during training/fine-tuning.
-Matching Criteria: Section 3.6.2 token-level entity matching & full-rule exact matching.
+Metrics Calculated:
+  - Entity-level Micro Precision, Recall, F1
+  - Entity-level Macro Precision, Recall, F1
+  - Per-Category TP, FP, FN, P, R, F1 (8 classes)
+  - Strict Rule Exact-Match (Precision, Recall, F1, Accuracy)
+  - Partial Rule Match (Precision, Recall, F1, Accuracy)
+  - Breakdown by Source Institution / Document
 """
 
 import json
@@ -30,20 +39,31 @@ from scripts.research_evaluation.run_exp01_rule_based_baseline import (
     calculate_prf,
 )
 
-CORPUS_PATH = "data/gold_standard/nlp_policy_corpus_50_passages.json"
-TEST_SPLIT_START = 35  # EX_036 to EX_050
+CORPUS_PATH = "data/gold_standard/nlp_policy_corpus_v1_1_working.json"
+MANIFEST_PATH = "data/gold_standard/nlp_dataset_split_manifest.json"
 OUTPUT_DIR = "data/experiments/exp01_nlp_extraction"
 COMPARATIVE_RESULTS_PATH = os.path.join(OUTPUT_DIR, "comparative_evaluation_results.json")
 
+CATEGORIES = [
+    "INSTITUTION",
+    "PROGRAMME",
+    "SUBJECT",
+    "GRADE",
+    "SCORE_THRESHOLD",
+    "SITTING_LIMIT",
+    "QUALIFICATION_TYPE",
+    "EXAM_BOARD",
+]
 
-def evaluate_system_on_test_split(
+
+def evaluate_system_on_passages(
     name: str,
     entity_extractor: Any,
     rule_extractor: Any,
-    test_passages: List[Dict[str, Any]],
-    categories: List[str],
+    passages: List[Dict[str, Any]],
+    categories: List[str] = CATEGORIES,
 ) -> Dict[str, Any]:
-    print(f"\n[EVALUATING] Running System: {name} on {len(test_passages)} held-out passages...")
+    print(f"\n  [EVALUATING] {name} on {len(passages)} passages...")
     start_time = time.time()
 
     cat_counts = {c: {"tp": 0, "fp": 0, "fn": 0} for c in categories}
@@ -51,17 +71,36 @@ def evaluate_system_on_test_split(
 
     total_ref_rules = 0
     total_pred_rules = 0
-    total_rule_matches = 0
+    total_strict_matches = 0
+    total_partial_matches = 0
 
     per_passage_results = []
+    institution_buckets: Dict[str, Dict[str, Any]] = {}
 
-    for item in test_passages:
+    for item in passages:
         ex_id = item["example_id"]
         text = item["passage_text"]
-        inst = item.get("institution", "")
-        prog = item.get("programme", "")
+        inst = item.get("institution", "Unknown Institution")
+        prog = item.get("programme", "Unknown Programme")
         ref_entities = item.get("entities", [])
         ref_rules = item.get("structured_reference_rules", [])
+
+        if inst not in institution_buckets:
+            institution_buckets[inst] = {
+                "passage_count": 0,
+                "ref_entities": 0,
+                "entity_tp": 0,
+                "entity_fp": 0,
+                "entity_fn": 0,
+                "ref_rules": 0,
+                "pred_rules": 0,
+                "strict_rule_matches": 0,
+                "partial_rule_matches": 0,
+            }
+        inst_b = institution_buckets[inst]
+        inst_b["passage_count"] += 1
+        inst_b["ref_entities"] += len(ref_entities)
+        inst_b["ref_rules"] += len(ref_rules)
 
         # 1. Entity Extraction
         if hasattr(entity_extractor, "extract_entities"):
@@ -72,7 +111,7 @@ def evaluate_system_on_test_split(
         else:
             pred_entities = []
 
-        # Category entity matching
+        # Per-category matching
         for cat in categories:
             ref_cat = [e for e in ref_entities if e["label"] == cat]
             pred_cat = [e for e in pred_entities if e["label"] == cat]
@@ -81,10 +120,15 @@ def evaluate_system_on_test_split(
             cat_counts[cat]["fp"] += cmp_cat["fp"]
             cat_counts[cat]["fn"] += cmp_cat["fn"]
 
+        # Overall entity matching
         cmp_all = compare_entities(ref_entities, pred_entities)
         overall_counts["tp"] += cmp_all["tp"]
         overall_counts["fp"] += cmp_all["fp"]
         overall_counts["fn"] += cmp_all["fn"]
+
+        inst_b["entity_tp"] += cmp_all["tp"]
+        inst_b["entity_fp"] += cmp_all["fp"]
+        inst_b["entity_fn"] += cmp_all["fn"]
 
         # 2. Rule Extraction
         pred_rules = rule_extractor.extract_from_text(
@@ -96,20 +140,32 @@ def evaluate_system_on_test_split(
 
         total_ref_rules += cmp_rules["total_reference"]
         total_pred_rules += cmp_rules["total_predicted"]
-        total_rule_matches += cmp_rules["exact_matches"]
+        total_strict_matches += cmp_rules["exact_matches"]
+        total_partial_matches += cmp_rules["partial_matches"]
+
+        inst_b["pred_rules"] += cmp_rules["total_predicted"]
+        inst_b["strict_rule_matches"] += cmp_rules["exact_matches"]
+        inst_b["partial_rule_matches"] += cmp_rules["partial_matches"]
 
         per_passage_results.append({
             "example_id": ex_id,
+            "institution": inst,
+            "programme": prog,
             "ref_entity_count": len(ref_entities),
             "pred_entity_count": len(pred_entities),
+            "entity_tp": cmp_all["tp"],
+            "entity_fp": cmp_all["fp"],
+            "entity_fn": cmp_all["fn"],
             "ref_rule_count": len(ref_rules),
             "pred_rule_count": len(pred_rules),
-            "rule_exact_matches": cmp_rules["exact_matches"],
+            "strict_exact_matches": cmp_rules["exact_matches"],
+            "partial_matches": cmp_rules["partial_matches"],
         })
 
     elapsed = time.time() - start_time
-    latency_per_passage_ms = round((elapsed / len(test_passages)) * 1000, 2)
+    latency_per_passage_ms = round((elapsed / len(passages)) * 1000, 2) if passages else 0.0
 
+    # Entity PRF
     overall_prf = calculate_prf(overall_counts["tp"], overall_counts["fp"], overall_counts["fn"])
 
     per_cat_prf = {}
@@ -122,11 +178,39 @@ def evaluate_system_on_test_split(
             **calculate_prf(counts["tp"], counts["fp"], counts["fn"]),
         }
 
-    macro_p = sum(m["precision"] for m in per_cat_prf.values()) / len(categories)
-    macro_r = sum(m["recall"] for m in per_cat_prf.values()) / len(categories)
-    macro_f1 = sum(m["f1_score"] for m in per_cat_prf.values()) / len(categories)
+    macro_p = sum(m["precision"] for m in per_cat_prf.values()) / len(categories) if categories else 0.0
+    macro_r = sum(m["recall"] for m in per_cat_prf.values()) / len(categories) if categories else 0.0
+    macro_f1 = sum(m["f1_score"] for m in per_cat_prf.values()) / len(categories) if categories else 0.0
 
-    exact_match_acc = round(total_rule_matches / total_ref_rules, 4) if total_ref_rules > 0 else 0.0
+    # Strict Rule PRF
+    strict_p = total_strict_matches / total_pred_rules if total_pred_rules > 0 else 0.0
+    strict_r = total_strict_matches / total_ref_rules if total_ref_rules > 0 else 0.0
+    strict_f1 = (2 * strict_p * strict_r) / (strict_p + strict_r) if (strict_p + strict_r) > 0 else 0.0
+    strict_acc = total_strict_matches / total_ref_rules if total_ref_rules > 0 else 0.0
+
+    # Partial Rule PRF
+    partial_p = total_partial_matches / total_pred_rules if total_pred_rules > 0 else 0.0
+    partial_r = total_partial_matches / total_ref_rules if total_ref_rules > 0 else 0.0
+    partial_f1 = (2 * partial_p * partial_r) / (partial_p + partial_r) if (partial_p + partial_r) > 0 else 0.0
+    partial_acc = total_partial_matches / total_ref_rules if total_ref_rules > 0 else 0.0
+
+    # Institution-level breakdown
+    inst_breakdown = {}
+    for inst_name, b in institution_buckets.items():
+        e_prf = calculate_prf(b["entity_tp"], b["entity_fp"], b["entity_fn"])
+        s_acc = b["strict_rule_matches"] / b["ref_rules"] if b["ref_rules"] > 0 else 0.0
+        p_acc = b["partial_rule_matches"] / b["ref_rules"] if b["ref_rules"] > 0 else 0.0
+        inst_breakdown[inst_name] = {
+            "passage_count": b["passage_count"],
+            "ref_entities": b["ref_entities"],
+            "entity_micro_f1": e_prf["f1_score"],
+            "ref_rules": b["ref_rules"],
+            "pred_rules": b["pred_rules"],
+            "strict_exact_matches": b["strict_rule_matches"],
+            "strict_accuracy": round(s_acc, 4),
+            "partial_exact_matches": b["partial_rule_matches"],
+            "partial_accuracy": round(p_acc, 4),
+        }
 
     return {
         "system_name": name,
@@ -149,81 +233,129 @@ def evaluate_system_on_test_split(
         "rule_metrics": {
             "total_reference_rules": total_ref_rules,
             "total_predicted_rules": total_pred_rules,
-            "exact_matches": total_rule_matches,
-            "exact_match_accuracy": exact_match_acc,
+            "strict_exact_matches": total_strict_matches,
+            "strict_precision": round(strict_p, 4),
+            "strict_recall": round(strict_r, 4),
+            "strict_f1": round(strict_f1, 4),
+            "strict_accuracy": round(strict_acc, 4),
+            "partial_matches": total_partial_matches,
+            "partial_precision": round(partial_p, 4),
+            "partial_recall": round(partial_r, 4),
+            "partial_f1": round(partial_f1, 4),
+            "partial_accuracy": round(partial_acc, 4),
         },
+        "institution_breakdown": inst_breakdown,
         "per_passage_summary": per_passage_results,
     }
 
 
 def run_comparative_evaluation():
     print("=" * 80)
-    print("EXP-01 FAIR COMPARATIVE EVALUATION (HELD-OUT TEST SET)")
-    print("MSc Dissertation Chapter Four Experimental Implementation")
+    print("EXP-01 COMPARATIVE NLP EXTRACTION EVALUATION (PHASE 3.1 RECONCILED)")
+    print("MSc Dissertation Chapter Four Experimental Implementation: Objective 1")
     print("=" * 80)
 
-    # 1. Load Corpus & Separate Held-Out Test Set
+    # 1. Load Reconciled Working Corpus
     with open(CORPUS_PATH, "r", encoding="utf-8") as f:
         corpus = json.load(f)
 
-    all_passages = corpus.get("annotations", [])
-    test_passages = all_passages[TEST_SPLIT_START:]
-    print(f"[TEST SET] Evaluating on {len(test_passages)} held-out passages:")
-    print(f"  Range: {test_passages[0]['example_id']} to {test_passages[-1]['example_id']}")
-    print(f"  Total Reference Entities: {sum(len(p.get('entities', [])) for p in test_passages)}")
-    print(f"  Total Reference Rules: {sum(len(p.get('structured_reference_rules', [])) for p in test_passages)}")
+    all_passages_map = {p["example_id"]: p for p in corpus.get("annotations", [])}
 
-    categories = [
-        "INSTITUTION", "PROGRAMME", "SUBJECT", "GRADE",
-        "SCORE_THRESHOLD", "SITTING_LIMIT", "QUALIFICATION_TYPE", "EXAM_BOARD"
-    ]
+    # 2. Load Split Manifest
+    with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
+        manifest = json.load(f)
 
-    # Initialize Components
+    scheme_a_test_ids = manifest["partition_schemes"]["scheme_a_document_grouped"]["test"]["passage_ids"]
+    scheme_b_test_ids = manifest["partition_schemes"]["scheme_b_sequential_legacy"]["test"]["passage_ids"]
+
+    scheme_a_test_passages = [all_passages_map[pid] for pid in scheme_a_test_ids if pid in all_passages_map]
+    scheme_b_test_passages = [all_passages_map[pid] for pid in scheme_b_test_ids if pid in all_passages_map]
+
+    a_rule_cnt = sum(len(p.get('structured_reference_rules', [])) for p in scheme_a_test_passages)
+    b_rule_cnt = sum(len(p.get('structured_reference_rules', [])) for p in scheme_b_test_passages)
+    print("\n[PARTITIONS LOADED]")
+    print(f"  Scheme A (Document-Grouped): {len(scheme_a_test_passages)} test passages, {a_rule_cnt} rules")
+    print(f"  Scheme B (Sequential Legacy): {len(scheme_b_test_passages)} test passages, {b_rule_cnt} rules")
+
+    # 3. Initialize Extractors
     rule_entity_extractor = RuleBasedEntityExtractor()
     rule_policy_extractor = PolicyExtractor()
 
     transformer_extractor = TransformerAdmissionExtractor(model_dir=DEFAULT_MODEL_DIR)
     hybrid_extractor = HybridAdmissionExtractor(transformer_model_dir=DEFAULT_MODEL_DIR)
 
-    # Execute Evaluations
-    results_rule_based = evaluate_system_on_test_split(
-        name="Rule-Based Baseline (PolicyExtractor)",
-        entity_extractor=rule_entity_extractor,
-        rule_extractor=rule_policy_extractor,
-        test_passages=test_passages,
-        categories=categories,
+    # 4. Evaluate Scheme A (Document-Grouped Disjoint Test Set)
+    print("\n" + "=" * 80)
+    print("SCHEME A: DOCUMENT-GROUPED DISJOINT TEST EVALUATION (ZERO LEAKAGE)")
+    print("=" * 80)
+
+    res_a_rule = evaluate_system_on_passages(
+        "Rule-Based Baseline (PolicyExtractor)",
+        rule_entity_extractor,
+        rule_policy_extractor,
+        scheme_a_test_passages,
     )
 
-    results_transformer = evaluate_system_on_test_split(
-        name="Transformer Pipeline (Fine-Tuned DistilBERT)",
-        entity_extractor=transformer_extractor,
-        rule_extractor=transformer_extractor,
-        test_passages=test_passages,
-        categories=categories,
+    res_a_trans = evaluate_system_on_passages(
+        "Transformer Pipeline (Fine-Tuned DistilBERT)",
+        transformer_extractor,
+        transformer_extractor,
+        scheme_a_test_passages,
     )
 
-    results_hybrid = evaluate_system_on_test_split(
-        name="Hybrid Pipeline (Transformer + Symbolic Normalizer)",
-        entity_extractor=hybrid_extractor,
-        rule_extractor=hybrid_extractor,
-        test_passages=test_passages,
-        categories=categories,
+    res_a_hybrid = evaluate_system_on_passages(
+        "Hybrid Pipeline (Transformer + Symbolic Normalizer)",
+        hybrid_extractor,
+        hybrid_extractor,
+        scheme_a_test_passages,
     )
 
-    # Save Comparative Results
+    # 5. Evaluate Scheme B (Sequential Legacy Test Set)
+    print("\n" + "=" * 80)
+    print("SCHEME B: SEQUENTIAL LEGACY TEST EVALUATION (FOR LEAKAGE AUDIT)")
+    print("=" * 80)
+
+    res_b_rule = evaluate_system_on_passages(
+        "Rule-Based Baseline (PolicyExtractor)",
+        rule_entity_extractor,
+        rule_policy_extractor,
+        scheme_b_test_passages,
+    )
+
+    res_b_trans = evaluate_system_on_passages(
+        "Transformer Pipeline (Fine-Tuned DistilBERT)",
+        transformer_extractor,
+        transformer_extractor,
+        scheme_b_test_passages,
+    )
+
+    res_b_hybrid = evaluate_system_on_passages(
+        "Hybrid Pipeline (Transformer + Symbolic Normalizer)",
+        hybrid_extractor,
+        hybrid_extractor,
+        scheme_b_test_passages,
+    )
+
+    # 6. Save Complete Comparative Payload
     comparative_payload = {
-        "experiment_id": "EXP-01-COMPARATIVE-EVALUATION",
-        "timestamp": "2026-11-06T16:00:00Z",
-        "held_out_test_set": {
-            "count": len(test_passages),
-            "range": f"{test_passages[0]['example_id']} to {test_passages[-1]['example_id']}",
-            "leakage_protection": "STRICT_SEPARATION_VERIFIED",
+        "experiment_id": "EXP-01-COMPARATIVE-EVALUATION-PHASE3.1",
+        "corpus_version": corpus.get("corpus_metadata", {}).get("corpus_version", "1.1.0-working-reconciled"),
+        "corpus_sha256": manifest.get("dataset_sha256"),
+        "timestamp": "2026-11-06T18:00:00Z",
+        "partitions": {
+            "scheme_a_document_grouped": {
+                "description": "Zero inter-split document overlap test partition.",
+                "test_passage_count": len(scheme_a_test_passages),
+                "test_rule_count": sum(len(p.get("structured_reference_rules", [])) for p in scheme_a_test_passages),
+                "systems": [res_a_rule, res_a_trans, res_a_hybrid],
+            },
+            "scheme_b_sequential_legacy": {
+                "description": "Sequential legacy split (EX_036 to EX_050) exhibiting 66.7% document leakage.",
+                "test_passage_count": len(scheme_b_test_passages),
+                "test_rule_count": sum(len(p.get("structured_reference_rules", [])) for p in scheme_b_test_passages),
+                "systems": [res_b_rule, res_b_trans, res_b_hybrid],
+            },
         },
-        "systems": [
-            results_rule_based,
-            results_transformer,
-            results_hybrid,
-        ],
     }
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -231,27 +363,35 @@ def run_comparative_evaluation():
         json.dump(comparative_payload, f, indent=2)
     print(f"\n[OUTPUT] Saved comparative results to: {COMPARATIVE_RESULTS_PATH}")
 
-    # Print Comparative Table
-    print("\n" + "=" * 95)
-    print("EXP-01 COMPARATIVE EVALUATION RESULTS (15 HELD-OUT TEST PASSAGES)")
-    print("=" * 95)
-    header_str = (
-        f"{'System Architecture':<40} {'Entity Micro F1':<16} "
-        f"{'Entity Macro F1':<16} {'Rule Accuracy':<15} {'Latency (ms)':<10}"
-    )
-    print(header_str)
-    print("-" * 95)
-    for res in [results_rule_based, results_transformer, results_hybrid]:
-        em = res["entity_metrics"]
-        rm = res["rule_metrics"]
-        print(
-            f"{res['system_name']:<40} "
-            f"{em['micro']['f1_score']:<16.4f} "
-            f"{em['macro']['f1_score']:<16.4f} "
-            f"{rm['exact_match_accuracy'] * 100:<14.2f}% "
-            f"{res['latency_per_passage_ms']:<10.1f}"
+    # 7. Print Comparative Tables
+    schemes_to_print = [
+        ("Scheme A", "SCHEME A: DOCUMENT-GROUPED DISJOINT TEST (12 Passages, 35 Rules)",
+         [res_a_rule, res_a_trans, res_a_hybrid]),
+        ("Scheme B", "SCHEME B: SEQUENTIAL LEGACY TEST (15 Passages, 21 Rules)",
+         [res_b_rule, res_b_trans, res_b_hybrid]),
+    ]
+    for scheme_key, scheme_title, res_list in schemes_to_print:
+        print("\n" + "=" * 110)
+        print(scheme_title)
+        print("=" * 110)
+        header_str = (
+            f"{'System Architecture':<40} {'Entity Micro F1':<16} "
+            f"{'Entity Macro F1':<16} {'Strict Rule Acc':<16} {'Partial Rule Acc':<18} {'Latency':<8}"
         )
-    print("=" * 95)
+        print(header_str)
+        print("-" * 110)
+        for res in res_list:
+            em = res["entity_metrics"]
+            rm = res["rule_metrics"]
+            print(
+                f"{res['system_name']:<40} "
+                f"{em['micro']['f1_score']:<16.4f} "
+                f"{em['macro']['f1_score']:<16.4f} "
+                f"{rm['strict_accuracy'] * 100:<15.2f}% "
+                f"{rm['partial_accuracy'] * 100:<17.2f}% "
+                f"{res['latency_per_passage_ms']:<7.1f}ms"
+            )
+        print("=" * 110)
 
 
 if __name__ == "__main__":
