@@ -18,6 +18,18 @@ To eliminate the methodological deficits identified in the preliminary evaluatio
 3. **Independent Gold-Standard Ground Truth**: System predictions must be evaluated against expert-verified ground truth prepared independently from system code.
 4. **Zero Fabrication**: Simulated, randomized, or hand-coded results are strictly barred. If an experiment cannot be run (e.g. human participant surveys pending), it must be reported as pending or staged.
 
+### 1.1 Authoritative Alignment with Chapter Three Evaluation Strategy
+The experimental suite is derived directly from the evaluation methodology specified in [`docs/chapters/DISSERTATION_CHAPTERS_1_TO_3.md`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my work/DSS_implementation/docs/chapters/DISSERTATION_CHAPTERS_1_TO_3.md) (Chapter Three, Section 3.6):
+
+| Experiment Code | Title | Chapter Three Section | Target Evaluation Dimensions |
+| :--- | :--- | :---: | :--- |
+| **EXP-01** | NLP Policy Extraction & Normalisation Accuracy | **Section 3.6.2** | Precision, Recall, and F1-score against manually annotated policy text; exact-match accuracy on complete rule records. |
+| **EXP-02** | Candidate Eligibility Assessment Accuracy | **Section 3.6.3** | Accuracy, Precision, Recall, F1, and $3\times 3$ confusion matrix against expert-validated candidate cases; indeterminate analysis. |
+| **EXP-03** | Alternative Recommendation & Macro-Discipline Guard | **Section 3.4.4 & 3.6.3** | Hard constraint compliance guarantee ($E(c, p') = 1$) and zero cross-faculty discipline contamination. |
+| **EXP-04** | Computational Latency & Execution Efficiency | **Section 3.6.4** | Isolated constraint engine micro-benchmarking ($N=1,000$ runs) and end-to-end web service response time. |
+| **EXP-05** | Comparative Evaluation with Selected LLMs | **Section 3.6.6** | Live API benchmark against GPT-4o and Gemini 1.5 Pro evaluating decision accuracy, consistency, hallucination rate, and latency. |
+| **EXP-06** | Stakeholder Usability & User Acceptance | **Section 3.6.5** | Real-world task interaction and standardized survey instruments (SUS and TAM) across candidates, counsellors, and admissions officers. |
+
 ---
 
 ## 2. Priority Experiment 1: NLP Policy Rule Extraction & Normalisation Accuracy (EXP-01)

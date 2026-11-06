@@ -96,7 +96,7 @@ Passing all 28 automated tests demonstrates high software engineering quality, b
 - **Python Runtime**: Python 3.10.8 (`.venv`)
 - **Node Runtime**: Node.js v20+ / Next.js 16.4.0
 - **Primary Database**: SQLite 3 (`admission_dss.db`, 233 institutions, 2,123 programmes, 8,492 rules)
-- **Authoritative Methodology Note**: `CHAPTER THREE.docx` is not present in the workspace. Research objectives 1, 2, and 3 were followed directly as supplied.
+- **Authoritative Methodology Status**: The complete authoritative text of **Chapters One, Two, and Three** has been provided, integrated into [`docs/chapters/DISSERTATION_CHAPTERS_1_TO_3.md`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my work/DSS_implementation/docs/chapters/DISSERTATION_CHAPTERS_1_TO_3.md), and cross-referenced with all experimental evaluation protocols. Research objectives 1, 2, and 3 are anchored to Section 1.3, while evaluation protocols are anchored to Sections 3.6.1 through 3.6.6.
 
 ---
 

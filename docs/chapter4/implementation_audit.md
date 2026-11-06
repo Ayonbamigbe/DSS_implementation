@@ -20,8 +20,12 @@ The objective of Phase 1 is to establish a rigorous, transparent, and reproducib
 4. **Severe Candidate Benchmark Redundancy**: The 50-case candidate benchmark contains only 12 unique candidate profiles (38 exact duplicates), with 100% of cases evaluated against a single institution (University of Ibadan) across only 4 academic programmes.
 5. **Latency Inconsistencies**: Core engine micro-benchmark measurements differ from latency values cited in generated documentation drafts.
 
-### Authoritative Evaluation Methodology Note
-As instructed, `CHAPTER THREE.docx` was sought in the workspace repository. The document is **not present** in the working directory. In accordance with guidelines, this audit relies strictly on the three primary research objectives and the architectural exports preserved in `docs/dissertation_methodology_export.md` and `docs/full_system_specification_and_replication_guide.md`, without inventing unverified methodological details.
+### Authoritative Methodology Integration Note
+The full authoritative text of **Chapters One, Two, and Three** has been directly integrated into the research repository under [`docs/chapters/DISSERTATION_CHAPTERS_1_TO_3.md`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my work/DSS_implementation/docs/chapters/DISSERTATION_CHAPTERS_1_TO_3.md). All evaluations, audits, and performance metrics in this audit report are now mapped directly to the corresponding authoritative sections of Chapter Three:
+- **Section 3.4.1 & 3.5.1**: Transformer-based NLP extraction and technology stack.
+- **Section 3.4.3**: First-Order Logic Constraint Satisfaction Problem ($\text{CSP} = \langle X, D, C \rangle$) and Kleene tri-state decision function.
+- **Section 3.4.4**: Alternative recommendation filtering ($A(P) = \{ q \mid E(P, q) = 1 \}$) and rule-trace explanation generator.
+- **Section 3.6.1 to 3.6.6**: The five empirical performance evaluation dimensions.
 
 ---
 
