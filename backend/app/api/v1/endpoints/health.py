@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import text
+from backend.app.core.config import settings
 from backend.app.db.session import get_db
 
 router = APIRouter()
@@ -26,4 +27,7 @@ def health_check(db: Session = Depends(get_db)):
         "engine": engine_name,
         "institutions_count": inst_count,
         "version": "1.0.0",
+        "instance_id": settings.INSTANCE_ID,
+        "environment": settings.ENVIRONMENT,
+        "testing_mode": bool(settings.TESTING),
     }

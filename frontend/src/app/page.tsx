@@ -38,6 +38,14 @@ import {
 } from "@/types/admission";
 
 const getApiBase = () => {
+  if (typeof window !== "undefined") {
+    // Dynamic port override for isolated automated browser and API test runners
+    const urlParams = new URLSearchParams(window.location.search);
+    const portParam = urlParams.get("api_port");
+    if (portParam) {
+      return `http://127.0.0.1:${portParam}/api/v1`;
+    }
+  }
   if (process.env.NEXT_PUBLIC_API_URL) {
     return process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, "");
   }

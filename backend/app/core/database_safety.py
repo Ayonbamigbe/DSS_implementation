@@ -82,3 +82,47 @@ def cleanup_isolated_test_database(db_file_path: str) -> None:
             os.remove(db_file_path)
         except OSError:
             pass
+
+
+def find_free_port() -> int:
+    """Finds an unused, available TCP port on localhost for isolated test server binding."""
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        s.listen(1)
+        port = s.getsockname()[1]
+    return port
+
+
+def verify_test_runner_isolation(api_base_url: str, expected_instance_id: str) -> None:
+    """
+    Verifies that an automated test runner connects strictly to its own dedicated
+    test backend instance by querying /health and validating instance ID and testing mode.
+    Raises RuntimeError if instance mismatch, production environment, or unverified instance detected.
+    """
+    import urllib.request
+    import json
+
+    health_url = f"{api_base_url.rstrip('/')}/health"
+    try:
+        req = urllib.request.Request(health_url, headers={"User-Agent": "DSS-Isolation-Guard/1.0"})
+        with urllib.request.urlopen(req, timeout=4.0) as resp:
+            data = json.loads(resp.read().decode())
+    except Exception as e:
+        raise RuntimeError(
+            f"TEST RUNNER ISOLATION FAILURE: Unable to contact test instance at {health_url}: {e}"
+        )
+
+    actual_inst_id = data.get("instance_id")
+    if actual_inst_id != expected_instance_id:
+        raise RuntimeError(
+            f"TEST RUNNER ISOLATION BREACH: Test runner connected to wrong server instance! "
+            f"Expected instance '{expected_instance_id}', but connected to '{actual_inst_id}'. "
+            f"Possible port collision with operational or background daemon server."
+        )
+
+    if not data.get("testing_mode") and data.get("environment") != "test":
+        raise RuntimeError(
+            f"TEST RUNNER ISOLATION BREACH: Connected instance is not running in test mode! "
+            f"Environment reported: '{data.get('environment')}'. Aborting immediately."
+        )

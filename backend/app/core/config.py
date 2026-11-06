@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     ADMIN_PASSCODE: str = ""
     ADMIN_PASSWORD_HASH: Optional[str] = None
     TOKEN_REVOCATION_ENABLED: bool = True
+    INSTANCE_ID: str = ""
+    TESTING: bool = False
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -36,6 +38,10 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def validate_security_configuration(self):
         """Enforces strict environment configuration safeguards to prevent insecure deployments."""
+        if not self.INSTANCE_ID:
+            import uuid
+            self.INSTANCE_ID = f"dss_inst_{uuid.uuid4().hex[:12]}"
+
         env_clean = self.ENVIRONMENT.strip().lower()
         is_prod = env_clean in ("production", "prod")
         is_test = env_clean in ("test", "testing")
