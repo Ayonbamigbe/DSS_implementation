@@ -182,3 +182,4 @@ Both paths converge at the constraint-reasoning engine, which evaluates the cand
   - *Explanation Quality*: Traceability, correctness, clarity, relevance, and usefulness.
 - **3.6.5 User Evaluation**: Empirical study across prospective candidates, guidance counsellors, and admissions officers assessing Perceived Usefulness, Ease of Use, Clarity, Confidence, Satisfaction, and Willingness to Use (SUS and TAM instruments).
 - **3.6.6 Comparative Evaluation with Selected LLM Tools**: Comparison with general-purpose LLMs (e.g. GPT-4o, Gemini) across identical admission scenarios assessing correctness, consistency across repeated prompts, unsupported policy claims (hallucination rate), explanation traceability, and latency.
+
