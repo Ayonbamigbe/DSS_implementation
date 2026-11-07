@@ -1,0 +1,9 @@
+[
+  {
+    "model": "Gemini",
+    "case_id": "CASE_027",
+    "validity_status": "INVALID_RESPONSE",
+    "error": null,
+    "raw_response_snippet": "Gemini said\n\nI encountered an error doing what you asked. Could you try again?"
+  }
+]

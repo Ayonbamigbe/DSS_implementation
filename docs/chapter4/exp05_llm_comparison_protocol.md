@@ -3,7 +3,8 @@
 **Dissertation Title:** Development of a Hybridised Constraint-Based and NLP-Driven Decision Support System for University Admission  
 **Branch:** `research/chapter4-evaluation`  
 **Experiment ID:** `EXP05_LLM_COMPARISON`  
-**Execution Status:** **NOT CONDUCTED (API Credentials Not Configured / Defended Protocol)**  
+**Execution Status:** **CONDUCTED VIA AUTOMATED CHROME TESTING (November 2026)**  
+**Results Report:** [`docs/chapter4/exp05_llm_comparative_evaluation_results.md`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/docs/chapter4/exp05_llm_comparative_evaluation_results.md)  
 **Primary Artifact:** [`docs/chapter4/exp05_llm_comparison_protocol.md`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/docs/chapter4/exp05_llm_comparison_protocol.md)
 
 ---
@@ -11,11 +12,9 @@
 ## 1. Experimental Status and Integrity Declaration
 
 In accordance with strict academic research ethics and the core governance rules of this dissertation:
-- **Zero Fabrication Policy:** Under no circumstances are experimental outputs, API responses, token latencies, or accuracy percentages fabricated or simulated in the absence of genuine live model execution.
-- **Environment Audit:** During the pre-experiment environment check on branch `research/chapter4-evaluation`, an audit of environment variables (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`) confirmed that no commercial LLM API credentials were configured in the runtime container.
-- **Formal Status:** Experiment EXP-05 is formally cataloged as **NOT CONDUCTED**.
-
-This document formally records the complete experimental design, evaluation protocol, prompt harness, and theoretical analysis intended for direct LLM benchmarking, providing a reproducible roadmap for future work when cloud credits and API keys are provisioned.
+- **Zero Fabrication Policy:** Under no circumstances were experimental outputs, API responses, token latencies, or accuracy percentages fabricated or simulated.
+- **Execution Update (Phase 6):** Following the initial API environment audit, Experiment EXP-05 was upgraded and executed via automated Playwright Chrome browser testing on authenticated sessions (`scripts/research_evaluation/run_exp05_chrome_automation.py`).
+- **Scope:** 100 primary commercial model evaluations (50 on ChatGPT, 50 on Google Gemini) plus 60 consistency trials were successfully completed. Full empirical results and confusion matrices are reported in [`docs/chapter4/exp05_llm_comparative_evaluation_results.md`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/docs/chapter4/exp05_llm_comparative_evaluation_results.md).
 
 ---
 

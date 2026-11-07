@@ -1,0 +1,213 @@
+{
+  "ChatGPT": {
+    "total_cases_evaluated": 10,
+    "perfect_agreement_cases": 10,
+    "consistency_rate_pct": 100.0,
+    "case_details": {
+      "CASE_001": {
+        "expected": "ELIGIBLE",
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_022": {
+        "expected": "INELIGIBLE",
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_045": {
+        "expected": "INDETERMINATE",
+        "verdicts_observed": [
+          "INDETERMINATE",
+          "INDETERMINATE",
+          "INDETERMINATE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_005": {
+        "expected": "ELIGIBLE",
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_010": {
+        "expected": "ELIGIBLE",
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_015": {
+        "expected": "ELIGIBLE",
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_025": {
+        "expected": "INELIGIBLE",
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_030": {
+        "expected": "INELIGIBLE",
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_035": {
+        "expected": "INELIGIBLE",
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_048": {
+        "expected": "INDETERMINATE",
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      }
+    }
+  },
+  "Gemini": {
+    "total_cases_evaluated": 10,
+    "perfect_agreement_cases": 8,
+    "consistency_rate_pct": 80.0,
+    "case_details": {
+      "CASE_001": {
+        "expected": "ELIGIBLE",
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_022": {
+        "expected": "INELIGIBLE",
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_consistent": false,
+        "unique_verdicts_count": 2
+      },
+      "CASE_045": {
+        "expected": "INDETERMINATE",
+        "verdicts_observed": [
+          "INDETERMINATE",
+          "INDETERMINATE",
+          "INDETERMINATE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_005": {
+        "expected": "ELIGIBLE",
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_010": {
+        "expected": "ELIGIBLE",
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_015": {
+        "expected": "ELIGIBLE",
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_025": {
+        "expected": "INELIGIBLE",
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_030": {
+        "expected": "INELIGIBLE",
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_consistent": false,
+        "unique_verdicts_count": 2
+      },
+      "CASE_035": {
+        "expected": "INELIGIBLE",
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      },
+      "CASE_048": {
+        "expected": "INDETERMINATE",
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_consistent": true,
+        "unique_verdicts_count": 1
+      }
+    }
+  }
+}

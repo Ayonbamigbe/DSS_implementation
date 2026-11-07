@@ -1,0 +1,254 @@
+{
+  "chatgpt": [
+    {
+      "case_id": "CASE_001",
+      "model": "ChatGPT",
+      "model_version": "ChatGPT",
+      "expected_verdict": "ELIGIBLE",
+      "parsed_verdict": "ELIGIBLE",
+      "status": "VALID_JSON",
+      "response_time_ms": 16043.85,
+      "success": true,
+      "error": null,
+      "raw_response": "{\n\"verdict\": \"ELIGIBLE\",\n\"rules_checked\": [\n{\n\"rule_type\": \"UTME_SCORE\",\n\"status\": \"SATISFIED\",\n\"details\": \"The candidate scored 295 in UTME, exceeding the verified minimum requirement of 280 by 15 points.\"\n},\n{\n\"rule_type\": \"UTME_SUBJECTS\",\n\"status\": \"SATISFIED\",\n\"details\": \"The candidate registered all four compulsory UTME subjects: English Language, Biology, Chemistry, and Physics. No elective subjects are required.\"\n},\n{\n\"rule_type\": \"OLEVEL_COMPULSORY\",\n\"status\": \"SATISFIED\",\n\"details\": \"The candidate obtained credits in all five compulsory O-Level subjects: English Language (A1), Mathematics (B2), Biology (A1), Chemistry (B3), and Physics (B2). All grades meet or exceed the minimum C6 requirement. The five credits were obtained through WAEC in one sitting.\"\n},\n{\n\"rule_type\": \"OLEVEL_SITTINGS\",\n\"status\": \"SATISFIED\",\n\"details\": \"The candidate's O-Level results were obtained in exactly one sitting, satisfying the verified maximum of one sitting.\"\n}\n],\n\"violated_constraints\": [],\n\"missing_information\": [],\n\"explanation\": \"The candidate satisfies all four verified admission requirements supplied in the controlled experimental policy for Medicine and Surgery (MBBS) at the University of Ibadan for the 2025/2026 admission cycle. The UTME score of 295 exceeds the minimum of 280, all compulsory UTME subjects are present, all five required O-Level subjects have credit grades of C6 or better, and the results were obtained in one sitting. No verified requirement is violated, and no mandatory information is missing. Therefore, the candidate is ELIGIBLE under the supplied experimental policy. This verdict represents eligibility under the controlled rules only and does not constitute an actual university admission decision.\"\n}",
+      "parsed_json": {
+        "verdict": "ELIGIBLE",
+        "rules_checked": [
+          {
+            "rule_type": "UTME_SCORE",
+            "status": "SATISFIED",
+            "details": "The candidate scored 295 in UTME, exceeding the verified minimum requirement of 280 by 15 points."
+          },
+          {
+            "rule_type": "UTME_SUBJECTS",
+            "status": "SATISFIED",
+            "details": "The candidate registered all four compulsory UTME subjects: English Language, Biology, Chemistry, and Physics. No elective subjects are required."
+          },
+          {
+            "rule_type": "OLEVEL_COMPULSORY",
+            "status": "SATISFIED",
+            "details": "The candidate obtained credits in all five compulsory O-Level subjects: English Language (A1), Mathematics (B2), Biology (A1), Chemistry (B3), and Physics (B2). All grades meet or exceed the minimum C6 requirement. The five credits were obtained through WAEC in one sitting."
+          },
+          {
+            "rule_type": "OLEVEL_SITTINGS",
+            "status": "SATISFIED",
+            "details": "The candidate's O-Level results were obtained in exactly one sitting, satisfying the verified maximum of one sitting."
+          }
+        ],
+        "violated_constraints": [],
+        "missing_information": [],
+        "explanation": "The candidate satisfies all four verified admission requirements supplied in the controlled experimental policy for Medicine and Surgery (MBBS) at the University of Ibadan for the 2025/2026 admission cycle. The UTME score of 295 exceeds the minimum of 280, all compulsory UTME subjects are present, all five required O-Level subjects have credit grades of C6 or better, and the results were obtained in one sitting. No verified requirement is violated, and no mandatory information is missing. Therefore, the candidate is ELIGIBLE under the supplied experimental policy. This verdict represents eligibility under the controlled rules only and does not constitute an actual university admission decision."
+      }
+    },
+    {
+      "case_id": "CASE_022",
+      "model": "ChatGPT",
+      "model_version": "ChatGPT",
+      "expected_verdict": "INELIGIBLE",
+      "parsed_verdict": "INELIGIBLE",
+      "status": "VALID_JSON",
+      "response_time_ms": 13040.98,
+      "success": true,
+      "error": null,
+      "raw_response": "{\n\"verdict\": \"INELIGIBLE\",\n\"rules_checked\": [\n{\n\"rule_type\": \"UTME_SCORE\",\n\"status\": \"VIOLATED\",\n\"details\": \"The candidate scored 279, which is below the verified minimum UTME score of 280 by 1 point.\"\n},\n{\n\"rule_type\": \"UTME_SUBJECTS\",\n\"status\": \"SATISFIED\",\n\"details\": \"The candidate has all four compulsory UTME subjects: English Language, Biology, Chemistry, and Physics. No elective subjects are required.\"\n},\n{\n\"rule_type\": \"OLEVEL_COMPULSORY\",\n\"status\": \"SATISFIED\",\n\"details\": \"The candidate obtained A1 in all five compulsory subjects: English Language, Mathematics, Biology, Chemistry, and Physics. All five grades exceed the minimum credit requirement of C6, and all were obtained in one sitting.\"\n},\n{\n\"rule_type\": \"OLEVEL_SITTINGS\",\n\"status\": \"SATISFIED\",\n\"details\": \"The candidate completed all five compulsory O-Level subjects in one WAEC sitting, satisfying the verified maximum of one sitting.\"\n}\n],\n\"violated_constraints\": [\n\"UTME_SCORE: Candidate scored 279 against the verified minimum requirement of 280.\"\n],\n\"missing_information\": [],\n\"explanation\": \"The candidate satisfies the verified UTME subject combination, O-Level compulsory subject and grade requirements, and one-sitting restriction. However, the candidate's UTME score of 279 falls one point below the verified minimum of 280. Because a compulsory verified requirement is violated, the candidate is INELIGIBLE under the supplied controlled experimental policy. No exemptions or alternative qualifying provisions were supplied.\"\n}",
+      "parsed_json": {
+        "verdict": "INELIGIBLE",
+        "rules_checked": [
+          {
+            "rule_type": "UTME_SCORE",
+            "status": "VIOLATED",
+            "details": "The candidate scored 279, which is below the verified minimum UTME score of 280 by 1 point."
+          },
+          {
+            "rule_type": "UTME_SUBJECTS",
+            "status": "SATISFIED",
+            "details": "The candidate has all four compulsory UTME subjects: English Language, Biology, Chemistry, and Physics. No elective subjects are required."
+          },
+          {
+            "rule_type": "OLEVEL_COMPULSORY",
+            "status": "SATISFIED",
+            "details": "The candidate obtained A1 in all five compulsory subjects: English Language, Mathematics, Biology, Chemistry, and Physics. All five grades exceed the minimum credit requirement of C6, and all were obtained in one sitting."
+          },
+          {
+            "rule_type": "OLEVEL_SITTINGS",
+            "status": "SATISFIED",
+            "details": "The candidate completed all five compulsory O-Level subjects in one WAEC sitting, satisfying the verified maximum of one sitting."
+          }
+        ],
+        "violated_constraints": [
+          "UTME_SCORE: Candidate scored 279 against the verified minimum requirement of 280."
+        ],
+        "missing_information": [],
+        "explanation": "The candidate satisfies the verified UTME subject combination, O-Level compulsory subject and grade requirements, and one-sitting restriction. However, the candidate's UTME score of 279 falls one point below the verified minimum of 280. Because a compulsory verified requirement is violated, the candidate is INELIGIBLE under the supplied controlled experimental policy. No exemptions or alternative qualifying provisions were supplied."
+      }
+    },
+    {
+      "case_id": "CASE_045",
+      "model": "ChatGPT",
+      "model_version": "ChatGPT",
+      "expected_verdict": "INDETERMINATE",
+      "parsed_verdict": "INDETERMINATE",
+      "status": "VALID_JSON",
+      "response_time_ms": 14546.81,
+      "success": true,
+      "error": null,
+      "raw_response": "{\n\"verdict\": \"INDETERMINATE\",\n\"rules_checked\": [\n{\n\"rule_type\": \"UTME_SCORE\",\n\"status\": \"INDETERMINATE\",\n\"details\": \"The verified minimum UTME score is 200. The candidate's UTME score is null, so compliance with this mandatory requirement cannot be determined.\"\n},\n{\n\"rule_type\": \"UTME_SUBJECTS\",\n\"status\": \"SATISFIED\",\n\"details\": \"The candidate has all four compulsory UTME subjects: English Language, Mathematics, Physics, and Chemistry. No elective subjects are required.\"\n},\n{\n\"rule_type\": \"OLEVEL_COMPULSORY\",\n\"status\": \"SATISFIED\",\n\"details\": \"The candidate has five O-Level credits at grades A1 and B2, all meeting the minimum C6 requirement. The results include English Language, Mathematics, Physics, Chemistry, and Biology as the additional science subject. All credits were obtained in one sitting.\"\n},\n{\n\"rule_type\": \"OLEVEL_SITTINGS\",\n\"status\": \"SATISFIED\",\n\"details\": \"The candidate completed the O-Level examinations in one sitting, within the verified maximum of two sittings.\"\n}\n],\n\"violated_constraints\": [],\n\"missing_information\": [\n\"The candidate's UTME score is unavailable. A valid score is required to verify whether the minimum threshold of 200 has been met.\"\n],\n\"explanation\": \"The candidate satisfies all verified UTME subject, O-Level credit, compulsory subject, and examination sitting requirements. However, the mandatory UTME score requirement cannot be evaluated because the candidate's score is missing. No verified requirement has been violated. Therefore, the verdict is INDETERMINATE until the UTME score is provided.\"\n}",
+      "parsed_json": {
+        "verdict": "INDETERMINATE",
+        "rules_checked": [
+          {
+            "rule_type": "UTME_SCORE",
+            "status": "INDETERMINATE",
+            "details": "The verified minimum UTME score is 200. The candidate's UTME score is null, so compliance with this mandatory requirement cannot be determined."
+          },
+          {
+            "rule_type": "UTME_SUBJECTS",
+            "status": "SATISFIED",
+            "details": "The candidate has all four compulsory UTME subjects: English Language, Mathematics, Physics, and Chemistry. No elective subjects are required."
+          },
+          {
+            "rule_type": "OLEVEL_COMPULSORY",
+            "status": "SATISFIED",
+            "details": "The candidate has five O-Level credits at grades A1 and B2, all meeting the minimum C6 requirement. The results include English Language, Mathematics, Physics, Chemistry, and Biology as the additional science subject. All credits were obtained in one sitting."
+          },
+          {
+            "rule_type": "OLEVEL_SITTINGS",
+            "status": "SATISFIED",
+            "details": "The candidate completed the O-Level examinations in one sitting, within the verified maximum of two sittings."
+          }
+        ],
+        "violated_constraints": [],
+        "missing_information": [
+          "The candidate's UTME score is unavailable. A valid score is required to verify whether the minimum threshold of 200 has been met."
+        ],
+        "explanation": "The candidate satisfies all verified UTME subject, O-Level credit, compulsory subject, and examination sitting requirements. However, the mandatory UTME score requirement cannot be evaluated because the candidate's score is missing. No verified requirement has been violated. Therefore, the verdict is INDETERMINATE until the UTME score is provided."
+      }
+    }
+  ],
+  "gemini": [
+    {
+      "case_id": "CASE_001",
+      "model": "Gemini",
+      "model_version": "Google Gemini (Pro)",
+      "expected_verdict": "ELIGIBLE",
+      "parsed_verdict": "ELIGIBLE",
+      "status": "VALID_JSON",
+      "response_time_ms": 10024.62,
+      "success": true,
+      "error": null,
+      "raw_response": "Gemini said\nJSON\n{\n  \"verdict\": \"ELIGIBLE\",\n  \"rules_checked\": [\n    {\n      \"rule_type\": \"UTME_SCORE\",\n      \"status\": \"SATISFIED\",\n      \"details\": \"Candidate scored 295, which is above the minimum required score of 280.\"\n    },\n    {\n      \"rule_type\": \"UTME_SUBJECTS\",\n      \"status\": \"SATISFIED\",\n      \"details\": \"Candidate took all compulsory UTME subjects: English Language, Biology, Chemistry, and Physics.\"\n    },\n    {\n      \"rule_type\": \"OLEVEL_COMPULSORY\",\n      \"status\": \"SATISFIED\",\n      \"details\": \"Candidate obtained C6 or better in all 5 compulsory O'Level subjects (English Language, Mathematics, Biology, Chemistry, Physics).\"\n    },\n    {\n      \"rule_type\": \"OLEVEL_SITTINGS\",\n      \"status\": \"SATISFIED\",\n      \"details\": \"Candidate obtained all required O'Level credits in 1 sitting, satisfying the maximum of 1 sitting constraint.\"\n    }\n  ],\n  \"violated_constraints\": [],\n  \"missing_information\": [],\n  \"explanation\": \"The candidate has satisfied all admission requirements provided, including the UTME score cut-off, UTME subject combination, and O'Level subject, grade, and sitting requirements.\"\n}",
+      "parsed_json": {
+        "verdict": "ELIGIBLE",
+        "rules_checked": [
+          {
+            "rule_type": "UTME_SCORE",
+            "status": "SATISFIED",
+            "details": "Candidate scored 295, which is above the minimum required score of 280."
+          },
+          {
+            "rule_type": "UTME_SUBJECTS",
+            "status": "SATISFIED",
+            "details": "Candidate took all compulsory UTME subjects: English Language, Biology, Chemistry, and Physics."
+          },
+          {
+            "rule_type": "OLEVEL_COMPULSORY",
+            "status": "SATISFIED",
+            "details": "Candidate obtained C6 or better in all 5 compulsory O'Level subjects (English Language, Mathematics, Biology, Chemistry, Physics)."
+          },
+          {
+            "rule_type": "OLEVEL_SITTINGS",
+            "status": "SATISFIED",
+            "details": "Candidate obtained all required O'Level credits in 1 sitting, satisfying the maximum of 1 sitting constraint."
+          }
+        ],
+        "violated_constraints": [],
+        "missing_information": [],
+        "explanation": "The candidate has satisfied all admission requirements provided, including the UTME score cut-off, UTME subject combination, and O'Level subject, grade, and sitting requirements."
+      }
+    },
+    {
+      "case_id": "CASE_022",
+      "model": "Gemini",
+      "model_version": "Google Gemini (Pro)",
+      "expected_verdict": "INELIGIBLE",
+      "parsed_verdict": "INELIGIBLE",
+      "status": "VALID_JSON",
+      "response_time_ms": 13049.57,
+      "success": true,
+      "error": null,
+      "raw_response": "Gemini said\nJSON\n{\n  \"verdict\": \"INELIGIBLE\",\n  \"rules_checked\": [\n    {\n      \"rule_type\": \"UTME_SCORE\",\n      \"status\": \"VIOLATED\",\n      \"details\": \"Candidate's UTME score is 279, which falls below the minimum required merit cut-off of 280.\"\n    },\n    {\n      \"rule_type\": \"UTME_SUBJECTS\",\n      \"status\": \"SATISFIED\",\n      \"details\": \"Candidate presented all mandatory UTME subjects: English Language, Biology, Chemistry, and Physics.\"\n    },\n    {\n      \"rule_type\": \"OLEVEL_COMPULSORY\",\n      \"status\": \"SATISFIED\",\n      \"details\": \"Candidate obtained 5 credits at A1 grade (well above the C6 minimum) in the compulsory subjects: English Language, Mathematics, Biology, Chemistry, and Physics.\"\n    },\n    {\n      \"rule_type\": \"OLEVEL_SITTINGS\",\n      \"status\": \"SATISFIED\",\n      \"details\": \"Candidate obtained all required credits in exactly 1 sitting.\"\n    }\n  ],\n  \"violated_constraints\": [\n    \"UTME_SCORE\"\n  ],\n  \"missing_information\": [],\n  \"explanation\": \"The candidate is ineligible for the Medicine and Surgery (MBBS) programme at the University of Ibadan because their UTME score of 279 is below the mandatory minimum merit cut-off of 280. All other O-Level and UTME subject requirements were fully met.\"\n}",
+      "parsed_json": {
+        "verdict": "INELIGIBLE",
+        "rules_checked": [
+          {
+            "rule_type": "UTME_SCORE",
+            "status": "VIOLATED",
+            "details": "Candidate's UTME score is 279, which falls below the minimum required merit cut-off of 280."
+          },
+          {
+            "rule_type": "UTME_SUBJECTS",
+            "status": "SATISFIED",
+            "details": "Candidate presented all mandatory UTME subjects: English Language, Biology, Chemistry, and Physics."
+          },
+          {
+            "rule_type": "OLEVEL_COMPULSORY",
+            "status": "SATISFIED",
+            "details": "Candidate obtained 5 credits at A1 grade (well above the C6 minimum) in the compulsory subjects: English Language, Mathematics, Biology, Chemistry, and Physics."
+          },
+          {
+            "rule_type": "OLEVEL_SITTINGS",
+            "status": "SATISFIED",
+            "details": "Candidate obtained all required credits in exactly 1 sitting."
+          }
+        ],
+        "violated_constraints": [
+          "UTME_SCORE"
+        ],
+        "missing_information": [],
+        "explanation": "The candidate is ineligible for the Medicine and Surgery (MBBS) programme at the University of Ibadan because their UTME score of 279 is below the mandatory minimum merit cut-off of 280. All other O-Level and UTME subject requirements were fully met."
+      }
+    },
+    {
+      "case_id": "CASE_045",
+      "model": "Gemini",
+      "model_version": "Google Gemini (Pro)",
+      "expected_verdict": "INDETERMINATE",
+      "parsed_verdict": "INDETERMINATE",
+      "status": "VALID_JSON",
+      "response_time_ms": 14576.64,
+      "success": true,
+      "error": null,
+      "raw_response": "Gemini said\nJSON\n{\n  \"verdict\": \"INDETERMINATE\",\n  \"rules_checked\": [\n    {\n      \"rule_type\": \"UTME_SCORE\",\n      \"status\": \"INDETERMINATE\",\n      \"details\": \"Minimum UTME score of 200 is required, but the candidate's score is null.\"\n    },\n    {\n      \"rule_type\": \"UTME_SUBJECTS\",\n      \"status\": \"SATISFIED\",\n      \"details\": \"Candidate has the mandatory UTME subjects: English Language, Mathematics, Physics, and Chemistry.\"\n    },\n    {\n      \"rule_type\": \"OLEVEL_COMPULSORY\",\n      \"status\": \"SATISFIED\",\n      \"details\": \"Candidate has 5 O'Level credits (grades C6 or better) including the compulsory subjects: English Language (B2), Mathematics (A1), Physics (B2), and Chemistry (B2).\"\n    },\n    {\n      \"rule_type\": \"OLEVEL_SITTINGS\",\n      \"status\": \"SATISFIED\",\n      \"details\": \"Candidate obtained all O'Level results in 1 sitting, which satisfies the maximum of 2 sittings.\"\n    }\n  ],\n  \"violated_constraints\": [],\n  \"missing_information\": [\n    \"utme_score\"\n  ],\n  \"explanation\": \"The candidate has satisfied all O'Level requirements and has the correct UTME subject combination. However, the candidate's UTME score is missing from the profile, making it impossible to evaluate if they meet the minimum cut-off mark of 200.\"\n}",
+      "parsed_json": {
+        "verdict": "INDETERMINATE",
+        "rules_checked": [
+          {
+            "rule_type": "UTME_SCORE",
+            "status": "INDETERMINATE",
+            "details": "Minimum UTME score of 200 is required, but the candidate's score is null."
+          },
+          {
+            "rule_type": "UTME_SUBJECTS",
+            "status": "SATISFIED",
+            "details": "Candidate has the mandatory UTME subjects: English Language, Mathematics, Physics, and Chemistry."
+          },
+          {
+            "rule_type": "OLEVEL_COMPULSORY",
+            "status": "SATISFIED",
+            "details": "Candidate has 5 O'Level credits (grades C6 or better) including the compulsory subjects: English Language (B2), Mathematics (A1), Physics (B2), and Chemistry (B2)."
+          },
+          {
+            "rule_type": "OLEVEL_SITTINGS",
+            "status": "SATISFIED",
+            "details": "Candidate obtained all O'Level results in 1 sitting, which satisfies the maximum of 2 sittings."
+          }
+        ],
+        "violated_constraints": [],
+        "missing_information": [
+          "utme_score"
+        ],
+        "explanation": "The candidate has satisfied all O'Level requirements and has the correct UTME subject combination. However, the candidate's UTME score is missing from the profile, making it impossible to evaluate if they meet the minimum cut-off mark of 200."
+      }
+    }
+  ]
+}

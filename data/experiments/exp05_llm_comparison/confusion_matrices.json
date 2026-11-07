@@ -1,0 +1,53 @@
+{
+  "DSS": {
+    "ELIGIBLE": {
+      "ELIGIBLE": 21,
+      "INELIGIBLE": 0,
+      "INDETERMINATE": 0
+    },
+    "INELIGIBLE": {
+      "ELIGIBLE": 0,
+      "INELIGIBLE": 23,
+      "INDETERMINATE": 0
+    },
+    "INDETERMINATE": {
+      "ELIGIBLE": 0,
+      "INELIGIBLE": 0,
+      "INDETERMINATE": 6
+    }
+  },
+  "ChatGPT": {
+    "ELIGIBLE": {
+      "ELIGIBLE": 21,
+      "INELIGIBLE": 0,
+      "INDETERMINATE": 0
+    },
+    "INELIGIBLE": {
+      "ELIGIBLE": 0,
+      "INELIGIBLE": 23,
+      "INDETERMINATE": 0
+    },
+    "INDETERMINATE": {
+      "ELIGIBLE": 1,
+      "INELIGIBLE": 1,
+      "INDETERMINATE": 4
+    }
+  },
+  "Gemini": {
+    "ELIGIBLE": {
+      "ELIGIBLE": 21,
+      "INELIGIBLE": 0,
+      "INDETERMINATE": 0
+    },
+    "INELIGIBLE": {
+      "ELIGIBLE": 1,
+      "INELIGIBLE": 20,
+      "INDETERMINATE": 1
+    },
+    "INDETERMINATE": {
+      "ELIGIBLE": 2,
+      "INELIGIBLE": 1,
+      "INDETERMINATE": 3
+    }
+  }
+}

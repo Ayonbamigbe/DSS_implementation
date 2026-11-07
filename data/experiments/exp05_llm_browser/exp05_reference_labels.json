@@ -1,0 +1,202 @@
+[
+  {
+    "case_id": "CASE_001",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_002",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_003",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_004",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_005",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_006",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_007",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_008",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_009",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_010",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_011",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_012",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_013",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_014",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_015",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_016",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_017",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_018",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_019",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_020",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_021",
+    "expected_verdict": "ELIGIBLE"
+  },
+  {
+    "case_id": "CASE_022",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_023",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_024",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_025",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_026",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_027",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_028",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_029",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_030",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_031",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_032",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_033",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_034",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_035",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_036",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_037",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_038",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_039",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_040",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_041",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_042",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_043",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_044",
+    "expected_verdict": "INELIGIBLE"
+  },
+  {
+    "case_id": "CASE_045",
+    "expected_verdict": "INDETERMINATE"
+  },
+  {
+    "case_id": "CASE_046",
+    "expected_verdict": "INDETERMINATE"
+  },
+  {
+    "case_id": "CASE_047",
+    "expected_verdict": "INDETERMINATE"
+  },
+  {
+    "case_id": "CASE_048",
+    "expected_verdict": "INDETERMINATE"
+  },
+  {
+    "case_id": "CASE_049",
+    "expected_verdict": "INDETERMINATE"
+  },
+  {
+    "case_id": "CASE_050",
+    "expected_verdict": "INDETERMINATE"
+  }
+]

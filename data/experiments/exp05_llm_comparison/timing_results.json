@@ -1,0 +1,14 @@
+{
+  "DSS": {
+    "mean_ms": 0.03,
+    "median_ms": 0.03
+  },
+  "ChatGPT": {
+    "mean_ms": 16876.93,
+    "median_ms": 16066.39
+  },
+  "Gemini": {
+    "mean_ms": 18404.96,
+    "median_ms": 14562.1
+  }
+}
