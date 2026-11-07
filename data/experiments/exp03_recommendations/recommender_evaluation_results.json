@@ -1,0 +1,469 @@
+{
+  "experiment_id": "EXP03_RECOMMENDATION_EVALUATION",
+  "timestamp": "2026-11-07 05:21:30 UTC",
+  "environment": {
+    "python_version": "3.10.8",
+    "platform": "macOS-27.2-arm64-arm-64bit"
+  },
+  "evaluation_summary": {
+    "total_ineligible_cases_evaluated": 23,
+    "total_recommendations_generated": 23,
+    "mean_recommendations_per_case": 1.0,
+    "empty_recommendation_cases": 12,
+    "statutory_compliance_guarantee_pct": 100.0,
+    "invalid_recommendations_count": 0,
+    "discipline_contamination_rate_pct": 0.0,
+    "cross_faculty_contaminations_count": 0,
+    "provisional_unsupported_policy_leaks": 0
+  },
+  "case_recommendation_evaluations": [
+    {
+      "case_id": "CASE_022",
+      "target_programme": "Medicine and Surgery (MBBS)",
+      "target_faculty": "College of Medicine",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "CUTOFF_BOUNDARY_FAIL",
+      "recommendations_count": 3,
+      "recommendations": [
+        {
+          "programme_id": 1002,
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 71.5,
+          "rationale": "Closely allied discipline in Faculty of Basic Medical Sciences; Strong UTME safety margin (+79 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 1003,
+          "programme_name": "Physiology",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 71.5,
+          "rationale": "Closely allied discipline in Faculty of Basic Medical Sciences; Strong UTME safety margin (+79 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 1001,
+          "programme_name": "Pharmacy",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Pharmacy",
+          "match_score": 61.5,
+          "rationale": "Closely allied discipline in Faculty of Pharmacy; Strong UTME safety margin (+39 above cut-off 240).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_023",
+      "target_programme": "Computer Science",
+      "target_faculty": "Faculty of Science",
+      "target_macro_discipline": "science_tech",
+      "benchmark_group": "CUTOFF_BOUNDARY_FAIL",
+      "recommendations_count": 2,
+      "recommendations": [
+        {
+          "programme_id": 2001,
+          "programme_name": "Physics",
+          "institution_name": "University of Lagos",
+          "faculty_name": "Faculty of Science",
+          "match_score": 67.8,
+          "rationale": "Shares same faculty (Faculty of Science) as your original choice; Meets cut-off score (180).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 2002,
+          "programme_name": "Civil Engineering",
+          "institution_name": "Ahmadu Bello University",
+          "faculty_name": "Faculty of Engineering",
+          "match_score": 52.8,
+          "rationale": "Closely allied discipline in Faculty of Engineering; Meets cut-off score (195).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_024",
+      "target_programme": "Mechanical Engineering",
+      "target_faculty": "Faculty of Engineering",
+      "target_macro_discipline": "science_tech",
+      "benchmark_group": "CUTOFF_BOUNDARY_FAIL",
+      "recommendations_count": 2,
+      "recommendations": [
+        {
+          "programme_id": 2002,
+          "programme_name": "Civil Engineering",
+          "institution_name": "Ahmadu Bello University",
+          "faculty_name": "Faculty of Engineering",
+          "match_score": 66.5,
+          "rationale": "Shares same faculty (Faculty of Engineering) as your original choice; Meets cut-off score (195).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 2001,
+          "programme_name": "Physics",
+          "institution_name": "University of Lagos",
+          "faculty_name": "Faculty of Science",
+          "match_score": 59.0,
+          "rationale": "Closely allied discipline in Faculty of Science; Meets cut-off score (180).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_025",
+      "target_programme": "Nursing Science (B.N.Sc)",
+      "target_faculty": "Faculty of Basic Medical Sciences",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "CUTOFF_BOUNDARY_FAIL",
+      "recommendations_count": 2,
+      "recommendations": [
+        {
+          "programme_id": 1002,
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 72.7,
+          "rationale": "Shares same faculty (Faculty of Basic Medical Sciences) as your original choice; Strong UTME safety margin (+39 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 1003,
+          "programme_name": "Physiology",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 72.7,
+          "rationale": "Shares same faculty (Faculty of Basic Medical Sciences) as your original choice; Strong UTME safety margin (+39 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_026",
+      "target_programme": "Accounting",
+      "target_faculty": "College of Management and Social Sciences",
+      "target_macro_discipline": "social_mgmt",
+      "benchmark_group": "CUTOFF_BOUNDARY_FAIL",
+      "recommendations_count": 2,
+      "recommendations": [
+        {
+          "programme_id": 3001,
+          "programme_name": "Economics",
+          "institution_name": "Covenant University",
+          "faculty_name": "College of Management and Social Sciences",
+          "match_score": 65.2,
+          "rationale": "Shares same faculty (College of Management and Social Sciences) as your original choice; Meets cut-off score (180).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 3002,
+          "programme_name": "Business Administration",
+          "institution_name": "Covenant University",
+          "faculty_name": "College of Management and Social Sciences",
+          "match_score": 65.2,
+          "rationale": "Shares same faculty (College of Management and Social Sciences) as your original choice; Meets cut-off score (180).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_027",
+      "target_programme": "Medicine and Surgery (MBBS)",
+      "target_faculty": "College of Medicine",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "SITTING_LIMIT_VIOLATION",
+      "recommendations_count": 2,
+      "recommendations": [
+        {
+          "programme_id": 1002,
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 75.5,
+          "rationale": "Closely allied discipline in Faculty of Basic Medical Sciences; Strong UTME safety margin (+95 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 1003,
+          "programme_name": "Physiology",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 75.5,
+          "rationale": "Closely allied discipline in Faculty of Basic Medical Sciences; Strong UTME safety margin (+95 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_028",
+      "target_programme": "Nursing Science (B.N.Sc)",
+      "target_faculty": "Faculty of Basic Medical Sciences",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "SITTING_LIMIT_VIOLATION",
+      "recommendations_count": 2,
+      "recommendations": [
+        {
+          "programme_id": 1002,
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 78.0,
+          "rationale": "Shares same faculty (Faculty of Basic Medical Sciences) as your original choice; Strong UTME safety margin (+60 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 1003,
+          "programme_name": "Physiology",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 78.0,
+          "rationale": "Shares same faculty (Faculty of Basic Medical Sciences) as your original choice; Strong UTME safety margin (+60 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_029",
+      "target_programme": "Medicine and Surgery (MBBS)",
+      "target_faculty": "College of Medicine",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "SITTING_LIMIT_VIOLATION",
+      "recommendations_count": 2,
+      "recommendations": [
+        {
+          "programme_id": 1002,
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 73.8,
+          "rationale": "Closely allied discipline in Faculty of Basic Medical Sciences; Strong UTME safety margin (+88 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 1003,
+          "programme_name": "Physiology",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 73.8,
+          "rationale": "Closely allied discipline in Faculty of Basic Medical Sciences; Strong UTME safety margin (+88 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_030",
+      "target_programme": "Nursing Science (B.N.Sc)",
+      "target_faculty": "Faculty of Basic Medical Sciences",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "SITTING_LIMIT_VIOLATION",
+      "recommendations_count": 2,
+      "recommendations": [
+        {
+          "programme_id": 1002,
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 76.0,
+          "rationale": "Shares same faculty (Faculty of Basic Medical Sciences) as your original choice; Strong UTME safety margin (+52 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 1003,
+          "programme_name": "Physiology",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 76.0,
+          "rationale": "Shares same faculty (Faculty of Basic Medical Sciences) as your original choice; Strong UTME safety margin (+52 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_031",
+      "target_programme": "Medicine and Surgery (MBBS)",
+      "target_faculty": "College of Medicine",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "SITTING_LIMIT_VIOLATION",
+      "recommendations_count": 2,
+      "recommendations": [
+        {
+          "programme_id": 1002,
+          "programme_name": "Biochemistry",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 76.8,
+          "rationale": "Closely allied discipline in Faculty of Basic Medical Sciences; Strong UTME safety margin (+105 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 1003,
+          "programme_name": "Physiology",
+          "institution_name": "University of Ibadan",
+          "faculty_name": "Faculty of Basic Medical Sciences",
+          "match_score": 76.8,
+          "rationale": "Closely allied discipline in Faculty of Basic Medical Sciences; Strong UTME safety margin (+105 above cut-off 200).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_032",
+      "target_programme": "Computer Science",
+      "target_faculty": "Faculty of Science",
+      "target_macro_discipline": "science_tech",
+      "benchmark_group": "UTME_SUBJECT_MISMATCH",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_033",
+      "target_programme": "Mechanical Engineering",
+      "target_faculty": "Faculty of Engineering",
+      "target_macro_discipline": "science_tech",
+      "benchmark_group": "UTME_SUBJECT_MISMATCH",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_034",
+      "target_programme": "Medicine and Surgery (MBBS)",
+      "target_faculty": "College of Medicine",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "UTME_SUBJECT_MISMATCH",
+      "recommendations_count": 2,
+      "recommendations": [
+        {
+          "programme_id": 2001,
+          "programme_name": "Physics",
+          "institution_name": "University of Lagos",
+          "faculty_name": "Faculty of Science",
+          "match_score": 58.8,
+          "rationale": "Strong UTME safety margin (+110 above cut-off 180).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        },
+        {
+          "programme_id": 2002,
+          "programme_name": "Civil Engineering",
+          "institution_name": "Ahmadu Bello University",
+          "faculty_name": "Faculty of Engineering",
+          "match_score": 57.5,
+          "rationale": "Strong UTME safety margin (+95 above cut-off 195).",
+          "statutory_eligible": true,
+          "discipline_compatible": true
+        }
+      ]
+    },
+    {
+      "case_id": "CASE_035",
+      "target_programme": "Accounting",
+      "target_faculty": "College of Management and Social Sciences",
+      "target_macro_discipline": "social_mgmt",
+      "benchmark_group": "UTME_SUBJECT_MISMATCH",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_036",
+      "target_programme": "Nursing Science (B.N.Sc)",
+      "target_faculty": "Faculty of Basic Medical Sciences",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "UTME_SUBJECT_MISMATCH",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_037",
+      "target_programme": "Computer Science",
+      "target_faculty": "Faculty of Science",
+      "target_macro_discipline": "science_tech",
+      "benchmark_group": "OLEVEL_DEFICIENCY_COMPULSORY",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_038",
+      "target_programme": "Medicine and Surgery (MBBS)",
+      "target_faculty": "College of Medicine",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "OLEVEL_DEFICIENCY_COMPULSORY",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_039",
+      "target_programme": "Mechanical Engineering",
+      "target_faculty": "Faculty of Engineering",
+      "target_macro_discipline": "science_tech",
+      "benchmark_group": "OLEVEL_DEFICIENCY_COMPULSORY",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_040",
+      "target_programme": "Accounting",
+      "target_faculty": "College of Management and Social Sciences",
+      "target_macro_discipline": "social_mgmt",
+      "benchmark_group": "OLEVEL_DEFICIENCY_COMPULSORY",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_041",
+      "target_programme": "Nursing Science (B.N.Sc)",
+      "target_faculty": "Faculty of Basic Medical Sciences",
+      "target_macro_discipline": "medical_health",
+      "benchmark_group": "OLEVEL_DEFICIENCY_COMPULSORY",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_042",
+      "target_programme": "Computer Science",
+      "target_faculty": "Faculty of Science",
+      "target_macro_discipline": "science_tech",
+      "benchmark_group": "OLEVEL_DEFICIENCY_TOTAL_CREDITS",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_043",
+      "target_programme": "Mechanical Engineering",
+      "target_faculty": "Faculty of Engineering",
+      "target_macro_discipline": "science_tech",
+      "benchmark_group": "OLEVEL_DEFICIENCY_TOTAL_CREDITS",
+      "recommendations_count": 0,
+      "recommendations": []
+    },
+    {
+      "case_id": "CASE_044",
+      "target_programme": "Accounting",
+      "target_faculty": "College of Management and Social Sciences",
+      "target_macro_discipline": "social_mgmt",
+      "benchmark_group": "OLEVEL_DEFICIENCY_TOTAL_CREDITS",
+      "recommendations_count": 0,
+      "recommendations": []
+    }
+  ]
+}

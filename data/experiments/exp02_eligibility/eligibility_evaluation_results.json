@@ -1,0 +1,1064 @@
+{
+  "experiment_id": "EXP02_ELIGIBILITY_ACCURACY",
+  "timestamp": "2026-11-07 05:19:53 UTC",
+  "environment": {
+    "python_version": "3.10.8",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "processor": "arm"
+  },
+  "benchmark_metadata": {
+    "dataset_id": "EXP02_CANDIDATE_BENCHMARK_50",
+    "version": "1.0.0-reconciled",
+    "created_date": "2026-11-07",
+    "description": "Authoritative 50-case candidate admission benchmark across 5 institutions and 5 disciplines, with ground-truth Kleene tri-state verdicts and constraint failure expectations calculated independently of DSS software.",
+    "total_cases": 50,
+    "verdict_distribution": {
+      "ELIGIBLE": 21,
+      "INELIGIBLE": 23,
+      "INDETERMINATE": 6
+    }
+  },
+  "metrics_summary": {
+    "total_cases": 50,
+    "correct_predictions": 50,
+    "overall_accuracy_pct": 100.0,
+    "compliance_error_rate_pct": 0.0,
+    "confusion_matrix": {
+      "ELIGIBLE": {
+        "ELIGIBLE": 21,
+        "INELIGIBLE": 0,
+        "INDETERMINATE": 0
+      },
+      "INELIGIBLE": {
+        "ELIGIBLE": 0,
+        "INELIGIBLE": 23,
+        "INDETERMINATE": 0
+      },
+      "INDETERMINATE": {
+        "ELIGIBLE": 0,
+        "INELIGIBLE": 0,
+        "INDETERMINATE": 6
+      }
+    },
+    "per_class_metrics": {
+      "ELIGIBLE": {
+        "support": 21,
+        "true_positives": 21,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "INELIGIBLE": {
+        "support": 23,
+        "true_positives": 23,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "INDETERMINATE": {
+        "support": 6,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      }
+    },
+    "aggregate_metrics": {
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0
+    }
+  },
+  "failure_analysis": {
+    "total_failures": 0,
+    "failures_list": []
+  },
+  "case_predictions": [
+    {
+      "case_id": "CASE_001",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.067
+    },
+    {
+      "case_id": "CASE_002",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.039
+    },
+    {
+      "case_id": "CASE_003",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "ABU",
+      "programme_name": "Mechanical Engineering",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.032
+    },
+    {
+      "case_id": "CASE_004",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "OAU",
+      "programme_name": "Nursing Science (B.N.Sc)",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.031
+    },
+    {
+      "case_id": "CASE_005",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "CU",
+      "programme_name": "Accounting",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.034
+    },
+    {
+      "case_id": "CASE_006",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.03
+    },
+    {
+      "case_id": "CASE_007",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_008",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "ABU",
+      "programme_name": "Mechanical Engineering",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_009",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "OAU",
+      "programme_name": "Nursing Science (B.N.Sc)",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.03
+    },
+    {
+      "case_id": "CASE_010",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "CU",
+      "programme_name": "Accounting",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.029
+    },
+    {
+      "case_id": "CASE_011",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_012",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.035
+    },
+    {
+      "case_id": "CASE_013",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "ABU",
+      "programme_name": "Mechanical Engineering",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.027
+    },
+    {
+      "case_id": "CASE_014",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "OAU",
+      "programme_name": "Nursing Science (B.N.Sc)",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.034
+    },
+    {
+      "case_id": "CASE_015",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "CU",
+      "programme_name": "Accounting",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.03
+    },
+    {
+      "case_id": "CASE_016",
+      "benchmark_group": "CLEAN_ELIGIBLE",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_017",
+      "benchmark_group": "CUTOFF_BOUNDARY_PASS",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.035
+    },
+    {
+      "case_id": "CASE_018",
+      "benchmark_group": "CUTOFF_BOUNDARY_PASS",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_019",
+      "benchmark_group": "CUTOFF_BOUNDARY_PASS",
+      "institution_code": "ABU",
+      "programme_name": "Mechanical Engineering",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_020",
+      "benchmark_group": "CUTOFF_BOUNDARY_PASS",
+      "institution_code": "OAU",
+      "programme_name": "Nursing Science (B.N.Sc)",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.029
+    },
+    {
+      "case_id": "CASE_021",
+      "benchmark_group": "CUTOFF_BOUNDARY_PASS",
+      "institution_code": "CU",
+      "programme_name": "Accounting",
+      "expected_verdict": "ELIGIBLE",
+      "predicted_verdict": "ELIGIBLE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.029
+    },
+    {
+      "case_id": "CASE_022",
+      "benchmark_group": "CUTOFF_BOUNDARY_FAIL",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "UTME_SCORE"
+      ],
+      "satisfied_rules": [
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.034
+    },
+    {
+      "case_id": "CASE_023",
+      "benchmark_group": "CUTOFF_BOUNDARY_FAIL",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "UTME_SCORE"
+      ],
+      "satisfied_rules": [
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.029
+    },
+    {
+      "case_id": "CASE_024",
+      "benchmark_group": "CUTOFF_BOUNDARY_FAIL",
+      "institution_code": "ABU",
+      "programme_name": "Mechanical Engineering",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "UTME_SCORE"
+      ],
+      "satisfied_rules": [
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_025",
+      "benchmark_group": "CUTOFF_BOUNDARY_FAIL",
+      "institution_code": "OAU",
+      "programme_name": "Nursing Science (B.N.Sc)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "UTME_SCORE"
+      ],
+      "satisfied_rules": [
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.031
+    },
+    {
+      "case_id": "CASE_026",
+      "benchmark_group": "CUTOFF_BOUNDARY_FAIL",
+      "institution_code": "CU",
+      "programme_name": "Accounting",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "UTME_SCORE"
+      ],
+      "satisfied_rules": [
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.029
+    },
+    {
+      "case_id": "CASE_027",
+      "benchmark_group": "SITTING_LIMIT_VIOLATION",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_028",
+      "benchmark_group": "SITTING_LIMIT_VIOLATION",
+      "institution_code": "OAU",
+      "programme_name": "Nursing Science (B.N.Sc)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_029",
+      "benchmark_group": "SITTING_LIMIT_VIOLATION",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_030",
+      "benchmark_group": "SITTING_LIMIT_VIOLATION",
+      "institution_code": "OAU",
+      "programme_name": "Nursing Science (B.N.Sc)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_031",
+      "benchmark_group": "SITTING_LIMIT_VIOLATION",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.027
+    },
+    {
+      "case_id": "CASE_032",
+      "benchmark_group": "UTME_SUBJECT_MISMATCH",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "UTME_SUBJECTS"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.029
+    },
+    {
+      "case_id": "CASE_033",
+      "benchmark_group": "UTME_SUBJECT_MISMATCH",
+      "institution_code": "ABU",
+      "programme_name": "Mechanical Engineering",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "UTME_SUBJECTS"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.03
+    },
+    {
+      "case_id": "CASE_034",
+      "benchmark_group": "UTME_SUBJECT_MISMATCH",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "UTME_SUBJECTS"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.029
+    },
+    {
+      "case_id": "CASE_035",
+      "benchmark_group": "UTME_SUBJECT_MISMATCH",
+      "institution_code": "CU",
+      "programme_name": "Accounting",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "UTME_SUBJECTS"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.118
+    },
+    {
+      "case_id": "CASE_036",
+      "benchmark_group": "UTME_SUBJECT_MISMATCH",
+      "institution_code": "OAU",
+      "programme_name": "Nursing Science (B.N.Sc)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "UTME_SUBJECTS"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.057
+    },
+    {
+      "case_id": "CASE_037",
+      "benchmark_group": "OLEVEL_DEFICIENCY_COMPULSORY",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.035
+    },
+    {
+      "case_id": "CASE_038",
+      "benchmark_group": "OLEVEL_DEFICIENCY_COMPULSORY",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.04
+    },
+    {
+      "case_id": "CASE_039",
+      "benchmark_group": "OLEVEL_DEFICIENCY_COMPULSORY",
+      "institution_code": "ABU",
+      "programme_name": "Mechanical Engineering",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.032
+    },
+    {
+      "case_id": "CASE_040",
+      "benchmark_group": "OLEVEL_DEFICIENCY_COMPULSORY",
+      "institution_code": "CU",
+      "programme_name": "Accounting",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.029
+    },
+    {
+      "case_id": "CASE_041",
+      "benchmark_group": "OLEVEL_DEFICIENCY_COMPULSORY",
+      "institution_code": "OAU",
+      "programme_name": "Nursing Science (B.N.Sc)",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.029
+    },
+    {
+      "case_id": "CASE_042",
+      "benchmark_group": "OLEVEL_DEFICIENCY_TOTAL_CREDITS",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.027
+    },
+    {
+      "case_id": "CASE_043",
+      "benchmark_group": "OLEVEL_DEFICIENCY_TOTAL_CREDITS",
+      "institution_code": "ABU",
+      "programme_name": "Mechanical Engineering",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.029
+    },
+    {
+      "case_id": "CASE_044",
+      "benchmark_group": "OLEVEL_DEFICIENCY_TOTAL_CREDITS",
+      "institution_code": "CU",
+      "programme_name": "Accounting",
+      "expected_verdict": "INELIGIBLE",
+      "predicted_verdict": "INELIGIBLE",
+      "match": true,
+      "violated_rules": [
+        "OLEVEL_COMPULSORY"
+      ],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.034
+    },
+    {
+      "case_id": "CASE_045",
+      "benchmark_group": "INDETERMINATE_AWAITING_UTME",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science",
+      "expected_verdict": "INDETERMINATE",
+      "predicted_verdict": "INDETERMINATE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [
+        "UTME_SCORE"
+      ],
+      "citations_valid": true,
+      "execution_time_ms": 0.032
+    },
+    {
+      "case_id": "CASE_046",
+      "benchmark_group": "INDETERMINATE_AWAITING_UTME",
+      "institution_code": "UI",
+      "programme_name": "Medicine and Surgery (MBBS)",
+      "expected_verdict": "INDETERMINATE",
+      "predicted_verdict": "INDETERMINATE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [
+        "UTME_SCORE"
+      ],
+      "citations_valid": true,
+      "execution_time_ms": 0.03
+    },
+    {
+      "case_id": "CASE_047",
+      "benchmark_group": "INDETERMINATE_INCOMPLETE_OLEVEL",
+      "institution_code": "OAU",
+      "programme_name": "Nursing Science (B.N.Sc)",
+      "expected_verdict": "INDETERMINATE",
+      "predicted_verdict": "INDETERMINATE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [
+        "OLEVEL_COMPULSORY"
+      ],
+      "citations_valid": true,
+      "execution_time_ms": 0.024
+    },
+    {
+      "case_id": "CASE_048",
+      "benchmark_group": "INDETERMINATE_INCOMPLETE_OLEVEL",
+      "institution_code": "CU",
+      "programme_name": "Accounting",
+      "expected_verdict": "INDETERMINATE",
+      "predicted_verdict": "INDETERMINATE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [
+        "UTME_SUBJECTS"
+      ],
+      "citations_valid": true,
+      "execution_time_ms": 0.025
+    },
+    {
+      "case_id": "CASE_049",
+      "benchmark_group": "UNVERIFIED_POLICY_COVERAGE",
+      "institution_code": "UNILAG",
+      "programme_name": "Computer Science (Provisional Rules)",
+      "expected_verdict": "INDETERMINATE",
+      "predicted_verdict": "INDETERMINATE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [],
+      "citations_valid": true,
+      "execution_time_ms": 0.028
+    },
+    {
+      "case_id": "CASE_050",
+      "benchmark_group": "UNVERIFIED_POLICY_COVERAGE",
+      "institution_code": "ABU",
+      "programme_name": "Mechanical Engineering (Unsupported Rule Included)",
+      "expected_verdict": "INDETERMINATE",
+      "predicted_verdict": "INDETERMINATE",
+      "match": true,
+      "violated_rules": [],
+      "satisfied_rules": [
+        "UTME_SCORE",
+        "UTME_SUBJECTS",
+        "OLEVEL_COMPULSORY",
+        "OLEVEL_SITTINGS"
+      ],
+      "indeterminate_rules": [
+        "SPECIAL_WAIVER"
+      ],
+      "citations_valid": true,
+      "execution_time_ms": 0.031
+    }
+  ]
+}

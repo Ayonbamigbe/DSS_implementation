@@ -1,0 +1,57 @@
+{
+  "experiment_id": "EXP04_COMPUTATIONAL_LATENCY_EVALUATION",
+  "timestamp": "2026-11-07 05:23:02 UTC",
+  "protocol": {
+    "repetitions_per_benchmark": 1000,
+    "warmup_runs": 50,
+    "timer": "time.perf_counter_ns",
+    "database": "sqlite:///:memory: (isolated test pool)"
+  },
+  "system_configuration": {
+    "os": "Darwin",
+    "os_release": "27.2.0",
+    "os_version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:48:06 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8142",
+    "architecture": "arm64",
+    "processor": "arm",
+    "python_version": "3.10.8",
+    "cpu_count": 10
+  },
+  "results": {
+    "tier1_constraint_engine": {
+      "sample_size": 1000,
+      "mean_ms": 0.0267,
+      "median_ms": 0.0264,
+      "p90_ms": 0.0274,
+      "p95_ms": 0.0309,
+      "p99_ms": 0.0373,
+      "min_ms": 0.0244,
+      "max_ms": 0.0765,
+      "std_dev_ms": 0.0035,
+      "error_rate_pct": 0.0
+    },
+    "tier2_multi_criteria_recommender": {
+      "sample_size": 1000,
+      "mean_ms": 0.0587,
+      "median_ms": 0.0579,
+      "p90_ms": 0.061,
+      "p95_ms": 0.0652,
+      "p99_ms": 0.0744,
+      "min_ms": 0.0552,
+      "max_ms": 0.1138,
+      "std_dev_ms": 0.0041,
+      "error_rate_pct": 0.0
+    },
+    "tier3_full_http_endpoint": {
+      "sample_size": 1000,
+      "mean_ms": 12.3882,
+      "median_ms": 12.2335,
+      "p90_ms": 12.7207,
+      "p95_ms": 13.6271,
+      "p99_ms": 16.7547,
+      "min_ms": 11.2702,
+      "max_ms": 28.5,
+      "std_dev_ms": 1.2349,
+      "error_rate_pct": 0.0
+    }
+  }
+}

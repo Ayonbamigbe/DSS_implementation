@@ -217,8 +217,12 @@ class ConstraintReasoningEngine:
                 alt_traces = cls.evaluate_programme_rules(candidate, alt.get("rules", []))
                 alt_violated = [t for t in alt_traces if t.status == RuleEvaluationStatus.VIOLATED]
                 alt_indeterminate = [t for t in alt_traces if t.status == RuleEvaluationStatus.INDETERMINATE]
+                alt_all_verified = len(alt_traces) > 0 and all(
+                    getattr(t, "verification_status", "PROVISIONAL") == "VERIFIED"
+                    for t in alt_traces
+                )
 
-                if len(alt_violated) == 0 and len(alt_indeterminate) == 0:
+                if len(alt_violated) == 0 and len(alt_indeterminate) == 0 and alt_all_verified:
                     alt_data = dict(alt)
                     alt_data["satisfied_summary"] = [
                         t.trace_message for t in alt_traces if t.status == RuleEvaluationStatus.SATISFIED

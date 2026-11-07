@@ -1,0 +1,516 @@
+{
+  "experiment_id": "DECISION_CONSISTENCY_EVALUATION",
+  "timestamp": "2026-11-07 05:19:53 UTC",
+  "total_cases_evaluated": 50,
+  "repetitions_per_case": 20,
+  "total_engine_evaluations": 1000,
+  "consistency_metrics": {
+    "verdict_consistency_pct": 100.0,
+    "explanation_consistency_pct": 100.0,
+    "trace_consistency_pct": 100.0,
+    "decision_variance": 0.0,
+    "determinism_guarantee": "VERIFIED_100_PERCENT_DETERMINISTIC"
+  },
+  "case_consistency_details": [
+    {
+      "case_id": "CASE_001",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_002",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_003",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_004",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_005",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_006",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_007",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_008",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_009",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_010",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_011",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_012",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_013",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_014",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_015",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_016",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_017",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_018",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_019",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_020",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_021",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "ELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_022",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_023",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_024",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_025",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_026",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_027",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_028",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_029",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_030",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_031",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_032",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_033",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_034",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_035",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_036",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_037",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_038",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_039",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_040",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_041",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_042",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_043",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_044",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INELIGIBLE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_045",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INDETERMINATE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_046",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INDETERMINATE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_047",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INDETERMINATE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_048",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INDETERMINATE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_049",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INDETERMINATE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    },
+    {
+      "case_id": "CASE_050",
+      "repetitions": 20,
+      "verdict_consistent": true,
+      "unique_verdicts": [
+        "INDETERMINATE"
+      ],
+      "explanation_consistent": true,
+      "trace_consistent": true
+    }
+  ]
+}
