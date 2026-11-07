@@ -7,7 +7,7 @@
     "annotation_status": "RESEARCHER_SOURCE_CORROBORATED_PENDING_EXTERNAL_EXPERT_REVIEW",
     "total_passages": 50,
     "total_entities": 580,
-    "total_rules": 147,
+    "total_rules": 156,
     "description": "Source-corrected 50-passage Nigerian admission policy corpus with official source URLs, exact page/section citations, corrected numerical thresholds, and explicit rule-level classifications."
   },
   "annotations": [
@@ -22,7 +22,7 @@
       "primary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "secondary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "source_section_or_page": "UI College of Medicine; Medicine and Surgery",
-      "original_draft_passage_text": "Candidates must possess five (5) O-Level credit passes in English Language, Mathematics, Biology, Chemistry, and Physics at not more than one (1) sitting in WAEC/NECO. Minimum UTME score is 280. UTME Subjects: English Language, Biology, Chemistry, and Physics.",
+      "original_unmodified_passage_text": "Candidates must possess five (5) O-Level credit passes in English Language, Mathematics, Biology, Chemistry, and Physics at not more than one (1) sitting in WAEC/NECO. Minimum UTME score is 280. UTME Subjects: English Language, Biology, Chemistry, and Physics.",
       "passage_text": "Candidates must possess five (5) O-Level credit passes in English Language, Mathematics, Biology, Chemistry, and Physics at not more than one (1) sitting in WAEC/NECO. Minimum UTME score is 280. UTME Subjects: English Language, Biology, Chemistry, and Physics.",
       "entities": [
         {
@@ -210,7 +210,7 @@
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.7 / PDF index P6; Medicine & Surgery",
-      "original_draft_passage_text": "Five credits at one sitting in English Language, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Physics, Chemistry, and Biology. Institutional screening threshold: 250.",
+      "original_unmodified_passage_text": "Five credits at one sitting in English Language, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Physics, Chemistry, and Biology. Institutional screening threshold: 250.",
       "passage_text": "Five credits at one sitting in English Language, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Physics, Chemistry, and Biology. Institutional screening threshold: 250.",
       "entities": [
         {
@@ -373,7 +373,7 @@
       "primary_official_source_url": "https://oauife.edu.ng/wp-content/uploads/2023/05/OAU-ILE-IFE-Admission-Requiremants-into-Part-1-and-DE-for-Faculties-1.pdf",
       "secondary_official_source_url": "https://oauife.edu.ng/oau-2025-admission-screening-exercise-for-utme-and-direct-entry-candidates/",
       "source_section_or_page": "OAU PDF printed p.3 / PDF index P2; Nursing",
-      "original_draft_passage_text": "Candidates must score at least 240 in UTME. O'Level requirements: 5 credits at a single sitting in English, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Biology, Chemistry, Physics.",
+      "original_unmodified_passage_text": "Candidates must score at least 240 in UTME. O'Level requirements: 5 credits at a single sitting in English, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Biology, Chemistry, Physics.",
       "passage_text": "Candidates must score at least 240 in UTME. O'Level requirements: 5 credits at a single sitting in English, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Biology, Chemistry, Physics.",
       "entities": [
         {
@@ -548,7 +548,7 @@
       "primary_official_source_url": "https://portal.abu.edu.ng/requirement/new_abu_admissions_requirements.pdf",
       "secondary_official_source_url": "https://abu.edu.ng/wp-content/uploads/2026/06/ABU-Student-Handbook-for-the-2025-2026-Session.pdf",
       "source_section_or_page": "ABU Registrar; Pharmacy",
-      "original_draft_passage_text": "Minimum UTME score of 230. Candidates must have five credit passes in Mathematics, English Language, Physics, Chemistry and Biology at not more than two sittings.",
+      "original_unmodified_passage_text": "Minimum UTME score of 230. Candidates must have five credit passes in Mathematics, English Language, Physics, Chemistry and Biology at not more than two sittings.",
       "passage_text": "Minimum UTME score of 230. Candidates must have five credit passes in Mathematics, English Language, Physics, Chemistry and Biology at not more than two sittings.",
       "entities": [
         {
@@ -669,7 +669,7 @@
       "primary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "secondary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "source_section_or_page": "UI College of Medicine; Dentistry",
-      "original_draft_passage_text": "Five O-Level credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting. UTME score >= 270. UTME: English, Biology, Chemistry, Physics.",
+      "original_unmodified_passage_text": "Five O-Level credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting. UTME score >= 270. UTME: English, Biology, Chemistry, Physics.",
       "passage_text": "Five O-Level credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting. UTME score >= 270. UTME: English, Biology, Chemistry, Physics.",
       "entities": [
         {
@@ -844,7 +844,7 @@
       "primary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "secondary_official_source_url": "https://www.jamb.gov.ng/Bulletin/2025/JAMBulletin_14-07-2025.pdf",
       "source_section_or_page": "JAMB national benchmark p.13 (2025)",
-      "original_draft_passage_text": "UTME Subjects: English Language, Biology, Chemistry, and Physics. Five SSCE credit passes in English Language, Mathematics, Physics, Chemistry and Biology in not more than two sittings. National minimum cut-off is 160.",
+      "original_unmodified_passage_text": "UTME Subjects: English Language, Biology, Chemistry, and Physics. Five SSCE credit passes in English Language, Mathematics, Physics, Chemistry and Biology in not more than two sittings. National minimum cut-off is 160.",
       "passage_text": "UTME Subjects: English Language, Biology, Chemistry, and Physics. Five SSCE credit passes in English Language, Mathematics, Physics, Chemistry and Biology in not more than two sittings. National minimum cut-off is 160.",
       "entities": [
         {
@@ -1013,7 +1013,7 @@
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.7 / PDF index P6; Physiotherapy",
-      "original_draft_passage_text": "Candidates must obtain five credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting only. Minimum score in UTME is 230.",
+      "original_unmodified_passage_text": "Candidates must obtain five credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting only. Minimum score in UTME is 230.",
       "passage_text": "Candidates must obtain five credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting only. Minimum score in UTME is 230.",
       "entities": [
         {
@@ -1134,7 +1134,7 @@
       "primary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "secondary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "source_section_or_page": "UI College of Medicine; Medical Laboratory Science",
-      "original_draft_passage_text": "UTME cut-off is 240. O'Level: 5 credits in English, Maths, Physics, Chemistry and Biology at one sitting. Special remark: UI does not accept combined sittings for Medical Laboratory Science.",
+      "original_unmodified_passage_text": "UTME cut-off is 240. O'Level: 5 credits in English, Maths, Physics, Chemistry and Biology at one sitting. Special remark: UI does not accept combined sittings for Medical Laboratory Science.",
       "passage_text": "UTME cut-off is 240. O'Level: 5 credits in English, Maths, Physics, Chemistry and Biology at one sitting. Special remark: UI does not accept combined sittings for Medical Laboratory Science.",
       "entities": [
         {
@@ -1224,11 +1224,8 @@
           "target_value": {
             "min_score": 240
           },
-          "description": "Cut-off 240",
-          "evidence_status": "NO_DIRECT_SUPPORT_FOR_EXACT_CLAIM",
-          "official_source_citation": "UI 2025/26 Post-UTME screening notice",
-          "official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
-          "printed_source_section": "UI College of Medicine; Medical Laboratory Science"
+          "description": "UI BMLS raw UTME cut-off (unproven claim)",
+          "evidence_status": "NO_DIRECT_SUPPORT_FOR_EXACT_CLAIM"
         },
         {
           "rule_type": "OLEVEL_COMPULSORY",
@@ -1238,16 +1235,15 @@
             "compulsory_subjects": [
               "English Language",
               "Mathematics",
-              "Physics",
+              "Biology",
               "Chemistry",
-              "Biology"
-            ]
+              "Physics"
+            ],
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "5 compulsory credits",
-          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025",
-          "official_source_citation": "UI 2025/26 Post-UTME screening notice",
-          "official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
-          "printed_source_section": "UI College of Medicine; Medical Laboratory Science"
+          "description": "Five core science credits for BMLS",
+          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025"
         },
         {
           "rule_type": "OLEVEL_SITTINGS",
@@ -1256,25 +1252,8 @@
           "target_value": {
             "max_sittings": 1
           },
-          "description": "Single sitting",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UI 2025/26 Post-UTME screening notice",
-          "official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
-          "printed_source_section": "UI College of Medicine; Medical Laboratory Science"
-        },
-        {
-          "rule_type": "SPECIAL_WAIVER",
-          "criterion": "INSTITUTIONAL_CONCESSION",
-          "operator": "EQUALS",
-          "target_value": {
-            "waiver_type": "NO_COMBINED_SITTINGS",
-            "detail": "UI does not accept combined sittings"
-          },
-          "description": "Special remark on sittings",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UI 2025/26 Post-UTME screening notice",
-          "official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
-          "printed_source_section": "UI College of Medicine; Medical Laboratory Science"
+          "description": "UI College of Medicine single-sitting statutory restriction",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         }
       ],
       "evidence_status_overall": "ONLY_PARTIALLY_SUPPORTED",
@@ -1293,7 +1272,7 @@
       "primary_official_source_url": "https://medicine.uniben.edu/entry-requirements/",
       "secondary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "source_section_or_page": "UNIBEN School of Medicine; Entry Requirements",
-      "original_draft_passage_text": "Minimum UTME cut-off is 260. Single sitting requirement of five credit passes in English Language, Mathematics, Physics, Chemistry, Biology.",
+      "original_unmodified_passage_text": "Minimum UTME cut-off is 260. Single sitting requirement of five credit passes in English Language, Mathematics, Physics, Chemistry, Biology.",
       "passage_text": "Minimum UTME cut-off is 260. Single sitting requirement of five credit passes in English Language, Mathematics, Physics, Chemistry, Biology.",
       "entities": [
         {
@@ -1414,7 +1393,7 @@
       "primary_official_source_url": "https://mybuk2.buk.edu.ng/bukat2025/eligibility.php",
       "secondary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "source_section_or_page": "BUKAT 2025 Faculty of Allied Health Sciences; Radiography row 5",
-      "original_draft_passage_text": "Cut-off mark of 220 in UTME. Five credits in English Language, Mathematics, Physics, Chemistry, Biology at not more than two sittings. UTME: English, Physics, Chemistry, Biology.",
+      "original_unmodified_passage_text": "Cut-off mark of 220 in UTME. Five credits in English Language, Mathematics, Physics, Chemistry, Biology at not more than two sittings. UTME: English, Physics, Chemistry, Biology.",
       "passage_text": "Cut-off mark of 190 in UTME. Five credits in English Language, Mathematics, Physics, Chemistry, Biology at not more than two sittings. UTME: English, Physics, Chemistry, Biology.",
       "entities": [
         {
@@ -1583,7 +1562,7 @@
       "primary_official_source_url": "https://portal.abu.edu.ng/requirement/new_abu_admissions_requirements.pdf",
       "secondary_official_source_url": "https://abu.edu.ng/wp-content/uploads/2026/06/ABU-Student-Handbook-for-the-2025-2026-Session.pdf",
       "source_section_or_page": "ABU Registrar; Engineering / Mechanical Engineering",
-      "original_draft_passage_text": "Candidates must score a minimum of 220 in UTME. Five credit passes in English Language, Mathematics, Physics, Chemistry and any other science subject in not more than two sittings. Special Consideration: ABU accepts Further Mathematics or Technical Drawing in place of Chemistry.",
+      "original_unmodified_passage_text": "Candidates must score a minimum of 220 in UTME. Five credit passes in English Language, Mathematics, Physics, Chemistry and any other science subject in not more than two sittings. Special Consideration: ABU accepts Further Mathematics or Technical Drawing in place of Chemistry.",
       "passage_text": "Candidates must score a minimum of 220 in UTME. Five credit passes in English Language, Mathematics, Physics, Chemistry and any other science subject in not more than two sittings. Special Consideration: ABU accepts Further Mathematics or Technical Drawing in place of Chemistry.",
       "entities": [
         {
@@ -1739,7 +1718,7 @@
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF Engineering printed p.16; Electrical/Electronic Engineering",
-      "original_draft_passage_text": "UTME subjects required: English Language, Mathematics, Physics, and Chemistry. Minimum departmental cut-off score is 240. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry at not more than two sittings.",
+      "original_unmodified_passage_text": "UTME subjects required: English Language, Mathematics, Physics, and Chemistry. Minimum departmental cut-off score is 240. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry at not more than two sittings.",
       "passage_text": "UTME subjects required: English Language, Mathematics, Physics, and Chemistry. Minimum departmental cut-off score is 240. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry at not more than two sittings.",
       "entities": [
         {
@@ -1908,7 +1887,7 @@
       "primary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "secondary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "source_section_or_page": "UI Technology; Mechanical Engineering (as Agric & Environmental Eng)",
-      "original_draft_passage_text": "Minimum UTME cut-off is 240. 5 credits in English Language, Mathematics, Physics, Chemistry and Further Mathematics at not more than two sittings. UTME combination: English, Mathematics, Physics, Chemistry.",
+      "original_unmodified_passage_text": "Minimum UTME cut-off is 240. 5 credits in English Language, Mathematics, Physics, Chemistry and Further Mathematics at not more than two sittings. UTME combination: English, Mathematics, Physics, Chemistry.",
       "passage_text": "Minimum UTME cut-off is 240. 5 credits in English Language, Mathematics, Physics, Chemistry and Further Mathematics at not more than two sittings. UTME combination: English, Mathematics, Physics, Chemistry.",
       "entities": [
         {
@@ -2077,7 +2056,7 @@
       "primary_official_source_url": "https://futa.edu.ng/",
       "secondary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "source_section_or_page": "No specific FUTA Civil Engineering 2025/26 section located",
-      "original_draft_passage_text": "UTME score of 200 and above. UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English, Maths, Physics, Chemistry, and any other science subject in not more than 2 sittings.",
+      "original_unmodified_passage_text": "UTME score of 200 and above. UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English, Maths, Physics, Chemistry, and any other science subject in not more than 2 sittings.",
       "passage_text": "UTME score of 200 and above. UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English, Maths, Physics, Chemistry, and any other science subject in not more than 2 sittings.",
       "entities": [
         {
@@ -2239,7 +2218,7 @@
       "primary_official_source_url": "https://portal.abu.edu.ng/requirement/new_abu_admissions_requirements.pdf",
       "secondary_official_source_url": "https://abu.edu.ng/wp-content/uploads/2026/06/ABU-Student-Handbook-for-the-2025-2026-Session.pdf",
       "source_section_or_page": "ABU Registrar; Engineering / Chemical Engineering",
-      "original_draft_passage_text": "UTME Cut-off mark: 220. Five O'level credit passes in English Language, Mathematics, Physics, Chemistry and Biology or Further Mathematics. Not more than two sittings.",
+      "original_unmodified_passage_text": "UTME Cut-off mark: 220. Five O'level credit passes in English Language, Mathematics, Physics, Chemistry and Biology or Further Mathematics. Not more than two sittings.",
       "passage_text": "UTME Cut-off mark: 220. Five O'level credit passes in English Language, Mathematics, Physics, Chemistry and Biology or Further Mathematics. Not more than two sittings.",
       "entities": [
         {
@@ -2388,7 +2367,7 @@
       "primary_official_source_url": "https://engineering.unn.edu.ng/electronic-engineering-admission-requirements/",
       "secondary_official_source_url": "https://engineering.unn.edu.ng/faculty/admission-requirement/",
       "source_section_or_page": "UNN Electronic Engineering; admission requirements",
-      "original_draft_passage_text": "Minimum UTME score of 220. UTME: English Language, Mathematics, Physics, Chemistry. Five credits in WAEC/NECO at not more than two sittings.",
+      "original_unmodified_passage_text": "Minimum UTME score of 220. UTME: English Language, Mathematics, Physics, Chemistry. Five credits in WAEC/NECO at not more than two sittings.",
       "passage_text": "Minimum UTME score of 220. UTME: English Language, Mathematics, Physics, Chemistry. Five credits in WAEC/NECO at not more than two sittings.",
       "entities": [
         {
@@ -2520,7 +2499,7 @@
       "primary_official_source_url": "https://pet.covenantuniversity.edu.ng/index.php/study/program",
       "secondary_official_source_url": "https://admissions.covenantuniversity.edu.ng/",
       "source_section_or_page": "Covenant Petroleum Engineering; admission requirements",
-      "original_draft_passage_text": "Candidate must score at least 200 in UTME. Five credits at not more than two sittings in English Language, Mathematics, Physics, Chemistry and Further Mathematics or Technical Drawing.",
+      "original_unmodified_passage_text": "Candidate must score at least 200 in UTME. Five credits at not more than two sittings in English Language, Mathematics, Physics, Chemistry and Further Mathematics or Technical Drawing.",
       "passage_text": "Candidate must score at least 200 in UTME. Five credits at not more than two sittings in English Language, Mathematics, Physics, Chemistry and Further Mathematics or Technical Drawing.",
       "entities": [
         {
@@ -2646,7 +2625,7 @@
       "primary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "secondary_official_source_url": "https://www.jamb.gov.ng/Bulletin/2025/JAMBulletin_14-07-2025.pdf",
       "source_section_or_page": "JAMB dynamic checker; no dated Agricultural Engineering statement accessible",
-      "original_draft_passage_text": "UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English Language, Mathematics, Physics, Chemistry and Biology/Agricultural Science in not more than 2 sittings.",
+      "original_unmodified_passage_text": "UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English Language, Mathematics, Physics, Chemistry and Biology/Agricultural Science in not more than 2 sittings.",
       "passage_text": "UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English Language, Mathematics, Physics, Chemistry and Biology/Agricultural Science in not more than 2 sittings.",
       "entities": [
         {
@@ -2812,7 +2791,7 @@
       "primary_official_source_url": "https://eportal.futminna.edu.ng/upase_screening/cut_off_new22.html",
       "secondary_official_source_url": "https://futminna.edu.ng/2025-2026-pre-admission-screening-exercise-2025-utme-de/",
       "source_section_or_page": "FUT Minna 2025/26 screening table; Telecommunication Engineering row",
-      "original_draft_passage_text": "Minimum UTME score of 190. Candidates must present five credit passes in not more than 2 sittings including English Language, Mathematics, Physics and Chemistry.",
+      "original_unmodified_passage_text": "Minimum UTME score of 190. Candidates must present five credit passes in not more than 2 sittings including English Language, Mathematics, Physics and Chemistry.",
       "passage_text": "Minimum UTME score of 170. Candidates must present five credit passes in not more than 2 sittings including English Language, Mathematics, Physics and Chemistry.",
       "entities": [
         {
@@ -2926,7 +2905,7 @@
       "primary_official_source_url": "https://oauife.edu.ng/wp-content/uploads/2023/05/OAU-ILE-IFE-Admission-Requiremants-into-Part-1-and-DE-for-Faculties-1.pdf",
       "secondary_official_source_url": "https://oauife.edu.ng/oau-2025-admission-screening-exercise-for-utme-and-direct-entry-candidates/",
       "source_section_or_page": "OAU 2023 PDF printed pp.4-5; Computer Engineering",
-      "original_draft_passage_text": "Departmental cut-off is 250 in UTME. UTME Subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English, Maths, Physics, Chemistry and Further Maths at one or two sittings.",
+      "original_unmodified_passage_text": "Departmental cut-off is 250 in UTME. UTME Subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English, Maths, Physics, Chemistry and Further Maths at one or two sittings.",
       "passage_text": "Departmental cut-off is 250 in UTME. UTME Subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English, Maths, Physics, Chemistry and Further Maths at one or two sittings.",
       "entities": [
         {
@@ -3095,7 +3074,7 @@
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.23 / PDF index P22; Computer Science",
-      "original_draft_passage_text": "UTME Score threshold: 220. UTME Subjects: English Language, Mathematics, Physics and Chemistry. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry in not more than two sittings.",
+      "original_unmodified_passage_text": "UTME Score threshold: 220. UTME Subjects: English Language, Mathematics, Physics and Chemistry. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry in not more than two sittings.",
       "passage_text": "UTME Score threshold: 200. UTME Subjects: English Language, Mathematics, Physics and one of Chemistry or Biology. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry or Biology at one sitting only.",
       "entities": [
         {
@@ -3209,29 +3188,27 @@
           "target_value": {
             "min_score": 200
           },
-          "description": "UNILAG 2025 general screening application threshold",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.23 / PDF index P22; Computer Science"
+          "description": "UNILAG institutional screening application minimum (not final admission cutoff)",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         },
         {
           "rule_type": "UTME_SUBJECTS",
           "criterion": "REQUIRED_SUBJECTS",
           "operator": "EQUALS",
           "target_value": {
-            "required_subjects": [
+            "compulsory": [
               "English Language",
               "Mathematics",
-              "Physics",
-              "Chemistry"
-            ]
+              "Physics"
+            ],
+            "electives": [
+              "Chemistry",
+              "Biology"
+            ],
+            "min_electives": 1
           },
-          "description": "UTME subjects",
-          "evidence_status": "CONTRADICTED_BY_SAME_CYCLE_OFFICIAL_SOURCE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.23 / PDF index P22; Computer Science"
+          "description": "Three compulsory STEM subjects plus Chemistry or Biology",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         },
         {
           "rule_type": "OLEVEL_COMPULSORY",
@@ -3242,15 +3219,18 @@
               "English Language",
               "Mathematics",
               "Further Mathematics",
-              "Physics",
-              "Chemistry"
-            ]
+              "Physics"
+            ],
+            "electives": [
+              "Chemistry",
+              "Biology"
+            ],
+            "min_electives": 1,
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "5 credits",
-          "evidence_status": "CONTRADICTED_BY_SAME_CYCLE_OFFICIAL_SOURCE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.23 / PDF index P22; Computer Science"
+          "description": "Four compulsory STEM credits plus Chemistry or Biology",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         },
         {
           "rule_type": "OLEVEL_SITTINGS",
@@ -3260,16 +3240,13 @@
             "max_sittings": 1
           },
           "description": "UNILAG statutory single-sitting requirement",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.23 / PDF index P22; Computer Science"
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         }
       ],
       "evidence_status_overall": "DRAFT_CONTRADICTS_SOURCE",
       "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 brochure (p.23) requires English, Maths, Physics plus Chemistry OR Biology for UTME, and allows Chemistry OR Biology for O'Level. UNILAG general policy strictly mandates single sitting."
+      "correction_notes": "UNILAG 2025 brochure (p.23) requires English, Maths, Physics plus Chemistry OR Biology for UTME, and allows Chemistry OR Biology for O'Level. UNILAG general policy strictly mandates single sitting. Score 200 is general screening application minimum, not departmental cut-off."
     },
     {
       "example_id": "EX_022",
@@ -3282,7 +3259,7 @@
       "primary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "secondary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "source_section_or_page": "UI Science; Computer Science",
-      "original_draft_passage_text": "Minimum UTME cut-off is 220. 5 credit passes in English Language, Mathematics, Physics, Chemistry and Biology at not more than two sittings. Special note: UI requires Biology as the fifth credit for Computer Science.",
+      "original_unmodified_passage_text": "Minimum UTME cut-off is 220. 5 credit passes in English Language, Mathematics, Physics, Chemistry and Biology at not more than two sittings. Special note: UI requires Biology as the fifth credit for Computer Science.",
       "passage_text": "Minimum UTME cut-off is 220. 5 credit passes in English Language, Mathematics, Physics, Chemistry and Biology at not more than two sittings. Special note: UI requires Biology as the fifth credit for Computer Science.",
       "entities": [
         {
@@ -3441,7 +3418,7 @@
       "primary_official_source_url": "https://storage.covenantuniversity.edu.ng/wp-content/uploads/2026/04/2026-Undergraduate-Prospectus.pdf",
       "secondary_official_source_url": "https://admissions.covenantuniversity.edu.ng/",
       "source_section_or_page": "Covenant 2026 Prospectus; Management Information Systems (wrong cycle)",
-      "original_draft_passage_text": "Cut-off score of 190. Five credits in English Language, Mathematics, Economics, and two other science or social science subjects in not more than 2 sittings.",
+      "original_unmodified_passage_text": "Cut-off score of 190. Five credits in English Language, Mathematics, Economics, and two other science or social science subjects in not more than 2 sittings.",
       "passage_text": "Cut-off score of 190. Five credits in English Language, Mathematics, Economics, and two other science or social science subjects in not more than 2 sittings.",
       "entities": [
         {
@@ -3542,7 +3519,7 @@
       "primary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "secondary_official_source_url": "https://www.jamb.gov.ng/Bulletin/2025/JAMBulletin_14-07-2025.pdf",
       "source_section_or_page": "JAMB 2025 benchmark p.13 and dynamic checker (no Cyber Security 2025 evidence)",
-      "original_draft_passage_text": "UTME: English Language, Mathematics, Physics and one of Biology, Chemistry, Agricultural Science, Economics. 5 credits in English, Maths, Physics and two other subjects in not more than 2 sittings. Minimum score: 180.",
+      "original_unmodified_passage_text": "UTME: English Language, Mathematics, Physics and one of Biology, Chemistry, Agricultural Science, Economics. 5 credits in English, Maths, Physics and two other subjects in not more than 2 sittings. Minimum score: 180.",
       "passage_text": "UTME: English Language, Mathematics, Physics and one of Biology, Chemistry, Agricultural Science, Economics. 5 credits in English, Maths, Physics and two other subjects in not more than 2 sittings. Minimum score: 180.",
       "entities": [
         {
@@ -3708,7 +3685,7 @@
       "primary_official_source_url": "https://portal.abu.edu.ng/requirement/new_abu_admissions_requirements.pdf",
       "secondary_official_source_url": "https://abu.edu.ng/wp-content/uploads/2026/06/ABU-Student-Handbook-for-the-2025-2026-Session.pdf",
       "source_section_or_page": "No ABU Software Engineering-specific 2025/26 entry found",
-      "original_draft_passage_text": "UTME score of 210 or above. UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English Language, Mathematics, Physics, Chemistry and any other science subject in not more than two sittings.",
+      "original_unmodified_passage_text": "UTME score of 210 or above. UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English Language, Mathematics, Physics, Chemistry and any other science subject in not more than two sittings.",
       "passage_text": "UTME score of 210 or above. UTME subjects: English Language, Mathematics, Physics and Chemistry. Five credits in English Language, Mathematics, Physics, Chemistry and any other science subject in not more than two sittings.",
       "entities": [
         {
@@ -3870,7 +3847,7 @@
       "primary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "secondary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "source_section_or_page": "UI Law; Law",
-      "original_draft_passage_text": "Minimum UTME cut-off is 270. UTME Subjects: English Language, Literature in English, Government and Economics. Five O-Level credits in English Language, Literature in English, Mathematics, Government and CRS at not more than two sittings.",
+      "original_unmodified_passage_text": "Minimum UTME cut-off is 270. UTME Subjects: English Language, Literature in English, Government and Economics. Five O-Level credits in English Language, Literature in English, Mathematics, Government and CRS at not more than two sittings.",
       "passage_text": "Minimum UTME cut-off is 270. UTME Subjects: English Language, Literature in English, Government and Economics. Five O-Level credits in English Language, Literature in English, Mathematics, Government and CRS at not more than two sittings.",
       "entities": [
         {
@@ -4045,7 +4022,7 @@
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.18 / PDF index P17; Law",
-      "original_draft_passage_text": "Candidates must score 260 and above in UTME. UTME: English Language, Literature in English and any two Arts or Social Science subjects. Five credits in English Language, Mathematics, Literature in English and two other Arts or Social Science subjects at one sitting only.",
+      "original_unmodified_passage_text": "Candidates must score 260 and above in UTME. UTME: English Language, Literature in English and any two Arts or Social Science subjects. Five credits in English Language, Mathematics, Literature in English and two other Arts or Social Science subjects at one sitting only.",
       "passage_text": "Candidates must score 200 and above in UTME. UTME: English Language and any three Arts or Social Science subjects. Five credits in English Language, Mathematics, Literature in English and two other Arts or Social Science subjects at one sitting only.",
       "entities": [
         {
@@ -4111,27 +4088,29 @@
           "target_value": {
             "min_score": 200
           },
-          "description": "UNILAG 2025 general screening application threshold",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.18 / PDF index P17; Law"
+          "description": "UNILAG institutional screening application minimum",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         },
         {
           "rule_type": "UTME_SUBJECTS",
           "criterion": "REQUIRED_SUBJECTS",
-          "operator": "SUBSET_OF",
+          "operator": "EQUALS",
           "target_value": {
-            "required_subjects": [
-              "English Language",
-              "Literature in English"
-            ]
+            "compulsory": [
+              "English Language"
+            ],
+            "electives": [
+              "Literature in English",
+              "Government",
+              "History",
+              "Economics",
+              "CRS",
+              "IRS"
+            ],
+            "min_electives": 3
           },
-          "description": "Mandatory UTME subjects",
-          "evidence_status": "CONTRADICTED_BY_SAME_CYCLE_OFFICIAL_SOURCE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.18 / PDF index P17; Law"
+          "description": "English Language plus any three approved Arts or Social Science subjects",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         },
         {
           "rule_type": "OLEVEL_COMPULSORY",
@@ -4142,13 +4121,21 @@
               "English Language",
               "Mathematics",
               "Literature in English"
-            ]
+            ],
+            "electives": [
+              "Government",
+              "History",
+              "Economics",
+              "CRS",
+              "IRS",
+              "Commerce"
+            ],
+            "min_electives": 2,
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "Core credits",
-          "evidence_status": "PARTIAL_SUPPORT_OR_STRUCTURED_RULE_INCOMPLETE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.18 / PDF index P17; Law"
+          "description": "Three core credits plus two Arts or Social Science electives",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         },
         {
           "rule_type": "OLEVEL_SITTINGS",
@@ -4158,16 +4145,13 @@
             "max_sittings": 1
           },
           "description": "UNILAG statutory single-sitting requirement",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.18 / PDF index P17; Law"
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         }
       ],
       "evidence_status_overall": "DRAFT_CONTRADICTS_SOURCE",
       "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 brochure (p.18) requires English and any three Arts/Social Science subjects for UTME. Literature is not compulsory in UTME. Single sitting confirmed by 2025 notice."
+      "correction_notes": "UNILAG 2025 brochure (p.18) requires English and any three Arts/Social Science subjects for UTME. Literature is not compulsory in UTME. Single sitting confirmed by 2025 notice. Score 200 is general screening application threshold."
     },
     {
       "example_id": "EX_028",
@@ -4180,7 +4164,7 @@
       "primary_official_source_url": "https://oauife.edu.ng/wp-content/uploads/2023/05/OAU-ILE-IFE-Admission-Requiremants-into-Part-1-and-DE-for-Faculties-1.pdf",
       "secondary_official_source_url": "https://oauife.edu.ng/oau-2025-admission-screening-exercise-for-utme-and-direct-entry-candidates/",
       "source_section_or_page": "OAU 2023 PDF printed p.17 / PDF index P16; Law",
-      "original_draft_passage_text": "Cut-off score: 270. UTME: English Language, Literature in English, Government and one Arts/Social Science subject. 5 credits in English Language, Literature in English, Mathematics, Government and any other subject in not more than 2 sittings.",
+      "original_unmodified_passage_text": "Cut-off score: 270. UTME: English Language, Literature in English, Government and one Arts/Social Science subject. 5 credits in English Language, Literature in English, Mathematics, Government and any other subject in not more than 2 sittings.",
       "passage_text": "Cut-off score: 270. UTME: English Language, Literature in English, Government and one Arts/Social Science subject. 5 credits in English Language, Literature in English, Mathematics, Government and any other subject in not more than 2 sittings.",
       "entities": [
         {
@@ -4329,7 +4313,7 @@
       "primary_official_source_url": "https://portal.abu.edu.ng/requirement/new_abu_admissions_requirements.pdf",
       "secondary_official_source_url": "https://abu.edu.ng/wp-content/uploads/2026/06/ABU-Student-Handbook-for-the-2025-2026-Session.pdf",
       "source_section_or_page": "ABU Registrar; Faculty of Law / Civil Law",
-      "original_draft_passage_text": "UTME score of 230 or above. English Language, Literature in English, Government and any other subject. Five credits in English Language, Literature in English, Government, Mathematics and any other subject in not more than two sittings.",
+      "original_unmodified_passage_text": "UTME score of 230 or above. English Language, Literature in English, Government and any other subject. Five credits in English Language, Literature in English, Government, Mathematics and any other subject in not more than two sittings.",
       "passage_text": "UTME score of 230 or above. English Language, Literature in English, Government and any other subject. Five credits in English Language, Literature in English, Government, Mathematics and any other subject in not more than two sittings.",
       "entities": [
         {
@@ -4465,7 +4449,7 @@
       "primary_official_source_url": "https://masscomm.unn.edu.ng/admission-requirement/",
       "secondary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "source_section_or_page": "UNN Mass Communication; UME Entry Requirements",
-      "original_draft_passage_text": "Minimum UTME score of 220. UTME: English Language, Literature in English and any two Arts/Social Science subjects. Five O'level credits including English Language, Literature in English and Mathematics in not more than two sittings.",
+      "original_unmodified_passage_text": "Minimum UTME score of 220. UTME: English Language, Literature in English and any two Arts/Social Science subjects. Five O'level credits including English Language, Literature in English and Mathematics in not more than two sittings.",
       "passage_text": "Minimum UTME score of 220. UTME: English Language, Literature in English and any two Arts/Social Science subjects. Five O'level credits including English Language, Literature in English, and at least a pass in Mathematics in not more than two sittings.",
       "entities": [
         {
@@ -4549,27 +4533,29 @@
           "target_value": {
             "min_score": 220
           },
-          "description": "Cut-off 220",
-          "evidence_status": "NO_DIRECT_SUPPORT_FOR_EXACT_CLAIM",
-          "official_source_citation": "UNN Mass Communication admission requirements",
-          "official_source_url": "https://masscomm.unn.edu.ng/admission-requirement/",
-          "printed_source_section": "UNN Mass Communication; UME Entry Requirements"
+          "description": "UNN Mass Communication raw UTME threshold (unproven claim)",
+          "evidence_status": "NO_DIRECT_SUPPORT_FOR_EXACT_CLAIM"
         },
         {
           "rule_type": "UTME_SUBJECTS",
           "criterion": "REQUIRED_SUBJECTS",
-          "operator": "SUBSET_OF",
+          "operator": "EQUALS",
           "target_value": {
-            "required_subjects": [
+            "compulsory": [
               "English Language",
               "Literature in English"
-            ]
+            ],
+            "electives": [
+              "Government",
+              "History",
+              "Economics",
+              "CRS",
+              "IRS"
+            ],
+            "min_electives": 2
           },
-          "description": "Mandatory UTME subjects",
-          "evidence_status": "NO_DIRECT_SUPPORT_FOR_EXACT_CLAIM",
-          "official_source_citation": "UNN Mass Communication admission requirements",
-          "official_source_url": "https://masscomm.unn.edu.ng/admission-requirement/",
-          "printed_source_section": "UNN Mass Communication; UME Entry Requirements"
+          "description": "English, Literature and two Arts/Social Science subjects",
+          "evidence_status": "CONFLICT_WITH_OLDER_OR_UNDATED_OFFICIAL_REQUIREMENT"
         },
         {
           "rule_type": "OLEVEL_COMPULSORY",
@@ -4578,21 +4564,31 @@
           "target_value": {
             "compulsory_subjects": [
               "English Language",
-              "Literature in English",
-              "Mathematics"
-            ]
+              "Literature in English"
+            ],
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "Compulsory credits",
-          "evidence_status": "CONFLICT_WITH_OLDER_OR_UNDATED_OFFICIAL_REQUIREMENT",
-          "official_source_citation": "UNN Mass Communication admission requirements",
-          "official_source_url": "https://masscomm.unn.edu.ng/admission-requirement/",
-          "printed_source_section": "UNN Mass Communication; UME Entry Requirements"
+          "description": "Five credits including English and Literature (Maths credit not compulsory)",
+          "evidence_status": "CONFLICT_WITH_OLDER_OR_UNDATED_OFFICIAL_REQUIREMENT"
+        },
+        {
+          "rule_type": "SPECIAL_WAIVER",
+          "criterion": "SPECIAL_OVERRIDE",
+          "operator": "EQUALS",
+          "target_value": {
+            "waiver_type": "CONCESSIONAL_PASS",
+            "subject": "Mathematics",
+            "allowed_pass": "E8"
+          },
+          "description": "UNN Departmental concession: pass in Mathematics (D7/E8) accepted in lieu of credit",
+          "evidence_status": "CONFLICT_WITH_OLDER_OR_UNDATED_OFFICIAL_REQUIREMENT"
         }
       ],
       "evidence_status_overall": "CONFLICT_WITH_PRE_2025_OR_UNDATED_SOURCE",
       "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNN Department of Mass Communication requires O-Level credit in English and Literature, plus a PASS in Mathematics (D7/E8 accepted, not a compulsory credit)."
+      "correction_notes": "UNN Department of Mass Communication requires O-Level credit in English and Literature, plus a PASS in Mathematics (D7/E8 accepted, not a compulsory credit). Encoded as CONCESSIONAL_PASS waiver."
     },
     {
       "example_id": "EX_031",
@@ -4605,7 +4601,7 @@
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.19 / PDF index P18; Accounting",
-      "original_draft_passage_text": "UTME threshold is 230. UTME Subjects: English Language, Mathematics, Economics and Financial Accounting. Five credits in English Language, Mathematics, Economics, Financial Accounting and any other subject in not more than two sittings.",
+      "original_unmodified_passage_text": "UTME threshold is 230. UTME Subjects: English Language, Mathematics, Economics and Financial Accounting. Five credits in English Language, Mathematics, Economics, Financial Accounting and any other subject in not more than two sittings.",
       "passage_text": "UTME threshold: 200. UTME Subjects: English Language, Mathematics, Economics, and one Arts, Science or Social Science subject. Five credits in English Language, Mathematics, Economics, and two other approved subjects at one sitting only.",
       "entities": [
         {
@@ -4683,29 +4679,29 @@
           "target_value": {
             "min_score": 200
           },
-          "description": "UNILAG 2025 general screening application threshold",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.19 / PDF index P18; Accounting"
+          "description": "UNILAG institutional screening application minimum",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         },
         {
           "rule_type": "UTME_SUBJECTS",
           "criterion": "REQUIRED_SUBJECTS",
           "operator": "EQUALS",
           "target_value": {
-            "required_subjects": [
+            "compulsory": [
               "English Language",
               "Mathematics",
-              "Economics",
-              "Principles of Accounts"
-            ]
+              "Economics"
+            ],
+            "electives": [
+              "Financial Accounting",
+              "Commerce",
+              "Government",
+              "Geography"
+            ],
+            "min_electives": 1
           },
-          "description": "UTME subjects",
-          "evidence_status": "CONTRADICTED_BY_SAME_CYCLE_OFFICIAL_SOURCE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.19 / PDF index P18; Accounting"
+          "description": "English, Mathematics, Economics and one approved elective",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         },
         {
           "rule_type": "OLEVEL_COMPULSORY",
@@ -4715,21 +4711,36 @@
             "compulsory_subjects": [
               "English Language",
               "Mathematics",
-              "Economics",
-              "Principles of Accounts"
-            ]
+              "Economics"
+            ],
+            "electives": [
+              "Financial Accounting",
+              "Commerce",
+              "Government",
+              "Geography"
+            ],
+            "min_electives": 2,
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "Compulsory credits",
-          "evidence_status": "CONTRADICTED_BY_SAME_CYCLE_OFFICIAL_SOURCE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.19 / PDF index P18; Accounting"
+          "description": "Three core commercial credits plus two approved electives",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
+        },
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "description": "UNILAG statutory single-sitting requirement",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         }
       ],
       "evidence_status_overall": "DRAFT_CONTRADICTS_SOURCE",
       "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 brochure (p.19) permits one elective from Arts/Science/Social Science in UTME (Financial Accounting is optional, not compulsory). Single sitting mandated."
+      "correction_notes": "UNILAG 2025 brochure (p.19) permits one elective from Arts/Science/Social Science in UTME (Financial Accounting is optional, not compulsory). Single sitting mandated. Score 200 is screening minimum."
     },
     {
       "example_id": "EX_032",
@@ -4742,7 +4753,7 @@
       "primary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "secondary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "source_section_or_page": "UI Economics; Economics",
-      "original_draft_passage_text": "Minimum UTME cut-off is 230. UTME: English Language, Mathematics, Economics and any of Government, History, Geography, Literature. Five O-Level credits in English Language, Mathematics, Economics and two other subjects in not more than two sittings.",
+      "original_unmodified_passage_text": "Minimum UTME cut-off is 230. UTME: English Language, Mathematics, Economics and any of Government, History, Geography, Literature. Five O-Level credits in English Language, Mathematics, Economics and two other subjects in not more than two sittings.",
       "passage_text": "Minimum UTME cut-off is 230. UTME: English Language, Mathematics, Economics and any of Government, History, Geography, Literature. Five O-Level credits in English Language, Mathematics, Economics and two other subjects in not more than two sittings.",
       "entities": [
         {
@@ -4907,7 +4918,7 @@
       "primary_official_source_url": "https://acc.covenantuniversity.edu.ng/index.php/study",
       "secondary_official_source_url": "https://admissions.covenantuniversity.edu.ng/",
       "source_section_or_page": "Covenant Accounting; undergraduate study page",
-      "original_draft_passage_text": "UTME cut-off mark of 200. UTME: English Language, Mathematics, Economics, Financial Accounting. Five credits in English Language, Mathematics, Economics and Financial Accounting in not more than 2 sittings.",
+      "original_unmodified_passage_text": "UTME cut-off mark of 200. UTME: English Language, Mathematics, Economics, Financial Accounting. Five credits in English Language, Mathematics, Economics and Financial Accounting in not more than 2 sittings.",
       "passage_text": "UTME cut-off mark of 200. UTME: English Language, Mathematics, Economics, and one Social Science or Commercial subject. Five credits in English Language, Mathematics, Economics and two other approved subjects in not more than 2 sittings.",
       "entities": [
         {
@@ -4985,29 +4996,29 @@
           "target_value": {
             "min_score": 200
           },
-          "description": "Cut-off 200",
-          "evidence_status": "NO_DIRECT_SUPPORT_FOR_EXACT_CLAIM",
-          "official_source_citation": "Covenant Accounting department undergraduate requirements",
-          "official_source_url": "https://acc.covenantuniversity.edu.ng/index.php/study",
-          "printed_source_section": "Covenant Accounting; undergraduate study page"
+          "description": "Covenant Accounting minimum cut-off (2025 cycle unconfirmed)",
+          "evidence_status": "CONFLICT_WITH_OLDER_OR_UNDATED_OFFICIAL_REQUIREMENT"
         },
         {
           "rule_type": "UTME_SUBJECTS",
           "criterion": "REQUIRED_SUBJECTS",
           "operator": "EQUALS",
           "target_value": {
-            "required_subjects": [
+            "compulsory": [
               "English Language",
               "Mathematics",
-              "Economics",
-              "Principles of Accounts"
-            ]
+              "Economics"
+            ],
+            "electives": [
+              "Financial Accounting",
+              "Commerce",
+              "Government",
+              "Geography"
+            ],
+            "min_electives": 1
           },
-          "description": "UTME combination",
-          "evidence_status": "CONFLICT_WITH_OLDER_OR_UNDATED_OFFICIAL_REQUIREMENT",
-          "official_source_citation": "Covenant Accounting department undergraduate requirements",
-          "official_source_url": "https://acc.covenantuniversity.edu.ng/index.php/study",
-          "printed_source_section": "Covenant Accounting; undergraduate study page"
+          "description": "English, Maths, Economics and one Social Science/Commercial subject",
+          "evidence_status": "CONFLICT_WITH_OLDER_OR_UNDATED_OFFICIAL_REQUIREMENT"
         },
         {
           "rule_type": "OLEVEL_COMPULSORY",
@@ -5017,15 +5028,30 @@
             "compulsory_subjects": [
               "English Language",
               "Mathematics",
-              "Economics",
-              "Principles of Accounts"
-            ]
+              "Economics"
+            ],
+            "electives": [
+              "Financial Accounting",
+              "Commerce",
+              "Government",
+              "Geography"
+            ],
+            "min_electives": 2,
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "Compulsory credits",
-          "evidence_status": "CONFLICT_WITH_OLDER_OR_UNDATED_OFFICIAL_REQUIREMENT",
-          "official_source_citation": "Covenant Accounting department undergraduate requirements",
-          "official_source_url": "https://acc.covenantuniversity.edu.ng/index.php/study",
-          "printed_source_section": "Covenant Accounting; undergraduate study page"
+          "description": "Five credits including English, Maths, Economics and two electives",
+          "evidence_status": "CONFLICT_WITH_OLDER_OR_UNDATED_OFFICIAL_REQUIREMENT"
+        },
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 2
+          },
+          "description": "Covenant University standard two-sitting allowance",
+          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025"
         }
       ],
       "evidence_status_overall": "CONFLICT_WITH_PRE_2025_OR_UNDATED_SOURCE",
@@ -5044,7 +5070,7 @@
       "primary_official_source_url": "https://portal.abu.edu.ng/requirement/new_abu_admissions_requirements.pdf",
       "secondary_official_source_url": "https://abu.edu.ng/wp-content/uploads/2026/06/ABU-Student-Handbook-for-the-2025-2026-Session.pdf",
       "source_section_or_page": "ABU Registrar; ABU Business School / Business Management",
-      "original_draft_passage_text": "UTME score of 200 or above. English Language, Mathematics, Economics and any other subject. Five credits in English Language, Mathematics, Economics and two other subjects in not more than two sittings.",
+      "original_unmodified_passage_text": "UTME score of 200 or above. English Language, Mathematics, Economics and any other subject. Five credits in English Language, Mathematics, Economics and two other subjects in not more than two sittings.",
       "passage_text": "UTME score of 200 or above. English Language, Mathematics, Economics and any other subject. Five credits in English Language, Mathematics, Economics and two other subjects in not more than two sittings.",
       "entities": [
         {
@@ -5173,7 +5199,7 @@
       "primary_official_source_url": "https://mgtsci.uniben.edu/banking-and-finance/",
       "secondary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "source_section_or_page": "UNIBEN Banking and Finance; Admission Requirements",
-      "original_draft_passage_text": "Minimum UTME score of 210. UTME: English Language, Mathematics, Economics and one other subject. Five credits in English Language, Mathematics, Economics and any two other social science subjects in not more than two sittings.",
+      "original_unmodified_passage_text": "Minimum UTME score of 210. UTME: English Language, Mathematics, Economics and one other subject. Five credits in English Language, Mathematics, Economics and any two other social science subjects in not more than two sittings.",
       "passage_text": "Minimum UTME score of 210. UTME: English Language, Mathematics, Economics and one other subject. Five credits in English Language, Mathematics, Economics and any two other social science subjects in not more than two sittings.",
       "entities": [
         {
@@ -5308,7 +5334,7 @@
       "primary_official_source_url": "https://www.jamb.gov.ng/Bulletin/2025/JAMBulletin_14-07-2025.pdf",
       "secondary_official_source_url": "https://jamb.gov.ng/FAQ",
       "source_section_or_page": "JAMB bulletin 14 July 2025 printed p.13; JAMB FAQ age by September 30",
-      "original_draft_passage_text": "National minimum institutional cut-off mark for degree-awarding institutions is 140. Candidates must have attained sixteen (16) years of age by 31st August.",
+      "original_unmodified_passage_text": "National minimum institutional cut-off mark for degree-awarding institutions is 140. Candidates must have attained sixteen (16) years of age by 31st August.",
       "passage_text": "National minimum institutional cut-off mark for degree-awarding institutions is 150. Candidates must have attained sixteen (16) years of age by 30th September.",
       "entities": [
         {
@@ -5363,7 +5389,7 @@
       "primary_official_source_url": "https://waecnigeria.org/faq",
       "secondary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "source_section_or_page": "WAEC FAQ (grading/admission-scope claim unresolved)",
-      "original_draft_passage_text": "A candidate must obtain grade C6 or better in five subjects to qualify for tertiary matriculation credit requirements. Grades D7 and E8 are recorded as passes, while F9 is fail.",
+      "original_unmodified_passage_text": "A candidate must obtain grade C6 or better in five subjects to qualify for tertiary matriculation credit requirements. Grades D7 and E8 are recorded as passes, while F9 is fail.",
       "passage_text": "A candidate must obtain grade C6 or better in five subjects to qualify for tertiary matriculation credit requirements. Grades D7 and E8 are recorded as passes, while F9 is fail.",
       "entities": [
         {
@@ -5429,7 +5455,7 @@
       "primary_official_source_url": "https://portal.abu.edu.ng/requirement/new_abu_admissions_requirements.pdf",
       "secondary_official_source_url": "https://abu.edu.ng/wp-content/uploads/2026/06/ABU-Student-Handbook-for-the-2025-2026-Session.pdf",
       "source_section_or_page": "ABU Registrar; Agriculture / Agricultural Science",
-      "original_draft_passage_text": "Special waiver: ABU accepts a pass in Chemistry (D7 or E8) for Agricultural Science provided candidate has a minimum of credit grade in Agricultural Science or Biology and Mathematics.",
+      "original_unmodified_passage_text": "Special waiver: ABU accepts a pass in Chemistry (D7 or E8) for Agricultural Science provided candidate has a minimum of credit grade in Agricultural Science or Biology and Mathematics.",
       "passage_text": "Special waiver: ABU accepts a pass in Chemistry (D7 or E8) for Agricultural Science provided candidate has a minimum of credit grade in Agricultural Science or Biology and Mathematics.",
       "entities": [
         {
@@ -5521,7 +5547,7 @@
       "primary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "secondary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "source_section_or_page": "UI Arts; Philosophy",
-      "original_draft_passage_text": "UTME cut-off: 200. UTME: English Language and any three Arts or Social Science subjects. O-Level: 5 credits including English Language and any four other subjects in not more than two sittings. Mathematics pass (D7/E8) acceptable.",
+      "original_unmodified_passage_text": "UTME cut-off: 200. UTME: English Language and any three Arts or Social Science subjects. O-Level: 5 credits including English Language and any four other subjects in not more than two sittings. Mathematics pass (D7/E8) acceptable.",
       "passage_text": "UTME cut-off: 200. UTME: English Language and any three Arts or Social Science subjects. O-Level: 5 credits including English Language and any four other subjects in not more than two sittings. Mathematics pass (D7/E8) acceptable.",
       "entities": [
         {
@@ -5644,7 +5670,7 @@
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.17 / PDF index P16; Architecture",
-      "original_draft_passage_text": "UTME score of 220. UTME subjects: English Language, Mathematics, Physics and any one of Chemistry, Geography, Economics, Technical Drawing. Five credits in English Language, Mathematics, Physics and any two other subjects in not more than 2 sittings.",
+      "original_unmodified_passage_text": "UTME score of 220. UTME subjects: English Language, Mathematics, Physics and any one of Chemistry, Geography, Economics, Technical Drawing. Five credits in English Language, Mathematics, Physics and any two other subjects in not more than 2 sittings.",
       "passage_text": "UTME score of 200. UTME subjects: English Language, Mathematics, Physics and any one of Chemistry, Geography, Economics, Technical Drawing. Five credits in English Language, Mathematics, Physics, Fine Art or Technical Drawing, and one other subject at one sitting only.",
       "entities": [
         {
@@ -5752,21 +5778,35 @@
       ],
       "structured_reference_rules": [
         {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "min_score": 200
+          },
+          "description": "UNILAG general screening application threshold",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
+        },
+        {
           "rule_type": "UTME_SUBJECTS",
           "criterion": "REQUIRED_SUBJECTS",
-          "operator": "SUBSET_OF",
+          "operator": "EQUALS",
           "target_value": {
-            "required_subjects": [
+            "compulsory": [
               "English Language",
               "Mathematics",
               "Physics"
-            ]
+            ],
+            "electives": [
+              "Chemistry",
+              "Geography",
+              "Economics",
+              "Technical Drawing"
+            ],
+            "min_electives": 1
           },
-          "description": "Core UTME subjects",
-          "evidence_status": "PARTIAL_SUPPORT_OR_STRUCTURED_RULE_INCOMPLETE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.17 / PDF index P16; Architecture"
+          "description": "English, Maths, Physics and one approved elective",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         },
         {
           "rule_type": "OLEVEL_COMPULSORY",
@@ -5777,19 +5817,33 @@
               "English Language",
               "Mathematics",
               "Physics"
-            ]
+            ],
+            "electives": [
+              "Fine Art",
+              "Technical Drawing"
+            ],
+            "min_electives": 1,
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "Core credits",
-          "evidence_status": "CONTRADICTED_BY_SAME_CYCLE_OFFICIAL_SOURCE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.17 / PDF index P16; Architecture"
+          "description": "Five credits including English, Maths, Physics, and Fine Art or Technical Drawing",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
+        },
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "description": "UNILAG statutory single-sitting requirement",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         }
       ],
       "evidence_status_overall": "DRAFT_CONTRADICTS_SOURCE",
       "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 brochure (p.17) requires Fine Art or Technical Drawing among O-Level credits; single sitting mandated by general policy."
+      "correction_notes": "UNILAG 2025 brochure (p.17) requires Fine Art or Technical Drawing among O-Level credits; single sitting mandated by general policy. Score 200 is screening threshold."
     },
     {
       "example_id": "EX_041",
@@ -5802,7 +5856,7 @@
       "primary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "secondary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "source_section_or_page": "UI Pharmacy; Pharmacy + 2025 Post-UTME notice",
-      "original_draft_passage_text": "UTME threshold: 260. 5 O-Level credits in English Language, Mathematics, Physics, Chemistry and Biology at one sitting only. Special Consideration: Combined sittings strictly prohibited.",
+      "original_unmodified_passage_text": "UTME threshold: 260. 5 O-Level credits in English Language, Mathematics, Physics, Chemistry and Biology at one sitting only. Special Consideration: Combined sittings strictly prohibited.",
       "passage_text": "UTME threshold: 260. 5 O-Level credits in English Language, Mathematics, Physics, Chemistry and Biology at one sitting only. Special Consideration: Combined sittings strictly prohibited.",
       "entities": [
         {
@@ -5881,29 +5935,25 @@
             "compulsory_subjects": [
               "English Language",
               "Mathematics",
-              "Physics",
+              "Biology",
               "Chemistry",
-              "Biology"
-            ]
+              "Physics"
+            ],
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "5 credits",
-          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025",
-          "official_source_citation": "UI 2025/26 Post-UTME screening notice",
-          "official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
-          "printed_source_section": "UI Pharmacy; Pharmacy + 2025 Post-UTME notice"
+          "description": "Five core science credits for Pharmacy",
+          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025"
         },
         {
-          "rule_type": "SPECIAL_WAIVER",
-          "criterion": "INSTITUTIONAL_CONCESSION",
-          "operator": "EQUALS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
           "target_value": {
-            "waiver_type": "NO_COMBINED_SITTINGS"
+            "max_sittings": 1
           },
-          "description": "Prohibition of combined sittings",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UI 2025/26 Post-UTME screening notice",
-          "official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
-          "printed_source_section": "UI Pharmacy; Pharmacy + 2025 Post-UTME notice"
+          "description": "UI Faculty of Pharmacy single-sitting restriction",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         }
       ],
       "evidence_status_overall": "ALL_RECORDED_RULES_HAVE_SOME_OFFICIAL_SUPPORT",
@@ -5922,7 +5972,7 @@
       "primary_official_source_url": "https://oauife.edu.ng/wp-content/uploads/2023/05/OAU-ILE-IFE-Admission-Requiremants-into-Part-1-and-DE-for-Faculties-1.pdf",
       "secondary_official_source_url": "https://oauife.edu.ng/oau-2025-admission-screening-exercise-for-utme-and-direct-entry-candidates/",
       "source_section_or_page": "OAU 2023 PDF printed p.8 / PDF index P7; Demography & Social Statistics",
-      "original_draft_passage_text": "UTME cut-off is 200. UTME: English Language, Mathematics, Economics and one other social science subject. Five credits in English Language, Mathematics, Economics in not more than two sittings.",
+      "original_unmodified_passage_text": "UTME cut-off is 200. UTME: English Language, Mathematics, Economics and one other social science subject. Five credits in English Language, Mathematics, Economics in not more than two sittings.",
       "passage_text": "UTME cut-off is 200. UTME: English Language, Mathematics, Economics and one other social science subject. Five credits in English Language, Mathematics, Economics in not more than two sittings.",
       "entities": [
         {
@@ -6027,7 +6077,7 @@
       "primary_official_source_url": "https://portal.abu.edu.ng/requirement/new_abu_admissions_requirements.pdf",
       "secondary_official_source_url": "https://abu.edu.ng/wp-content/uploads/2026/06/ABU-Student-Handbook-for-the-2025-2026-Session.pdf",
       "source_section_or_page": "ABU Registrar; Veterinary Medicine",
-      "original_draft_passage_text": "Minimum UTME score of 210. Five credits in English Language, Mathematics, Biology, Chemistry and Physics at not more than two sittings.",
+      "original_unmodified_passage_text": "Minimum UTME score of 210. Five credits in English Language, Mathematics, Biology, Chemistry and Physics at not more than two sittings.",
       "passage_text": "Minimum UTME score of 210. Five credits in English Language, Mathematics, Biology, Chemistry and Physics at not more than two sittings.",
       "entities": [
         {
@@ -6149,7 +6199,7 @@
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.17 / PDF index P16; Building",
-      "original_draft_passage_text": "UTME cut-off score of 200. Five credits in English Language, Mathematics, Physics, Chemistry and any other subject in not more than two sittings. Technical Drawing credit acceptable.",
+      "original_unmodified_passage_text": "UTME cut-off score of 200. Five credits in English Language, Mathematics, Physics, Chemistry and any other subject in not more than two sittings. Technical Drawing credit acceptable.",
       "passage_text": "UTME cut-off score of 200. Five credits in English Language, Mathematics, Physics, Chemistry and one approved elective such as Technical Drawing at one sitting only.",
       "entities": [
         {
@@ -6209,24 +6259,54 @@
       ],
       "structured_reference_rules": [
         {
-          "rule_type": "SPECIAL_WAIVER",
-          "criterion": "INSTITUTIONAL_CONCESSION",
-          "operator": "EQUALS",
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
           "target_value": {
-            "waiver_type": "ELECTIVE_WAIVER",
-            "subject": "Technical Drawing"
+            "min_score": 200
           },
-          "description": "Technical drawing waiver",
-          "evidence_status": "RULE_MISCLASSIFIED_OR_REDUNDANT",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.17 / PDF index P16; Building"
+          "description": "UNILAG general screening application threshold",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "COMPULSORY_SUBJECTS",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Physics",
+              "Chemistry"
+            ],
+            "electives": [
+              "Technical Drawing",
+              "Building Construction",
+              "Economics",
+              "Geography"
+            ],
+            "min_electives": 1,
+            "min_credits": 5,
+            "min_grade": "C6"
+          },
+          "description": "Four compulsory science credits plus one approved elective such as Technical Drawing",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
+        },
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "description": "UNILAG statutory single-sitting requirement",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         }
       ],
       "evidence_status_overall": "ALL_RECORDED_RULES_HAVE_SOME_OFFICIAL_SUPPORT",
       "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 brochure (p.17) specifies allowable fifth electives including Technical Drawing; single sitting mandated."
+      "correction_notes": "UNILAG 2025 brochure (p.17) specifies allowable fifth electives including Technical Drawing; encoded as ordinary elective in OLEVEL_COMPULSORY (not a waiver). Single sitting mandated."
     },
     {
       "example_id": "EX_045",
@@ -6239,7 +6319,7 @@
       "primary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "secondary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "source_section_or_page": "UI College of Medicine; Nursing",
-      "original_draft_passage_text": "Single sitting requirement: 5 credits in English Language, Mathematics, Biology, Chemistry and Physics. Minimum UTME score is 250. UTME: English, Biology, Chemistry, Physics.",
+      "original_unmodified_passage_text": "Single sitting requirement: 5 credits in English Language, Mathematics, Biology, Chemistry and Physics. Minimum UTME score is 250. UTME: English, Biology, Chemistry, Physics.",
       "passage_text": "Single sitting requirement: 5 credits in English Language, Mathematics, Biology, Chemistry and Physics. Minimum UTME score is 250. UTME: English, Biology, Chemistry, Physics.",
       "entities": [
         {
@@ -6363,7 +6443,7 @@
       "primary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "secondary_official_source_url": "https://www.jamb.gov.ng/Bulletin/2025/JAMBulletin_14-07-2025.pdf",
       "source_section_or_page": "JAMB dynamic checker, no dated Agriculture General record",
-      "original_draft_passage_text": "Five credits in English, Maths, Chemistry, Biology/Agric and any one of Physics, Geography, Economics. Not more than 2 sittings.",
+      "original_unmodified_passage_text": "Five credits in English, Maths, Chemistry, Biology/Agric and any one of Physics, Geography, Economics. Not more than 2 sittings.",
       "passage_text": "Five credits in English, Maths, Chemistry, Biology/Agric and any one of Physics, Geography, Economics. Not more than 2 sittings.",
       "entities": [
         {
@@ -6429,21 +6509,25 @@
       ],
       "structured_reference_rules": [
         {
-          "rule_type": "SPECIAL_WAIVER",
-          "criterion": "INSTITUTIONAL_CONCESSION",
-          "operator": "EQUALS",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "COMPULSORY_SUBJECTS",
+          "operator": "SUBSET_OF",
           "target_value": {
-            "waiver_type": "ELECTIVE_CHOICE",
-            "options": [
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Chemistry"
+            ],
+            "electives": [
               "Biology",
               "Agricultural Science"
-            ]
+            ],
+            "min_electives": 1,
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "Elective choice",
-          "evidence_status": "NO_DIRECT_SUPPORT_FOR_EXACT_CLAIM",
-          "official_source_citation": "JAMB IBASS online eligibility checker (dynamic form)",
-          "official_source_url": "https://eligibility.jamb.gov.ng/",
-          "printed_source_section": "JAMB dynamic checker, no dated Agriculture General record"
+          "description": "Three compulsory credits plus Biology or Agricultural Science",
+          "evidence_status": "NO_DIRECT_SUPPORT_FOR_EXACT_CLAIM"
         }
       ],
       "evidence_status_overall": "ONLY_PARTIALLY_SUPPORTED",
@@ -6462,7 +6546,7 @@
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.27 / PDF index P26; Political Science",
-      "original_draft_passage_text": "UTME score of 220 or above. English Language, Government, and any other two Social Science subjects. 5 credits in English Language, Mathematics, Government, Economics at not more than 2 sittings.",
+      "original_unmodified_passage_text": "UTME score of 220 or above. English Language, Government, and any other two Social Science subjects. 5 credits in English Language, Mathematics, Government, Economics at not more than 2 sittings.",
       "passage_text": "UTME score of 200 or above. UTME: English Language, Government, Economics or Geography, and one other approved subject. Five credits in English Language, Mathematics, Government, Economics, and one other subject at one sitting only.",
       "entities": [
         {
@@ -6546,26 +6630,73 @@
       ],
       "structured_reference_rules": [
         {
+          "rule_type": "UTME_SCORE",
+          "criterion": "MIN_SCORE",
+          "operator": "GTE",
+          "target_value": {
+            "min_score": 200
+          },
+          "description": "UNILAG general screening application threshold",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
+        },
+        {
           "rule_type": "UTME_SUBJECTS",
           "criterion": "REQUIRED_SUBJECTS",
-          "operator": "SUBSET_OF",
+          "operator": "EQUALS",
           "target_value": {
-            "required_subjects": [
+            "compulsory": [
               "English Language",
               "Government"
-            ]
+            ],
+            "electives": [
+              "Economics",
+              "Geography",
+              "History",
+              "Literature in English"
+            ],
+            "min_electives": 2
           },
-          "description": "Core UTME subjects",
-          "evidence_status": "PARTIAL_SUPPORT_OR_STRUCTURED_RULE_INCOMPLETE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.27 / PDF index P26; Political Science"
+          "description": "English, Government and two approved Social Science electives",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
+        },
+        {
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "COMPULSORY_SUBJECTS",
+          "operator": "SUBSET_OF",
+          "target_value": {
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Government"
+            ],
+            "electives": [
+              "Economics",
+              "Geography",
+              "History",
+              "Literature in English"
+            ],
+            "min_electives": 2,
+            "min_credits": 5,
+            "min_grade": "C6"
+          },
+          "description": "Five credits including English, Maths, Government and two electives",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
+        },
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "description": "UNILAG statutory single-sitting requirement",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         }
       ],
       "evidence_status_overall": "ONLY_PARTIALLY_SUPPORTED",
       "researcher_review_status": "RESEARCHER_REVIEWED_PARTIALLY_SUPPORTED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 brochure (p.27) specifies UTME electives; single sitting mandated."
+      "correction_notes": "UNILAG 2025 brochure (p.27) specifies UTME electives; single sitting mandated. Score 200 is screening threshold."
     },
     {
       "example_id": "EX_048",
@@ -6578,7 +6709,7 @@
       "primary_official_source_url": "https://eco.covenantuniversity.edu.ng/index.php/study/economics",
       "secondary_official_source_url": "https://admissions.covenantuniversity.edu.ng/",
       "source_section_or_page": "Covenant Economics; undergraduate admission requirements",
-      "original_draft_passage_text": "UTME cut-off: 190. English Language, Mathematics, Economics and one other subject. 5 credits at not more than 2 sittings including English Language, Mathematics and Economics.",
+      "original_unmodified_passage_text": "UTME cut-off: 190. English Language, Mathematics, Economics and one other subject. 5 credits at not more than 2 sittings including English Language, Mathematics and Economics.",
       "passage_text": "UTME cut-off: 190. English Language, Mathematics, Economics and one other subject. 5 credits at not more than 2 sittings including English Language, Mathematics and Economics.",
       "entities": [
         {
@@ -6677,7 +6808,7 @@
       "primary_official_source_url": "https://portal.abu.edu.ng/requirement/new_abu_admissions_requirements.pdf",
       "secondary_official_source_url": "https://abu.edu.ng/wp-content/uploads/2026/06/ABU-Student-Handbook-for-the-2025-2026-Session.pdf",
       "source_section_or_page": "ABU Registrar; ABU Business School / Accounting",
-      "original_draft_passage_text": "Cut-off mark of 210 in UTME. Five credits in English Language, Mathematics, Economics, Financial Accounting and any other subject in not more than 2 sittings. Commerce acceptable in place of Accounting.",
+      "original_unmodified_passage_text": "Cut-off mark of 210 in UTME. Five credits in English Language, Mathematics, Economics, Financial Accounting and any other subject in not more than 2 sittings. Commerce acceptable in place of Accounting.",
       "passage_text": "Cut-off mark of 210 in UTME. Five credits in English Language, Mathematics, Economics, Financial Accounting and any other subject in not more than 2 sittings. Commerce acceptable in place of Accounting.",
       "entities": [
         {
@@ -6743,18 +6874,25 @@
       ],
       "structured_reference_rules": [
         {
-          "rule_type": "SPECIAL_WAIVER",
-          "criterion": "INSTITUTIONAL_CONCESSION",
-          "operator": "EQUALS",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "COMPULSORY_SUBJECTS",
+          "operator": "SUBSET_OF",
           "target_value": {
-            "waiver_type": "COMMERCE_SUBSTITUTION",
-            "substitute": "Commerce"
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "electives": [
+              "Commerce",
+              "Financial Accounting"
+            ],
+            "min_electives": 1,
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "Commerce substitution waiver",
-          "evidence_status": "RULE_MISCLASSIFIED_OR_REDUNDANT",
-          "official_source_citation": "ABU Registrar programme admissions requirement tables",
-          "official_source_url": "https://portal.abu.edu.ng/requirement/new_abu_admissions_requirements.pdf",
-          "printed_source_section": "ABU Registrar; ABU Business School / Accounting"
+          "description": "Three core commercial credits plus Commerce or Financial Accounting",
+          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025"
         }
       ],
       "evidence_status_overall": "ALL_RECORDED_RULES_HAVE_SOME_OFFICIAL_SUPPORT",
@@ -6773,7 +6911,7 @@
       "primary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "secondary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "source_section_or_page": "UI Arts; Theatre Arts",
-      "original_draft_passage_text": "UTME cut-off is 200. UTME: English Language, Literature in English and any two other Arts subjects. Five credits in English Language, Literature in English and three other subjects at not more than 2 sittings. Mathematics credit is not compulsory.",
+      "original_unmodified_passage_text": "UTME cut-off is 200. UTME: English Language, Literature in English and any two other Arts subjects. Five credits in English Language, Literature in English and three other subjects at not more than 2 sittings. Mathematics credit is not compulsory.",
       "passage_text": "UTME cut-off is 200. UTME: English Language, Literature in English and any two other Arts subjects. Five credits in English Language, Literature in English and three other subjects at not more than 2 sittings. Mathematics credit is not compulsory.",
       "entities": [
         {

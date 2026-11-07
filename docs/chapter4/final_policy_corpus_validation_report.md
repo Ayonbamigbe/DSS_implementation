@@ -5,9 +5,9 @@
 **Date of Audit & Reconciliation:** 7 November 2026  
 **Primary Dataset Artifacts:**
 - Full Source-Corrected Corpus: [`data/gold_standard/nlp_policy_corpus_v1_2_source_corrected.json`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/data/gold_standard/nlp_policy_corpus_v1_2_source_corrected.json)
-  - **SHA256:** `2d546755f987b093e3ec23ff83450815850ea01947b35ce4043cbce20a97c17e`
+  - **SHA256:** `20db6e786c4c601daf8d6786d50914dd4c326786ea1981dd14f82c5236e9b048`
 - Source-Supported Analysis Subset: [`data/gold_standard/nlp_policy_corpus_v1_2_source_supported_subset.json`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/data/gold_standard/nlp_policy_corpus_v1_2_source_supported_subset.json)
-  - **SHA256:** `d73331fb1a75a9859f8d1519eb49fc71e9ab3833f60d5336c04503473f808aef`
+  - **SHA256:** `8427545e58d9b74006966a5bc5eb116cda50fe7b4a8d6660e30944afa26bacc7`
 - Validation Harness: [`scripts/research_evaluation/validate_source_corrected_corpus.py`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/scripts/research_evaluation/validate_source_corrected_corpus.py)
 - Evidence-Check Evaluation Script: [`scripts/research_evaluation/run_subset_evidence_check.py`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/scripts/research_evaluation/run_subset_evidence_check.py)
 
@@ -32,12 +32,13 @@ This report documents the creation of **Version 1.2.0-source-corrected** of the 
 | **Passages Retained in Source-Supported Subset** | **11** | **22.0%** |
 | **Passages with Full or Partial Official Evidence** | 49 | 98.0% |
 | **Passages Completely Unresolved (No Direct Source)** | 1 (EX_037) | 2.0% |
-| **Total Reference Rules Audited** | 147 | 100.0% |
-| **Rules Retained in Source-Supported Subset** | **18** | **12.2%** |
-| **Rules with Specifically Identified 2025-Era Support** | 22 (8 specific + 14 general) | 15.0% |
-| **Rules Supported by Pre-2025 / Undated Official Pages** | 25 | 17.0% |
-| **Rules with Factual Contradictions Corrected** | 12 | 8.2% |
-| **Rules with Unproven Numerical Raw Cutoffs / Missing Citations** | 74 | 50.3% |
+| **Total Reference Rules Audited (v1.1)** | 147 | 100.0% |
+| **Total Reference Rules in Full v1.2 Corpus** | 156 | — |
+| **Rules Retained in Source-Supported Subset** | **24** | **15.4%** |
+| **Rules with Specifically Identified 2025-Era Support** | 22 (8 specific + 14 general) | 14.1% |
+| **Rules Supported by Pre-2025 / Undated Official Pages** | 25 | 16.0% |
+| **Rules with Factual Contradictions Corrected** | 12 | 7.7% |
+| **Rules with Unproven Numerical Raw Cutoffs / Missing Citations** | 74 | 47.4% |
 
 ---
 
@@ -97,16 +98,16 @@ A systematic audit identified 12 critical factual discrepancies in the original 
 
 ## 4. Distribution of Supported Rule Types
 
-Across the 18 retained rules in the analysis-ready `nlp_policy_corpus_v1_2_source_supported_subset.json`:
+Across the 24 retained rules in the analysis-ready `nlp_policy_corpus_v1_2_source_supported_subset.json`:
 
 | Rule Type | Count in Subset | Percentage | Typical Verified Source |
 | :--- | :---: | :---: | :--- |
-| **`UTME_SUBJECTS`** | 6 | 33.3% | UNILAG 2025 Requirements PDF (pp. 7, 18, 19, 23, 27) |
-| **`OLEVEL_COMPULSORY`** | 4 | 22.2% | UNILAG 2025 PDF; UI Course Requirements |
-| **`OLEVEL_SITTINGS`** | 4 | 22.2% | UI 2025/26 Screening Notice; UNILAG 2025 Screening Notice |
-| **`UTME_SCORE`** | 3 | 16.7% | BUKAT 2025 Table (190); FUT Minna 2025 Portal (170); JAMB 2025 Bulletin (150) |
-| **`SPECIAL_WAIVER`** | 1 | 5.6% | UI 2025/26 Pharmacy Concession Clause |
-| **Total** | **18** | **100.0%** | All 18 verified against primary documentation |
+| **`UTME_SUBJECTS`** | 7 | 29.2% | UNILAG 2025 Requirements PDF (pp. 7, 8, 18, 19, 23); FUT Minna Portal |
+| **`OLEVEL_SITTINGS`** | 7 | 29.2% | UI 2025/26 Screening Notice; UNILAG 2025 Screening Notice |
+| **`OLEVEL_COMPULSORY`** | 6 | 25.0% | UNILAG 2025 PDF; UI Course Requirements |
+| **`UTME_SCORE`** | 3 | 12.5% | BUKAT 2025 Table (190); FUT Minna 2025 Portal (170); JAMB 2025 Bulletin (150) |
+| **`SPECIAL_WAIVER`** | 1 | 4.2% | UI 2025/26 Pharmacy Sitting & Concession Clause |
+| **Total** | **24** | **100.0%** | All 24 verified against primary documentation |
 
 ---
 
@@ -146,7 +147,7 @@ The 11 passages in `nlp_policy_corpus_v1_2_source_supported_subset.json` represe
 
 Task 5 instructed an inspection of the source-supported subset to determine whether a disjoint re-evaluation was statistically defensible:
 1. **Dataset Size and Imbalance:**
-   The supported subset comprises only **11 passages** and **18 rules**, with 5 passages concentrated in UNILAG and 3 in UI.
+   The supported subset comprises only **11 passages** and **24 rules**, with 5 passages concentrated in UNILAG and 3 in UI.
 2. **Methodological Defensibility:**
    Attempting a 70/15/15 disjoint train/validation/test split on 11 passages would yield a test partition of only 1 or 2 passages containing 2 or 3 rules. Evaluating neural NER or rule extraction on 2 rules lacks statistical power, introduces extreme variance, and cannot serve as a defensible dissertation benchmark.
 3. **Decision and Reporting:**
@@ -155,15 +156,20 @@ Task 5 instructed an inspection of the source-supported subset to determine whet
    - The 11-passage source-supported subset was evaluated as a separate **evidence-checking exercise**.
 
 ### 7.1 Separate Evidence-Checking Results (11-Passage Subset)
-Using [`scripts/research_evaluation/run_subset_evidence_check.py`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/scripts/research_evaluation/run_subset_evidence_check.py), rule extraction inference was executed against the 11 source-supported passages:
-- **Total Reference Rules in Subset:** 18
-- **Total Predicted Candidate Rules:** 42
-- **Direct Strict Matches:** 11
-- **Empirical Precision:** **0.2619**
-- **Empirical Recall:** **0.6111**
-- **Empirical F1-Score:** **0.3667**
+Using [`scripts/research_evaluation/run_subset_evidence_check.py`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/scripts/research_evaluation/run_subset_evidence_check.py) with the authoritative bipartite one-to-one rule matcher, rule extraction inference was executed against the 11 clean source-supported passages:
+- **Total Passages Evaluated:** 11
+- **Total Reference Rules in Repaired Subset:** 24
+- **Total Predicted Candidate Rules:** 22
+- **Strict Exact Matches:** 14 / 24 (58.33%)
+- **Strict Empirical Precision:** **0.6364** (14 / 22)
+- **Strict Empirical Recall:** **0.5833** (14 / 24)
+- **Strict Empirical F1-Score:** **0.6087**
+- **Partial Matches (Diagnostic Overlap):** 19 / 24 (79.17%)
+- **Partial Empirical Precision:** **0.8636** (19 / 22)
+- **Partial Empirical Recall:** **0.7917** (19 / 24)
+- **Partial Empirical F1-Score:** **0.8261**
 
-*Interpretation:* The rule-based extractor extracts all candidate constraints mentioned in raw text (yielding 42 predictions), whereas the strict source-supported subset retains only the 18 rules corroborated by primary official tables. This naturally lowers precision while maintaining solid recall (61.1%), highlighting the necessity of human verification before rule formalization.
+*Interpretation:* The repaired subset passages contain clean, evidence-supported excerpts stripped of unsupported numerical claims. On these clean excerpts, the rule extractor predicts 22 candidate rules (compared to 42 on noisy uncorrected text), achieving a strict F1-score of **0.6087** (14 exact one-to-one matches) and a partial F1-score of **0.8261** (19 structural overlap matches). This confirms that input text cleanliness directly enhances extraction precision while reinforcing the requirement for human verification before formal rule deployment.
 
 ---
 

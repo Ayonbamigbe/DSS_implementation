@@ -104,6 +104,11 @@ def match_olevel_compulsory(p_val: Dict[str, Any], r_val: Dict[str, Any]) -> Tup
     p_subs = set(p_val.get("compulsory_subjects", []) or p_val.get("subjects", []))
     r_subs = set(r_val.get("compulsory_subjects", []) or r_val.get("subjects", []))
 
+    p_elec = set(p_val.get("electives", []))
+    r_elec = set(r_val.get("electives", []))
+    p_min_elec = p_val.get("min_electives", 0)
+    r_min_elec = r_val.get("min_electives", 0)
+
     p_cred = p_val.get("min_credits") if p_val.get("min_credits") is not None else p_val.get("min_total_credits", 5)
     r_cred = r_val.get("min_credits") if r_val.get("min_credits") is not None else r_val.get("min_total_credits", 5)
 
@@ -119,15 +124,18 @@ def match_olevel_compulsory(p_val: Dict[str, Any], r_val: Dict[str, Any]) -> Tup
     cred_match = (p_cred_int == r_cred_int)
     grade_match = (str(p_grade).upper() == str(r_grade).upper())
     subs_match = (p_subs == r_subs)
+    elec_match = (p_elec == r_elec) and (p_min_elec == r_min_elec)
 
-    # Strict: exact credit count, exact grade, and exact subject set equality
-    strict = cred_match and grade_match and subs_match
+    # Strict: exact credit count, exact grade, exact compulsory subjects, and exact electives
+    strict = cred_match and grade_match and subs_match and elec_match
 
-    # Partial: credit within 1, and (if subjects specified) Jaccard >= 0.50
-    if p_subs and r_subs:
-        jaccard = len(p_subs & r_subs) / len(p_subs | r_subs)
+    # Partial: credit within 1, and (if subjects specified) Jaccard >= 0.50 across all mentioned subjects
+    p_all = p_subs | p_elec
+    r_all = r_subs | r_elec
+    if p_all and r_all:
+        jaccard = len(p_all & r_all) / len(p_all | r_all)
         partial = strict or (abs(p_cred_int - r_cred_int) <= 1 and jaccard >= 0.50)
-    elif not p_subs and not r_subs:
+    elif not p_all and not r_all:
         partial = strict or (abs(p_cred_int - r_cred_int) <= 1)
     else:
         partial = False

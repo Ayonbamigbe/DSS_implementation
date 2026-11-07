@@ -1,0 +1,154 @@
+{
+  "evaluation_name": "REPAIRED_SOURCE_SUPPORTED_SUBSET_EVALUATION",
+  "dataset_path": "data/gold_standard/nlp_policy_corpus_v1_2_source_supported_subset.json",
+  "evaluator": "backend.app.nlp.rule_matcher.compare_rules",
+  "total_passages": 11,
+  "total_reference_rules": 24,
+  "total_predicted_rules": 22,
+  "strict_metrics": {
+    "exact_matches": 14,
+    "precision": 0.6364,
+    "recall": 0.5833,
+    "f1_score": 0.6087
+  },
+  "partial_metrics": {
+    "partial_matches": 19,
+    "precision": 0.8636,
+    "recall": 0.7917,
+    "f1_score": 0.8261
+  },
+  "per_passage_breakdown": [
+    {
+      "example_id": "EX_002",
+      "institution": "University of Lagos",
+      "programme": "Medicine and Surgery (MBBS)",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "ref_count": 3,
+      "pred_count": 3,
+      "strict_matches": 2,
+      "partial_matches": 3,
+      "strict_f1": 0.6667,
+      "partial_f1": 1.0
+    },
+    {
+      "example_id": "EX_007",
+      "institution": "University of Lagos",
+      "programme": "Physiotherapy",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "ref_count": 3,
+      "pred_count": 3,
+      "strict_matches": 2,
+      "partial_matches": 3,
+      "strict_f1": 0.6667,
+      "partial_f1": 1.0
+    },
+    {
+      "example_id": "EX_010",
+      "institution": "Bayero University Kano",
+      "programme": "Radiography",
+      "excerpt_type": "CONFIRMED_OFFICIAL_PUBLICATION_EXCERPT",
+      "ref_count": 1,
+      "pred_count": 1,
+      "strict_matches": 1,
+      "partial_matches": 1,
+      "strict_f1": 1.0,
+      "partial_f1": 1.0
+    },
+    {
+      "example_id": "EX_019",
+      "institution": "Federal University of Technology Minna",
+      "programme": "Telecommunication Engineering",
+      "excerpt_type": "CONFIRMED_OFFICIAL_PUBLICATION_EXCERPT",
+      "ref_count": 2,
+      "pred_count": 2,
+      "strict_matches": 2,
+      "partial_matches": 2,
+      "strict_f1": 1.0,
+      "partial_f1": 1.0
+    },
+    {
+      "example_id": "EX_021",
+      "institution": "University of Lagos",
+      "programme": "Computer Science (B.Sc)",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "ref_count": 3,
+      "pred_count": 3,
+      "strict_matches": 1,
+      "partial_matches": 3,
+      "strict_f1": 0.3333,
+      "partial_f1": 1.0
+    },
+    {
+      "example_id": "EX_027",
+      "institution": "University of Lagos",
+      "programme": "Law (LL.B)",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "ref_count": 3,
+      "pred_count": 3,
+      "strict_matches": 1,
+      "partial_matches": 1,
+      "strict_f1": 0.3333,
+      "partial_f1": 0.3333
+    },
+    {
+      "example_id": "EX_031",
+      "institution": "University of Lagos",
+      "programme": "Accounting (B.Sc)",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "ref_count": 3,
+      "pred_count": 3,
+      "strict_matches": 1,
+      "partial_matches": 2,
+      "strict_f1": 0.3333,
+      "partial_f1": 0.6667
+    },
+    {
+      "example_id": "EX_036",
+      "institution": "JAMB National Benchmark",
+      "programme": "General University Directives",
+      "excerpt_type": "CONFIRMED_OFFICIAL_PUBLICATION_EXCERPT",
+      "ref_count": 2,
+      "pred_count": 1,
+      "strict_matches": 1,
+      "partial_matches": 1,
+      "strict_f1": 0.6667,
+      "partial_f1": 0.6667
+    },
+    {
+      "example_id": "EX_041",
+      "institution": "University of Ibadan",
+      "programme": "Pharmacy",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "ref_count": 2,
+      "pred_count": 2,
+      "strict_matches": 2,
+      "partial_matches": 2,
+      "strict_f1": 1.0,
+      "partial_f1": 1.0
+    },
+    {
+      "example_id": "EX_045",
+      "institution": "University of Ibadan",
+      "programme": "Nursing",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "ref_count": 1,
+      "pred_count": 1,
+      "strict_matches": 1,
+      "partial_matches": 1,
+      "strict_f1": 1.0,
+      "partial_f1": 1.0
+    },
+    {
+      "example_id": "EX_050",
+      "institution": "University of Ibadan",
+      "programme": "Theatre Arts",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "ref_count": 1,
+      "pred_count": 0,
+      "strict_matches": 0,
+      "partial_matches": 0,
+      "strict_f1": 0.0,
+      "partial_f1": 0.0
+    }
+  ]
+}

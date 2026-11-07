@@ -335,3 +335,103 @@ def test_normalization_helpers():
     assert normalize_criterion("INSTITUTIONAL_CONCESSION") == "SPECIAL_OVERRIDE"
     assert normalize_operator("ComparisonOperator.GTE") == "GTE"
     assert normalize_operator("gte") == "GTE"
+
+
+def test_mathematics_pass_concession_distinguished_from_compulsory_credit():
+    """
+    Validates that a Mathematics pass concession (e.g. UNN Mass Comm) is represented
+    as a SPECIAL_WAIVER and does NOT match a compulsory credit pass rule.
+    """
+    # 1. Compulsory credit rule (requiring credit in Mathematics)
+    pred_credit = _make_candidate(
+        RuleType.OLEVEL_COMPULSORY, CriterionType.MIN_GRADE, ComparisonOperator.LTE,
+        {"compulsory_subjects": ["English Language", "Literature in English", "Mathematics"], "min_credits": 5}
+    )
+    # 2. Concessional pass rule (allowing pass in Mathematics)
+    ref_concession = {
+        "rule_type": "SPECIAL_WAIVER",
+        "criterion": "SPECIAL_OVERRIDE",
+        "operator": "EQUALS",
+        "target_value": {
+            "waiver_type": "CONCESSIONAL_PASS",
+            "subject": "Mathematics",
+            "allowed_pass": "E8"
+        }
+    }
+    strict, partial = match_rule_pair(pred_credit, ref_concession)
+    assert strict is False, "Compulsory credit rule must not match a concessional pass waiver"
+    assert partial is False
+
+
+def test_elective_subject_group_exact_requirements():
+    """
+    Validates that elective subject groups in O-Level require exact matching
+    of electives list and min_electives count.
+    """
+    comp = ["English Language", "Mathematics", "Physics"]
+    ref_rule = {
+        "rule_type": "OLEVEL_COMPULSORY",
+        "criterion": "COMPULSORY_SUBJECTS",
+        "operator": "SUBSET_OF",
+        "target_value": {
+            "compulsory_subjects": comp,
+            "electives": ["Fine Art", "Technical Drawing"],
+            "min_electives": 1,
+            "min_credits": 5,
+            "min_grade": "C6"
+        }
+    }
+
+    # Exactly matching candidate
+    pred_matching = _make_candidate(
+        RuleType.OLEVEL_COMPULSORY, CriterionType.MIN_GRADE, ComparisonOperator.LTE,
+        {
+            "compulsory_subjects": comp,
+            "electives": ["Fine Art", "Technical Drawing"],
+            "min_electives": 1,
+            "min_credits": 5,
+            "min_grade": "C6"
+        }
+    )
+    strict, partial = match_rule_pair(pred_matching, ref_rule)
+    assert strict is True
+    assert partial is True
+
+    # Candidate with different electives fails strict matching
+    pred_diff_elec = _make_candidate(
+        RuleType.OLEVEL_COMPULSORY, CriterionType.MIN_GRADE, ComparisonOperator.LTE,
+        {
+            "compulsory_subjects": comp,
+            "electives": ["Biology", "Chemistry"],
+            "min_electives": 1,
+            "min_credits": 5,
+            "min_grade": "C6"
+        }
+    )
+    strict_diff, partial_diff = match_rule_pair(pred_diff_elec, ref_rule)
+    assert strict_diff is False
+
+
+def test_ordinary_electives_not_confused_with_waivers():
+    """
+    Validates that ordinary elective options (e.g. Technical Drawing for Building)
+    encoded in OLEVEL_COMPULSORY do NOT match a SPECIAL_WAIVER.
+    """
+    pred_olevel = _make_candidate(
+        RuleType.OLEVEL_COMPULSORY, CriterionType.MIN_GRADE, ComparisonOperator.LTE,
+        {
+            "compulsory_subjects": ["English Language", "Mathematics", "Physics", "Chemistry"],
+            "electives": ["Technical Drawing", "Building Construction"],
+            "min_electives": 1,
+            "min_credits": 5
+        }
+    )
+    ref_waiver = {
+        "rule_type": "SPECIAL_WAIVER",
+        "criterion": "INSTITUTIONAL_CONCESSION",
+        "operator": "EQUALS",
+        "target_value": {"waiver_type": "ELECTIVE_WAIVER", "subject": "Technical Drawing"}
+    }
+    strict, partial = match_rule_pair(pred_olevel, ref_waiver)
+    assert strict is False, "Ordinary elective in OLEVEL_COMPULSORY must not match SPECIAL_WAIVER"
+    assert partial is False

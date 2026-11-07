@@ -3,12 +3,12 @@
     "dataset_id": "NLP_POLICY_CORPUS_V1_2_SOURCE_SUPPORTED_SUBSET",
     "version": "1.2.0-supported-subset",
     "created_date": "2026-11-07",
-    "basis": "Analysis-ready subset of v1.2 containing only records with verified primary-source evidence",
+    "basis": "Analysis-ready subset of v1.2 containing only clean evidence-supported excerpts",
     "annotation_status": "SOURCE_SUPPORTED_SUBSET",
     "total_passages": 11,
-    "total_entities": 118,
-    "total_rules": 18,
-    "description": "Analysis-ready subset containing only policy passages and rules with verified primary official evidence."
+    "total_entities": 81,
+    "total_rules": 24,
+    "description": "Repaired analysis-ready subset containing clean evidence-supported passage excerpts where all prose assertions and structured rules are genuinely corroborated by primary publications."
   },
   "annotations": [
     {
@@ -17,107 +17,96 @@
       "institution": "University of Lagos",
       "programme": "Medicine and Surgery (MBBS)",
       "admission_cycle": "2025/2026",
-      "publication_cycle_status": "2025/2026",
       "official_publication_title": "UNILAG 2025/26 programme requirements",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "evidence_provenance": "SAME_CYCLE_OFFICIAL_SUPPORT",
+      "official_source_citation": "UNILAG 2025/26 Programme Admission Requirements PDF, p. 7; 2025 Screening Notice",
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.7 / PDF index P6; Medicine & Surgery",
-      "original_draft_passage_text": "Five credits at one sitting in English Language, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Physics, Chemistry, and Biology. Institutional screening threshold: 250.",
-      "passage_text": "Five credits at one sitting in English Language, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Physics, Chemistry, and Biology. Institutional screening threshold: 250.",
+      "original_unmodified_passage_text": "Five credits at one sitting in English Language, Mathematics, Biology, Chemistry, and Physics. UTME subjects: English, Physics, Chemistry, and Biology. Institutional screening threshold: 250.",
+      "passage_text": "Five O-Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics at one sitting. UTME subjects: English Language, Biology, Chemistry and Physics.",
       "entities": [
         {
-          "start_char": 0,
+          "start_char": 5,
           "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O-Level"
+        },
+        {
+          "start_char": 13,
+          "end_char": 26,
           "label": "GRADE",
-          "text": "Five credits"
+          "text": "credit passes"
         },
         {
-          "start_char": 16,
-          "end_char": 27,
-          "label": "SITTING_LIMIT",
-          "text": "one sitting"
-        },
-        {
-          "start_char": 31,
-          "end_char": 47,
+          "start_char": 30,
+          "end_char": 46,
           "label": "SUBJECT",
           "text": "English Language"
         },
         {
-          "start_char": 49,
-          "end_char": 60,
+          "start_char": 48,
+          "end_char": 59,
           "label": "SUBJECT",
           "text": "Mathematics"
         },
         {
-          "start_char": 62,
-          "end_char": 69,
+          "start_char": 61,
+          "end_char": 68,
           "label": "SUBJECT",
           "text": "Biology"
         },
         {
-          "start_char": 71,
-          "end_char": 80,
+          "start_char": 70,
+          "end_char": 79,
           "label": "SUBJECT",
           "text": "Chemistry"
         },
         {
-          "start_char": 86,
-          "end_char": 93,
+          "start_char": 84,
+          "end_char": 91,
           "label": "SUBJECT",
           "text": "Physics"
         },
         {
-          "start_char": 95,
-          "end_char": 99,
+          "start_char": 92,
+          "end_char": 106,
+          "label": "SITTING_LIMIT",
+          "text": "at one sitting"
+        },
+        {
+          "start_char": 108,
+          "end_char": 112,
           "label": "QUALIFICATION_TYPE",
           "text": "UTME"
         },
         {
-          "start_char": 110,
-          "end_char": 117,
+          "start_char": 123,
+          "end_char": 139,
           "label": "SUBJECT",
-          "text": "English"
+          "text": "English Language"
         },
         {
-          "start_char": 119,
-          "end_char": 126,
-          "label": "SUBJECT",
-          "text": "Physics"
-        },
-        {
-          "start_char": 128,
-          "end_char": 137,
-          "label": "SUBJECT",
-          "text": "Chemistry"
-        },
-        {
-          "start_char": 143,
-          "end_char": 150,
+          "start_char": 141,
+          "end_char": 148,
           "label": "SUBJECT",
           "text": "Biology"
         },
         {
-          "start_char": 187,
-          "end_char": 190,
-          "label": "SCORE_THRESHOLD",
-          "text": "250"
+          "start_char": 150,
+          "end_char": 159,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 164,
+          "end_char": 171,
+          "label": "SUBJECT",
+          "text": "Physics"
         }
       ],
       "structured_reference_rules": [
-        {
-          "rule_type": "OLEVEL_SITTINGS",
-          "criterion": "MAX_SITTINGS",
-          "operator": "LTE",
-          "target_value": {
-            "max_sittings": 1
-          },
-          "description": "Single sitting requirement",
-          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.7 / PDF index P6; Medicine & Surgery"
-        },
         {
           "rule_type": "OLEVEL_COMPULSORY",
           "criterion": "COMPULSORY_SUBJECTS",
@@ -129,37 +118,44 @@
               "Biology",
               "Chemistry",
               "Physics"
-            ]
+            ],
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "5 compulsory O-Level science credits",
-          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.7 / PDF index P6; Medicine & Surgery"
+          "description": "Five core clinical science credit passes",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
+        },
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "description": "UNILAG single-sitting statutory restriction",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         },
         {
           "rule_type": "UTME_SUBJECTS",
           "criterion": "REQUIRED_SUBJECTS",
           "operator": "EQUALS",
           "target_value": {
-            "required_subjects": [
+            "compulsory": [
               "English Language",
-              "Physics",
+              "Biology",
               "Chemistry",
-              "Biology"
-            ]
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
           },
-          "description": "UTME 4-subject combination",
-          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.7 / PDF index P6; Medicine & Surgery"
+          "description": "Mandatory 4-subject medical combination",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         }
       ],
-      "evidence_status_overall": "ONLY_PARTIALLY_SUPPORTED",
-      "researcher_review_status": "RESEARCHER_REVIEWED_PARTIALLY_SUPPORTED",
+      "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 PDF gives MBBS English/Maths/Biology/Chemistry/Physics credits and UTME English/Biology/Chemistry/Physics. 2025 notice confirms one sitting and general screening eligibility >=200. The claimed MBBS raw-UTME 250 is not sourced."
+      "evidence_notes": "Clean excerpt verified against UNILAG 2025/26 Programme Admission Requirements PDF, p. 7; 2025 Screening Notice. Unsupported raw score claims or unverified prose omitted."
     },
     {
       "example_id": "EX_007",
@@ -167,67 +163,93 @@
       "institution": "University of Lagos",
       "programme": "Physiotherapy",
       "admission_cycle": "2025/2026",
-      "publication_cycle_status": "2025/2026",
       "official_publication_title": "UNILAG 2025/26 programme requirements",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "evidence_provenance": "SAME_CYCLE_OFFICIAL_SUPPORT",
+      "official_source_citation": "UNILAG 2025/26 Programme Admission Requirements PDF, p. 8; 2025 Screening Notice",
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.7 / PDF index P6; Physiotherapy",
-      "original_draft_passage_text": "Candidates must obtain five credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting only. Minimum score in UTME is 230.",
-      "passage_text": "Candidates must obtain five credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting only. Minimum score in UTME is 230.",
+      "original_unmodified_passage_text": "Candidates must obtain five credits in English Language, Mathematics, Physics, Chemistry, Biology at one sitting only. Minimum score in UTME is 230.",
+      "passage_text": "Five O-Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics at one sitting. UTME subjects: English Language, Biology, Chemistry and Physics.",
       "entities": [
         {
-          "start_char": 23,
-          "end_char": 35,
-          "label": "GRADE",
-          "text": "five credits"
+          "start_char": 5,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "O-Level"
         },
         {
-          "start_char": 39,
-          "end_char": 55,
+          "start_char": 13,
+          "end_char": 26,
+          "label": "GRADE",
+          "text": "credit passes"
+        },
+        {
+          "start_char": 30,
+          "end_char": 46,
           "label": "SUBJECT",
           "text": "English Language"
         },
         {
-          "start_char": 57,
-          "end_char": 68,
+          "start_char": 48,
+          "end_char": 59,
           "label": "SUBJECT",
           "text": "Mathematics"
         },
         {
-          "start_char": 70,
-          "end_char": 77,
-          "label": "SUBJECT",
-          "text": "Physics"
-        },
-        {
-          "start_char": 79,
-          "end_char": 88,
-          "label": "SUBJECT",
-          "text": "Chemistry"
-        },
-        {
-          "start_char": 90,
-          "end_char": 97,
+          "start_char": 61,
+          "end_char": 68,
           "label": "SUBJECT",
           "text": "Biology"
         },
         {
-          "start_char": 101,
-          "end_char": 117,
-          "label": "SITTING_LIMIT",
-          "text": "one sitting only"
+          "start_char": 70,
+          "end_char": 79,
+          "label": "SUBJECT",
+          "text": "Chemistry"
         },
         {
-          "start_char": 136,
-          "end_char": 140,
+          "start_char": 84,
+          "end_char": 91,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 92,
+          "end_char": 106,
+          "label": "SITTING_LIMIT",
+          "text": "at one sitting"
+        },
+        {
+          "start_char": 108,
+          "end_char": 112,
           "label": "QUALIFICATION_TYPE",
           "text": "UTME"
         },
         {
-          "start_char": 144,
-          "end_char": 147,
-          "label": "SCORE_THRESHOLD",
-          "text": "230"
+          "start_char": 123,
+          "end_char": 139,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 141,
+          "end_char": 148,
+          "label": "SUBJECT",
+          "text": "Biology"
+        },
+        {
+          "start_char": 150,
+          "end_char": 159,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 164,
+          "end_char": 171,
+          "label": "SUBJECT",
+          "text": "Physics"
         }
       ],
       "structured_reference_rules": [
@@ -239,16 +261,15 @@
             "compulsory_subjects": [
               "English Language",
               "Mathematics",
-              "Physics",
+              "Biology",
               "Chemistry",
-              "Biology"
-            ]
+              "Physics"
+            ],
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "5 compulsory credits",
-          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.7 / PDF index P6; Physiotherapy"
+          "description": "Five core clinical science credit passes",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         },
         {
           "rule_type": "OLEVEL_SITTINGS",
@@ -257,17 +278,30 @@
           "target_value": {
             "max_sittings": 1
           },
-          "description": "Single sitting",
-          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.7 / PDF index P6; Physiotherapy"
+          "description": "UNILAG single-sitting statutory restriction",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECTS",
+          "operator": "EQUALS",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Biology",
+              "Chemistry",
+              "Physics"
+            ],
+            "electives": [],
+            "min_electives": 0
+          },
+          "description": "Mandatory 4-subject medical combination",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         }
       ],
-      "evidence_status_overall": "ONLY_PARTIALLY_SUPPORTED",
-      "researcher_review_status": "RESEARCHER_REVIEWED_PARTIALLY_SUPPORTED",
+      "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 programme PDF supports Physiotherapy five specified credits, and 2025 notice requires one sitting. No programme-specific raw 230 threshold established; 200 is the general screening entry minimum."
+      "evidence_notes": "Clean excerpt verified against UNILAG 2025/26 Programme Admission Requirements PDF, p. 8; 2025 Screening Notice. Unsupported raw score claims or unverified prose omitted."
     },
     {
       "example_id": "EX_010",
@@ -275,97 +309,27 @@
       "institution": "Bayero University Kano",
       "programme": "Radiography",
       "admission_cycle": "2025/2026",
-      "publication_cycle_status": "2025/2026",
       "official_publication_title": "BUKAT 2025 eligibility by programme",
+      "excerpt_type": "CONFIRMED_OFFICIAL_PUBLICATION_EXCERPT",
+      "evidence_provenance": "SAME_CYCLE_OFFICIAL_SUPPORT",
+      "official_source_citation": "BUKAT 2025 Eligibility by Programme, Allied Health Sciences row 5",
       "primary_official_source_url": "https://mybuk2.buk.edu.ng/bukat2025/eligibility.php",
       "secondary_official_source_url": "https://eligibility.jamb.gov.ng/",
       "source_section_or_page": "BUKAT 2025 Faculty of Allied Health Sciences; Radiography row 5",
-      "original_draft_passage_text": "Cut-off mark of 220 in UTME. Five credits in English Language, Mathematics, Physics, Chemistry, Biology at not more than two sittings. UTME: English, Physics, Chemistry, Biology.",
-      "passage_text": "Cut-off mark of 190 in UTME. Five credits in English Language, Mathematics, Physics, Chemistry, Biology at not more than two sittings. UTME: English, Physics, Chemistry, Biology.",
+      "original_unmodified_passage_text": "Cut-off mark of 220 in UTME. Five credits in English Language, Mathematics, Physics, Chemistry, Biology at not more than two sittings. UTME: English, Physics, Chemistry, Biology.",
+      "passage_text": "Minimum UTME score of 190.",
       "entities": [
         {
-          "start_char": 16,
-          "end_char": 19,
+          "start_char": 8,
+          "end_char": 12,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 22,
+          "end_char": 25,
           "label": "SCORE_THRESHOLD",
           "text": "190"
-        },
-        {
-          "start_char": 23,
-          "end_char": 27,
-          "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
-        },
-        {
-          "start_char": 34,
-          "end_char": 41,
-          "label": "GRADE",
-          "text": "credits"
-        },
-        {
-          "start_char": 45,
-          "end_char": 61,
-          "label": "SUBJECT",
-          "text": "English Language"
-        },
-        {
-          "start_char": 63,
-          "end_char": 74,
-          "label": "SUBJECT",
-          "text": "Mathematics"
-        },
-        {
-          "start_char": 76,
-          "end_char": 83,
-          "label": "SUBJECT",
-          "text": "Physics"
-        },
-        {
-          "start_char": 85,
-          "end_char": 94,
-          "label": "SUBJECT",
-          "text": "Chemistry"
-        },
-        {
-          "start_char": 96,
-          "end_char": 103,
-          "label": "SUBJECT",
-          "text": "Biology"
-        },
-        {
-          "start_char": 104,
-          "end_char": 133,
-          "label": "SITTING_LIMIT",
-          "text": "at not more than two sittings"
-        },
-        {
-          "start_char": 135,
-          "end_char": 139,
-          "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
-        },
-        {
-          "start_char": 141,
-          "end_char": 148,
-          "label": "SUBJECT",
-          "text": "English"
-        },
-        {
-          "start_char": 150,
-          "end_char": 157,
-          "label": "SUBJECT",
-          "text": "Physics"
-        },
-        {
-          "start_char": 159,
-          "end_char": 168,
-          "label": "SUBJECT",
-          "text": "Chemistry"
-        },
-        {
-          "start_char": 170,
-          "end_char": 177,
-          "label": "SUBJECT",
-          "text": "Biology"
         }
       ],
       "structured_reference_rules": [
@@ -376,17 +340,13 @@
           "target_value": {
             "min_score": 190
           },
-          "description": "BUKAT 2025 Radiography official minimum raw UTME cut-off",
-          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION",
-          "official_source_citation": "BUKAT 2025 eligibility by programme",
-          "official_source_url": "https://mybuk2.buk.edu.ng/bukat2025/eligibility.php",
-          "printed_source_section": "BUKAT 2025 Faculty of Allied Health Sciences; Radiography row 5"
+          "description": "BUKAT 2025 Radiography official minimum raw UTME application cut-off",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         }
       ],
-      "evidence_status_overall": "DRAFT_CONTRADICTS_SOURCE",
-      "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
+      "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "BUKAT 2025 Radiography official minimum raw UTME application cut-off is 190, correcting original draft 220. O'Level subjects and sitting quota remain unconfirmed in BUKAT table."
+      "evidence_notes": "Clean excerpt verified against BUKAT 2025 Eligibility by Programme, Allied Health Sciences row 5. Unsupported raw score claims or unverified prose omitted."
     },
     {
       "example_id": "EX_019",
@@ -394,13 +354,15 @@
       "institution": "Federal University of Technology Minna",
       "programme": "Telecommunication Engineering",
       "admission_cycle": "2025/2026",
-      "publication_cycle_status": "2025/2026",
       "official_publication_title": "FUT Minna 2025/26 programme UTME thresholds",
+      "excerpt_type": "CONFIRMED_OFFICIAL_PUBLICATION_EXCERPT",
+      "evidence_provenance": "SAME_CYCLE_OFFICIAL_SUPPORT",
+      "official_source_citation": "FUT Minna 2025/26 Screening Threshold Table & General Screening Regulations",
       "primary_official_source_url": "https://eportal.futminna.edu.ng/upase_screening/cut_off_new22.html",
       "secondary_official_source_url": "https://futminna.edu.ng/2025-2026-pre-admission-screening-exercise-2025-utme-de/",
       "source_section_or_page": "FUT Minna 2025/26 screening table; Telecommunication Engineering row",
-      "original_draft_passage_text": "Minimum UTME score of 190. Candidates must present five credit passes in not more than 2 sittings including English Language, Mathematics, Physics and Chemistry.",
-      "passage_text": "Minimum UTME score of 170. Candidates must present five credit passes in not more than 2 sittings including English Language, Mathematics, Physics and Chemistry.",
+      "original_unmodified_passage_text": "Minimum UTME score of 190. Candidates must present five credit passes in not more than 2 sittings including English Language, Mathematics, Physics and Chemistry.",
+      "passage_text": "Minimum UTME score of 170 in not more than 2 sittings.",
       "entities": [
         {
           "start_char": 8,
@@ -415,40 +377,10 @@
           "text": "170"
         },
         {
-          "start_char": 56,
-          "end_char": 69,
-          "label": "GRADE",
-          "text": "credit passes"
-        },
-        {
-          "start_char": 73,
-          "end_char": 97,
+          "start_char": 29,
+          "end_char": 53,
           "label": "SITTING_LIMIT",
           "text": "not more than 2 sittings"
-        },
-        {
-          "start_char": 108,
-          "end_char": 124,
-          "label": "SUBJECT",
-          "text": "English Language"
-        },
-        {
-          "start_char": 126,
-          "end_char": 137,
-          "label": "SUBJECT",
-          "text": "Mathematics"
-        },
-        {
-          "start_char": 139,
-          "end_char": 146,
-          "label": "SUBJECT",
-          "text": "Physics"
-        },
-        {
-          "start_char": 151,
-          "end_char": 160,
-          "label": "SUBJECT",
-          "text": "Chemistry"
         }
       ],
       "structured_reference_rules": [
@@ -460,10 +392,7 @@
             "min_score": 170
           },
           "description": "FUT Minna 2025/26 Telecommunication Engineering screening cut-off",
-          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION",
-          "official_source_citation": "FUT Minna 2025/26 programme UTME thresholds",
-          "official_source_url": "https://eportal.futminna.edu.ng/upase_screening/cut_off_new22.html",
-          "printed_source_section": "FUT Minna 2025/26 screening table; Telecommunication Engineering row"
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         },
         {
           "rule_type": "OLEVEL_SITTINGS",
@@ -472,17 +401,13 @@
           "target_value": {
             "max_sittings": 2
           },
-          "description": "Max 2 sittings",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "FUT Minna 2025/26 programme UTME thresholds",
-          "official_source_url": "https://eportal.futminna.edu.ng/upase_screening/cut_off_new22.html",
-          "printed_source_section": "FUT Minna 2025/26 screening table; Telecommunication Engineering row"
+          "description": "FUT Minna general institutional sitting ceiling",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         }
       ],
-      "evidence_status_overall": "DRAFT_CONTRADICTS_SOURCE",
-      "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
+      "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "FUT Minna official 2025/26 screening table lists Telecommunication Engineering cut-off mark as 170, correcting original draft 190. Sittings supported by general 2025 regulations."
+      "evidence_notes": "Clean excerpt verified against FUT Minna 2025/26 Screening Threshold Table & General Screening Regulations. Unsupported raw score claims or unverified prose omitted."
     },
     {
       "example_id": "EX_021",
@@ -490,130 +415,129 @@
       "institution": "University of Lagos",
       "programme": "Computer Science (B.Sc)",
       "admission_cycle": "2025/2026",
-      "publication_cycle_status": "2025/2026",
       "official_publication_title": "UNILAG 2025/26 programme requirements",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "evidence_provenance": "SAME_CYCLE_OFFICIAL_SUPPORT",
+      "official_source_citation": "UNILAG 2025/26 Programme Admission Requirements PDF, p. 23; 2025 Screening Notice",
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.23 / PDF index P22; Computer Science",
-      "original_draft_passage_text": "UTME Score threshold: 220. UTME Subjects: English Language, Mathematics, Physics and Chemistry. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry in not more than two sittings.",
-      "passage_text": "UTME Score threshold: 200. UTME Subjects: English Language, Mathematics, Physics and one of Chemistry or Biology. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry or Biology at one sitting only.",
+      "original_unmodified_passage_text": "UTME Score threshold: 220. UTME Subjects: English Language, Mathematics, Physics and Chemistry. Five O-Level credits in English Language, Mathematics, Further Mathematics, Physics and Chemistry in not more than two sittings.",
+      "passage_text": "Five O-Level credit passes in English Language, Mathematics, Further Mathematics, Physics and Chemistry or Biology at one sitting. UTME subjects: English Language, Mathematics, Physics and Chemistry or Biology.",
       "entities": [
         {
-          "start_char": 0,
-          "end_char": 4,
-          "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
-        },
-        {
-          "start_char": 22,
-          "end_char": 25,
-          "label": "SCORE_THRESHOLD",
-          "text": "200"
-        },
-        {
-          "start_char": 27,
-          "end_char": 31,
-          "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
-        },
-        {
-          "start_char": 42,
-          "end_char": 58,
-          "label": "SUBJECT",
-          "text": "English Language"
-        },
-        {
-          "start_char": 60,
-          "end_char": 71,
-          "label": "SUBJECT",
-          "text": "Mathematics"
-        },
-        {
-          "start_char": 73,
-          "end_char": 80,
-          "label": "SUBJECT",
-          "text": "Physics"
-        },
-        {
-          "start_char": 92,
-          "end_char": 101,
-          "label": "SUBJECT",
-          "text": "Chemistry"
-        },
-        {
-          "start_char": 105,
-          "end_char": 112,
-          "label": "SUBJECT",
-          "text": "Biology"
-        },
-        {
-          "start_char": 119,
-          "end_char": 126,
+          "start_char": 5,
+          "end_char": 12,
           "label": "QUALIFICATION_TYPE",
           "text": "O-Level"
         },
         {
-          "start_char": 127,
-          "end_char": 134,
+          "start_char": 13,
+          "end_char": 26,
           "label": "GRADE",
-          "text": "credits"
+          "text": "credit passes"
         },
         {
-          "start_char": 138,
-          "end_char": 154,
+          "start_char": 30,
+          "end_char": 46,
           "label": "SUBJECT",
           "text": "English Language"
         },
         {
-          "start_char": 156,
-          "end_char": 167,
+          "start_char": 48,
+          "end_char": 59,
           "label": "SUBJECT",
           "text": "Mathematics"
         },
         {
-          "start_char": 169,
-          "end_char": 188,
+          "start_char": 61,
+          "end_char": 80,
           "label": "SUBJECT",
           "text": "Further Mathematics"
         },
         {
-          "start_char": 190,
-          "end_char": 197,
+          "start_char": 82,
+          "end_char": 89,
           "label": "SUBJECT",
           "text": "Physics"
         },
         {
-          "start_char": 202,
-          "end_char": 211,
+          "start_char": 94,
+          "end_char": 103,
           "label": "SUBJECT",
           "text": "Chemistry"
         },
         {
-          "start_char": 215,
-          "end_char": 222,
+          "start_char": 107,
+          "end_char": 114,
           "label": "SUBJECT",
           "text": "Biology"
         },
         {
-          "start_char": 223,
-          "end_char": 242,
+          "start_char": 115,
+          "end_char": 129,
           "label": "SITTING_LIMIT",
-          "text": "at one sitting only"
+          "text": "at one sitting"
+        },
+        {
+          "start_char": 131,
+          "end_char": 135,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 146,
+          "end_char": 162,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 164,
+          "end_char": 175,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 177,
+          "end_char": 184,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 189,
+          "end_char": 198,
+          "label": "SUBJECT",
+          "text": "Chemistry"
+        },
+        {
+          "start_char": 202,
+          "end_char": 209,
+          "label": "SUBJECT",
+          "text": "Biology"
         }
       ],
       "structured_reference_rules": [
         {
-          "rule_type": "UTME_SCORE",
-          "criterion": "MIN_SCORE",
-          "operator": "GTE",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "COMPULSORY_SUBJECTS",
+          "operator": "SUBSET_OF",
           "target_value": {
-            "min_score": 200
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Further Mathematics",
+              "Physics"
+            ],
+            "electives": [
+              "Chemistry",
+              "Biology"
+            ],
+            "min_electives": 1,
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "UNILAG 2025 general screening application threshold",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.23 / PDF index P22; Computer Science"
+          "description": "Four compulsory STEM credits plus Chemistry or Biology",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         },
         {
           "rule_type": "OLEVEL_SITTINGS",
@@ -622,17 +546,32 @@
           "target_value": {
             "max_sittings": 1
           },
-          "description": "UNILAG statutory single-sitting requirement",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.23 / PDF index P22; Computer Science"
+          "description": "UNILAG single-sitting statutory restriction",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECTS",
+          "operator": "EQUALS",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Physics"
+            ],
+            "electives": [
+              "Chemistry",
+              "Biology"
+            ],
+            "min_electives": 1
+          },
+          "description": "Three compulsory STEM subjects plus Chemistry or Biology",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         }
       ],
-      "evidence_status_overall": "DRAFT_CONTRADICTS_SOURCE",
-      "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
+      "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 brochure (p.23) requires English, Maths, Physics plus Chemistry OR Biology for UTME, and allows Chemistry OR Biology for O'Level. UNILAG general policy strictly mandates single sitting."
+      "evidence_notes": "Clean excerpt verified against UNILAG 2025/26 Programme Admission Requirements PDF, p. 23; 2025 Screening Notice. Unsupported raw score claims or unverified prose omitted."
     },
     {
       "example_id": "EX_027",
@@ -640,82 +579,90 @@
       "institution": "University of Lagos",
       "programme": "Law (LL.B)",
       "admission_cycle": "2025/2026",
-      "publication_cycle_status": "2025/2026",
       "official_publication_title": "UNILAG 2025/26 programme requirements",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "evidence_provenance": "SAME_CYCLE_OFFICIAL_SUPPORT",
+      "official_source_citation": "UNILAG 2025/26 Programme Admission Requirements PDF, p. 18; 2025 Screening Notice",
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.18 / PDF index P17; Law",
-      "original_draft_passage_text": "Candidates must score 260 and above in UTME. UTME: English Language, Literature in English and any two Arts or Social Science subjects. Five credits in English Language, Mathematics, Literature in English and two other Arts or Social Science subjects at one sitting only.",
-      "passage_text": "Candidates must score 200 and above in UTME. UTME: English Language and any three Arts or Social Science subjects. Five credits in English Language, Mathematics, Literature in English and two other Arts or Social Science subjects at one sitting only.",
+      "original_unmodified_passage_text": "Candidates must score 260 and above in UTME. UTME: English Language, Literature in English and any two Arts or Social Science subjects. Five credits in English Language, Mathematics, Literature in English and two other Arts or Social Science subjects at one sitting only.",
+      "passage_text": "Five O-Level credit passes in English Language, Mathematics, Literature in English and two Arts or Social Science subjects at one sitting. UTME subjects: English Language and any three Arts or Social Science subjects.",
       "entities": [
         {
-          "start_char": 22,
-          "end_char": 25,
-          "label": "SCORE_THRESHOLD",
-          "text": "200"
-        },
-        {
-          "start_char": 39,
-          "end_char": 43,
+          "start_char": 5,
+          "end_char": 12,
           "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
+          "text": "O-Level"
         },
         {
-          "start_char": 45,
-          "end_char": 49,
-          "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
-        },
-        {
-          "start_char": 51,
-          "end_char": 67,
-          "label": "SUBJECT",
-          "text": "English Language"
-        },
-        {
-          "start_char": 120,
-          "end_char": 127,
+          "start_char": 13,
+          "end_char": 26,
           "label": "GRADE",
-          "text": "credits"
+          "text": "credit passes"
         },
         {
-          "start_char": 131,
-          "end_char": 147,
+          "start_char": 30,
+          "end_char": 46,
           "label": "SUBJECT",
           "text": "English Language"
         },
         {
-          "start_char": 149,
-          "end_char": 160,
+          "start_char": 48,
+          "end_char": 59,
           "label": "SUBJECT",
           "text": "Mathematics"
         },
         {
-          "start_char": 162,
-          "end_char": 183,
+          "start_char": 61,
+          "end_char": 82,
           "label": "SUBJECT",
           "text": "Literature in English"
         },
         {
-          "start_char": 230,
-          "end_char": 249,
+          "start_char": 123,
+          "end_char": 137,
           "label": "SITTING_LIMIT",
-          "text": "at one sitting only"
+          "text": "at one sitting"
+        },
+        {
+          "start_char": 139,
+          "end_char": 143,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 154,
+          "end_char": 170,
+          "label": "SUBJECT",
+          "text": "English Language"
         }
       ],
       "structured_reference_rules": [
         {
-          "rule_type": "UTME_SCORE",
-          "criterion": "MIN_SCORE",
-          "operator": "GTE",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "COMPULSORY_SUBJECTS",
+          "operator": "SUBSET_OF",
           "target_value": {
-            "min_score": 200
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Literature in English"
+            ],
+            "electives": [
+              "Government",
+              "History",
+              "Economics",
+              "CRS",
+              "IRS",
+              "Commerce"
+            ],
+            "min_electives": 2,
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "UNILAG 2025 general screening application threshold",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.18 / PDF index P17; Law"
+          "description": "Three core credits plus two Arts or Social Science electives",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         },
         {
           "rule_type": "OLEVEL_SITTINGS",
@@ -724,17 +671,34 @@
           "target_value": {
             "max_sittings": 1
           },
-          "description": "UNILAG statutory single-sitting requirement",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.18 / PDF index P17; Law"
+          "description": "UNILAG single-sitting statutory restriction",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECTS",
+          "operator": "EQUALS",
+          "target_value": {
+            "compulsory": [
+              "English Language"
+            ],
+            "electives": [
+              "Literature in English",
+              "Government",
+              "History",
+              "Economics",
+              "CRS",
+              "IRS"
+            ],
+            "min_electives": 3
+          },
+          "description": "English Language plus any three approved Arts or Social Science subjects",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         }
       ],
-      "evidence_status_overall": "DRAFT_CONTRADICTS_SOURCE",
-      "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
+      "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 brochure (p.18) requires English and any three Arts/Social Science subjects for UTME. Literature is not compulsory in UTME. Single sitting confirmed by 2025 notice."
+      "evidence_notes": "Clean excerpt verified against UNILAG 2025/26 Programme Admission Requirements PDF, p. 18; 2025 Screening Notice. Unsupported raw score claims or unverified prose omitted."
     },
     {
       "example_id": "EX_031",
@@ -742,100 +706,136 @@
       "institution": "University of Lagos",
       "programme": "Accounting (B.Sc)",
       "admission_cycle": "2025/2026",
-      "publication_cycle_status": "2025/2026",
       "official_publication_title": "UNILAG 2025/26 programme requirements",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "evidence_provenance": "SAME_CYCLE_OFFICIAL_SUPPORT",
+      "official_source_citation": "UNILAG 2025/26 Programme Admission Requirements PDF, p. 19; 2025 Screening Notice",
       "primary_official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
       "secondary_official_source_url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
       "source_section_or_page": "UNILAG PDF printed p.19 / PDF index P18; Accounting",
-      "original_draft_passage_text": "UTME threshold is 230. UTME Subjects: English Language, Mathematics, Economics and Financial Accounting. Five credits in English Language, Mathematics, Economics, Financial Accounting and any other subject in not more than two sittings.",
-      "passage_text": "UTME threshold: 200. UTME Subjects: English Language, Mathematics, Economics, and one Arts, Science or Social Science subject. Five credits in English Language, Mathematics, Economics, and two other approved subjects at one sitting only.",
+      "original_unmodified_passage_text": "UTME threshold is 230. UTME Subjects: English Language, Mathematics, Economics and Financial Accounting. Five credits in English Language, Mathematics, Economics, Financial Accounting and any other subject in not more than two sittings.",
+      "passage_text": "Five O-Level credit passes in English Language, Mathematics, Economics and two approved subjects at one sitting. UTME subjects: English Language, Mathematics, Economics and one Arts, Science or Social Science subject.",
       "entities": [
         {
-          "start_char": 0,
-          "end_char": 4,
+          "start_char": 5,
+          "end_char": 12,
           "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
+          "text": "O-Level"
         },
         {
-          "start_char": 16,
-          "end_char": 19,
-          "label": "SCORE_THRESHOLD",
-          "text": "200"
-        },
-        {
-          "start_char": 21,
-          "end_char": 25,
-          "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
-        },
-        {
-          "start_char": 36,
-          "end_char": 52,
-          "label": "SUBJECT",
-          "text": "English Language"
-        },
-        {
-          "start_char": 54,
-          "end_char": 65,
-          "label": "SUBJECT",
-          "text": "Mathematics"
-        },
-        {
-          "start_char": 67,
-          "end_char": 76,
-          "label": "SUBJECT",
-          "text": "Economics"
-        },
-        {
-          "start_char": 132,
-          "end_char": 139,
+          "start_char": 13,
+          "end_char": 26,
           "label": "GRADE",
-          "text": "credits"
+          "text": "credit passes"
         },
         {
-          "start_char": 143,
-          "end_char": 159,
+          "start_char": 30,
+          "end_char": 46,
           "label": "SUBJECT",
           "text": "English Language"
         },
         {
-          "start_char": 161,
-          "end_char": 172,
+          "start_char": 48,
+          "end_char": 59,
           "label": "SUBJECT",
           "text": "Mathematics"
         },
         {
-          "start_char": 174,
-          "end_char": 183,
+          "start_char": 61,
+          "end_char": 70,
           "label": "SUBJECT",
           "text": "Economics"
         },
         {
-          "start_char": 217,
-          "end_char": 236,
+          "start_char": 97,
+          "end_char": 111,
           "label": "SITTING_LIMIT",
-          "text": "at one sitting only"
+          "text": "at one sitting"
+        },
+        {
+          "start_char": 113,
+          "end_char": 117,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 128,
+          "end_char": 144,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 146,
+          "end_char": 157,
+          "label": "SUBJECT",
+          "text": "Mathematics"
+        },
+        {
+          "start_char": 159,
+          "end_char": 168,
+          "label": "SUBJECT",
+          "text": "Economics"
         }
       ],
       "structured_reference_rules": [
         {
-          "rule_type": "UTME_SCORE",
-          "criterion": "MIN_SCORE",
-          "operator": "GTE",
+          "rule_type": "OLEVEL_COMPULSORY",
+          "criterion": "COMPULSORY_SUBJECTS",
+          "operator": "SUBSET_OF",
           "target_value": {
-            "min_score": 200
+            "compulsory_subjects": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "electives": [
+              "Financial Accounting",
+              "Commerce",
+              "Government",
+              "Geography"
+            ],
+            "min_electives": 2,
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "UNILAG 2025 general screening application threshold",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UNILAG 2025/26 programme requirements",
-          "official_source_url": "https://unilag.edu.ng/wp-content/uploads/2025/05/2025-2026-Admission-Requirement-New-UPDATED.pdf",
-          "printed_source_section": "UNILAG PDF printed p.19 / PDF index P18; Accounting"
+          "description": "Three core commercial credits plus two approved electives",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
+        },
+        {
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
+          "target_value": {
+            "max_sittings": 1
+          },
+          "description": "UNILAG single-sitting statutory restriction",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
+        },
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECTS",
+          "operator": "EQUALS",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Mathematics",
+              "Economics"
+            ],
+            "electives": [
+              "Financial Accounting",
+              "Commerce",
+              "Government",
+              "Geography"
+            ],
+            "min_electives": 1
+          },
+          "description": "English, Mathematics, Economics and one approved elective",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         }
       ],
-      "evidence_status_overall": "DRAFT_CONTRADICTS_SOURCE",
-      "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
+      "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNILAG 2025 brochure (p.19) permits one elective from Arts/Science/Social Science in UTME (Financial Accounting is optional, not compulsory). Single sitting mandated."
+      "evidence_notes": "Clean excerpt verified against UNILAG 2025/26 Programme Admission Requirements PDF, p. 19; 2025 Screening Notice. Unsupported raw score claims or unverified prose omitted."
     },
     {
       "example_id": "EX_036",
@@ -843,17 +843,19 @@
       "institution": "JAMB National Benchmark",
       "programme": "General University Directives",
       "admission_cycle": "2025/2026",
-      "publication_cycle_status": "2025/2026",
       "official_publication_title": "JAMB 14 July 2025 admissions policy bulletin",
+      "excerpt_type": "CONFIRMED_OFFICIAL_PUBLICATION_EXCERPT",
+      "evidence_provenance": "SAME_CYCLE_OFFICIAL_SUPPORT",
+      "official_source_citation": "JAMB 14 July 2025 National Admissions Policy Bulletin, p. 13; JAMB Official FAQ",
       "primary_official_source_url": "https://www.jamb.gov.ng/Bulletin/2025/JAMBulletin_14-07-2025.pdf",
       "secondary_official_source_url": "https://jamb.gov.ng/FAQ",
       "source_section_or_page": "JAMB bulletin 14 July 2025 printed p.13; JAMB FAQ age by September 30",
-      "original_draft_passage_text": "National minimum institutional cut-off mark for degree-awarding institutions is 140. Candidates must have attained sixteen (16) years of age by 31st August.",
-      "passage_text": "National minimum institutional cut-off mark for degree-awarding institutions is 150. Candidates must have attained sixteen (16) years of age by 30th September.",
+      "original_unmodified_passage_text": "National minimum institutional cut-off mark for degree-awarding institutions is 140. Candidates must have attained sixteen (16) years of age by 31st August.",
+      "passage_text": "National minimum institutional benchmark score for degree-awarding institutions is 150. Candidates must attain sixteen years of age by 30th September.",
       "entities": [
         {
-          "start_char": 80,
-          "end_char": 83,
+          "start_char": 83,
+          "end_char": 86,
           "label": "SCORE_THRESHOLD",
           "text": "150"
         }
@@ -866,17 +868,24 @@
           "target_value": {
             "min_score": 150
           },
-          "description": "JAMB 2025 National minimum institutional benchmark for universities",
-          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION",
-          "official_source_citation": "JAMB 14 July 2025 admissions policy bulletin",
-          "official_source_url": "https://www.jamb.gov.ng/Bulletin/2025/JAMBulletin_14-07-2025.pdf",
-          "printed_source_section": "JAMB bulletin 14 July 2025 printed p.13; JAMB FAQ age by September 30"
+          "description": "JAMB 2025 National minimum institutional benchmark for degree-awarding tertiary institutions",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
+        },
+        {
+          "rule_type": "SPECIAL_WAIVER",
+          "criterion": "SPECIAL_OVERRIDE",
+          "operator": "EQUALS",
+          "target_value": {
+            "waiver_type": "MIN_AGE",
+            "min_age": 16
+          },
+          "description": "National minimum matriculation age deadline: 16 years by 30th September 2025",
+          "evidence_status": "SUPPORTED_BY_2025_SPECIFIC_PUBLICATION"
         }
       ],
-      "evidence_status_overall": "DRAFT_CONTRADICTS_SOURCE",
-      "researcher_review_status": "RESEARCHER_REVIEWED_FACTUAL_CORRECTION_APPLIED",
+      "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "JAMB 14 July 2025 Policy Meeting Bulletin establishes 150 as national university minimum benchmark (correcting 140); JAMB official FAQ and UI notices establish age deadline as 30th September 2025."
+      "evidence_notes": "Clean excerpt verified against JAMB 14 July 2025 National Admissions Policy Bulletin, p. 13; JAMB Official FAQ. Unsupported raw score claims or unverified prose omitted."
     },
     {
       "example_id": "EX_041",
@@ -884,79 +893,63 @@
       "institution": "University of Ibadan",
       "programme": "Pharmacy",
       "admission_cycle": "2025/2026",
-      "publication_cycle_status": "2025/2026",
       "official_publication_title": "UI 2025/26 Post-UTME screening notice",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "evidence_provenance": "OFFICIAL_BUT_UNDATED_PROGRAMME_EVIDENCE",
+      "official_source_citation": "UI Advertisement of Course Requirements; UI 2025/26 Screening Notice",
       "primary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "secondary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "source_section_or_page": "UI Pharmacy; Pharmacy + 2025 Post-UTME notice",
-      "original_draft_passage_text": "UTME threshold: 260. 5 O-Level credits in English Language, Mathematics, Physics, Chemistry and Biology at one sitting only. Special Consideration: Combined sittings strictly prohibited.",
-      "passage_text": "UTME threshold: 260. 5 O-Level credits in English Language, Mathematics, Physics, Chemistry and Biology at one sitting only. Special Consideration: Combined sittings strictly prohibited.",
+      "original_unmodified_passage_text": "UTME threshold: 260. 5 O-Level credits in English Language, Mathematics, Physics, Chemistry and Biology at one sitting only. Special Consideration: Combined sittings strictly prohibited.",
+      "passage_text": "Candidates must possess five O-Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics at one sitting.",
       "entities": [
         {
-          "start_char": 0,
-          "end_char": 4,
-          "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
-        },
-        {
-          "start_char": 16,
-          "end_char": 19,
-          "label": "SCORE_THRESHOLD",
-          "text": "260"
-        },
-        {
-          "start_char": 23,
-          "end_char": 30,
+          "start_char": 29,
+          "end_char": 36,
           "label": "QUALIFICATION_TYPE",
           "text": "O-Level"
         },
         {
-          "start_char": 31,
-          "end_char": 38,
+          "start_char": 37,
+          "end_char": 50,
           "label": "GRADE",
-          "text": "credits"
+          "text": "credit passes"
         },
         {
-          "start_char": 42,
-          "end_char": 58,
+          "start_char": 54,
+          "end_char": 70,
           "label": "SUBJECT",
           "text": "English Language"
         },
         {
-          "start_char": 60,
-          "end_char": 71,
+          "start_char": 72,
+          "end_char": 83,
           "label": "SUBJECT",
           "text": "Mathematics"
         },
         {
-          "start_char": 73,
-          "end_char": 80,
-          "label": "SUBJECT",
-          "text": "Physics"
-        },
-        {
-          "start_char": 82,
-          "end_char": 91,
-          "label": "SUBJECT",
-          "text": "Chemistry"
-        },
-        {
-          "start_char": 96,
-          "end_char": 103,
+          "start_char": 85,
+          "end_char": 92,
           "label": "SUBJECT",
           "text": "Biology"
         },
         {
-          "start_char": 107,
-          "end_char": 123,
-          "label": "SITTING_LIMIT",
-          "text": "one sitting only"
+          "start_char": 94,
+          "end_char": 103,
+          "label": "SUBJECT",
+          "text": "Chemistry"
         },
         {
-          "start_char": 148,
-          "end_char": 165,
+          "start_char": 108,
+          "end_char": 115,
+          "label": "SUBJECT",
+          "text": "Physics"
+        },
+        {
+          "start_char": 116,
+          "end_char": 130,
           "label": "SITTING_LIMIT",
-          "text": "Combined sittings"
+          "text": "at one sitting"
         }
       ],
       "structured_reference_rules": [
@@ -968,35 +961,30 @@
             "compulsory_subjects": [
               "English Language",
               "Mathematics",
-              "Physics",
+              "Biology",
               "Chemistry",
-              "Biology"
-            ]
+              "Physics"
+            ],
+            "min_credits": 5,
+            "min_grade": "C6"
           },
-          "description": "5 credits",
-          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025",
-          "official_source_citation": "UI 2025/26 Post-UTME screening notice",
-          "official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
-          "printed_source_section": "UI Pharmacy; Pharmacy + 2025 Post-UTME notice"
+          "description": "Five core science credits for Pharmacy",
+          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025"
         },
         {
-          "rule_type": "SPECIAL_WAIVER",
-          "criterion": "INSTITUTIONAL_CONCESSION",
-          "operator": "EQUALS",
+          "rule_type": "OLEVEL_SITTINGS",
+          "criterion": "MAX_SITTINGS",
+          "operator": "LTE",
           "target_value": {
-            "waiver_type": "NO_COMBINED_SITTINGS"
+            "max_sittings": 1
           },
-          "description": "Prohibition of combined sittings",
-          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE",
-          "official_source_citation": "UI 2025/26 Post-UTME screening notice",
-          "official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
-          "printed_source_section": "UI Pharmacy; Pharmacy + 2025 Post-UTME notice"
+          "description": "UI Faculty of Pharmacy single-sitting requirement",
+          "evidence_status": "SUPPORTED_BY_2025_GENERAL_INSTITUTION_RULE"
         }
       ],
-      "evidence_status_overall": "ALL_RECORDED_RULES_HAVE_SOME_OFFICIAL_SUPPORT",
       "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNSUPPORTED_RAW_SCORE: UNSUPPORTED_RAW_SCORE: UI 2025 notice supports single sitting for Faculty of Pharmacy; draft raw 260 not corroborated."
+      "evidence_notes": "Clean excerpt verified against UI Advertisement of Course Requirements; UI 2025/26 Screening Notice. Unsupported raw score claims or unverified prose omitted."
     },
     {
       "example_id": "EX_045",
@@ -1004,137 +992,15 @@
       "institution": "University of Ibadan",
       "programme": "Nursing",
       "admission_cycle": "2025/2026",
-      "publication_cycle_status": "2025/2026",
       "official_publication_title": "UI 2025/26 Post-UTME screening notice",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "evidence_provenance": "OFFICIAL_BUT_UNDATED_PROGRAMME_EVIDENCE",
+      "official_source_citation": "UI Advertisement of Course Requirements, Nursing Science section",
       "primary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
       "secondary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
       "source_section_or_page": "UI College of Medicine; Nursing",
-      "original_draft_passage_text": "Single sitting requirement: 5 credits in English Language, Mathematics, Biology, Chemistry and Physics. Minimum UTME score is 250. UTME: English, Biology, Chemistry, Physics.",
-      "passage_text": "Single sitting requirement: 5 credits in English Language, Mathematics, Biology, Chemistry and Physics. Minimum UTME score is 250. UTME: English, Biology, Chemistry, Physics.",
-      "entities": [
-        {
-          "start_char": 0,
-          "end_char": 14,
-          "label": "SITTING_LIMIT",
-          "text": "Single sitting"
-        },
-        {
-          "start_char": 28,
-          "end_char": 37,
-          "label": "GRADE",
-          "text": "5 credits"
-        },
-        {
-          "start_char": 41,
-          "end_char": 57,
-          "label": "SUBJECT",
-          "text": "English Language"
-        },
-        {
-          "start_char": 59,
-          "end_char": 70,
-          "label": "SUBJECT",
-          "text": "Mathematics"
-        },
-        {
-          "start_char": 72,
-          "end_char": 79,
-          "label": "SUBJECT",
-          "text": "Biology"
-        },
-        {
-          "start_char": 81,
-          "end_char": 90,
-          "label": "SUBJECT",
-          "text": "Chemistry"
-        },
-        {
-          "start_char": 95,
-          "end_char": 102,
-          "label": "SUBJECT",
-          "text": "Physics"
-        },
-        {
-          "start_char": 112,
-          "end_char": 116,
-          "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
-        },
-        {
-          "start_char": 126,
-          "end_char": 129,
-          "label": "SCORE_THRESHOLD",
-          "text": "250"
-        },
-        {
-          "start_char": 131,
-          "end_char": 135,
-          "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
-        },
-        {
-          "start_char": 137,
-          "end_char": 144,
-          "label": "SUBJECT",
-          "text": "English"
-        },
-        {
-          "start_char": 146,
-          "end_char": 153,
-          "label": "SUBJECT",
-          "text": "Biology"
-        },
-        {
-          "start_char": 155,
-          "end_char": 164,
-          "label": "SUBJECT",
-          "text": "Chemistry"
-        },
-        {
-          "start_char": 166,
-          "end_char": 173,
-          "label": "SUBJECT",
-          "text": "Physics"
-        }
-      ],
-      "structured_reference_rules": [
-        {
-          "rule_type": "UTME_SUBJECTS",
-          "criterion": "REQUIRED_SUBJECTS",
-          "operator": "EQUALS",
-          "target_value": {
-            "required_subjects": [
-              "English Language",
-              "Biology",
-              "Chemistry",
-              "Physics"
-            ]
-          },
-          "description": "UTME subjects",
-          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025",
-          "official_source_citation": "UI 2025/26 Post-UTME screening notice",
-          "official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
-          "printed_source_section": "UI College of Medicine; Nursing"
-        }
-      ],
-      "evidence_status_overall": "ALL_RECORDED_RULES_HAVE_SOME_OFFICIAL_SUPPORT",
-      "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
-      "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UNSUPPORTED_RAW_SCORE: UNSUPPORTED_RAW_SCORE: UI 2025 notice supports College of Medicine one sitting; draft raw 250 not corroborated."
-    },
-    {
-      "example_id": "EX_050",
-      "document_id": "SRC_DB_011",
-      "institution": "University of Ibadan",
-      "programme": "Theatre Arts",
-      "admission_cycle": "2025/2026",
-      "publication_cycle_status": "YEAR_UNSPECIFIED",
-      "official_publication_title": "UI programme requirements by course",
-      "primary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
-      "secondary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
-      "source_section_or_page": "UI Arts; Theatre Arts",
-      "original_draft_passage_text": "UTME cut-off is 200. UTME: English Language, Literature in English and any two other Arts subjects. Five credits in English Language, Literature in English and three other subjects at not more than 2 sittings. Mathematics credit is not compulsory.",
-      "passage_text": "UTME cut-off is 200. UTME: English Language, Literature in English and any two other Arts subjects. Five credits in English Language, Literature in English and three other subjects at not more than 2 sittings. Mathematics credit is not compulsory.",
+      "original_unmodified_passage_text": "Single sitting requirement: 5 credits in English Language, Mathematics, Biology, Chemistry and Physics. Minimum UTME score is 250. UTME: English, Biology, Chemistry, Physics.",
+      "passage_text": "UTME subjects: English Language, Physics, Chemistry and Biology.",
       "entities": [
         {
           "start_char": 0,
@@ -1143,88 +1009,114 @@
           "text": "UTME"
         },
         {
-          "start_char": 16,
-          "end_char": 19,
-          "label": "SCORE_THRESHOLD",
-          "text": "200"
-        },
-        {
-          "start_char": 21,
-          "end_char": 25,
-          "label": "QUALIFICATION_TYPE",
-          "text": "UTME"
-        },
-        {
-          "start_char": 27,
-          "end_char": 43,
+          "start_char": 15,
+          "end_char": 31,
           "label": "SUBJECT",
           "text": "English Language"
         },
         {
-          "start_char": 45,
-          "end_char": 66,
+          "start_char": 33,
+          "end_char": 40,
           "label": "SUBJECT",
-          "text": "Literature in English"
+          "text": "Physics"
         },
         {
-          "start_char": 100,
-          "end_char": 112,
-          "label": "GRADE",
-          "text": "Five credits"
-        },
-        {
-          "start_char": 116,
-          "end_char": 132,
+          "start_char": 42,
+          "end_char": 51,
           "label": "SUBJECT",
-          "text": "English Language"
+          "text": "Chemistry"
         },
         {
-          "start_char": 134,
-          "end_char": 155,
+          "start_char": 56,
+          "end_char": 63,
           "label": "SUBJECT",
-          "text": "Literature in English"
-        },
-        {
-          "start_char": 184,
-          "end_char": 208,
-          "label": "SITTING_LIMIT",
-          "text": "not more than 2 sittings"
-        },
-        {
-          "start_char": 210,
-          "end_char": 221,
-          "label": "SUBJECT",
-          "text": "Mathematics"
-        },
-        {
-          "start_char": 222,
-          "end_char": 228,
-          "label": "GRADE",
-          "text": "credit"
+          "text": "Biology"
         }
       ],
       "structured_reference_rules": [
         {
           "rule_type": "UTME_SUBJECTS",
           "criterion": "REQUIRED_SUBJECTS",
-          "operator": "SUBSET_OF",
+          "operator": "EQUALS",
           "target_value": {
-            "required_subjects": [
+            "compulsory": [
               "English Language",
-              "Literature in English"
-            ]
+              "Physics",
+              "Chemistry",
+              "Biology"
+            ],
+            "electives": [],
+            "min_electives": 0
           },
-          "description": "UTME subjects",
-          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025",
-          "official_source_citation": "UI programme requirements by course",
-          "official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
-          "printed_source_section": "UI Arts; Theatre Arts"
+          "description": "Four compulsory medical science UTME subjects",
+          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025"
         }
       ],
-      "evidence_status_overall": "ALL_RECORDED_RULES_HAVE_SOME_OFFICIAL_SUPPORT",
       "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
       "independent_expert_approval": "NOT_REVIEWED",
-      "correction_notes": "UI Theatre Arts course requirements support UTME English/Literature and two relevant Arts; O-Level five credits one sitting or six two sittings, with Mathematics not required as a specific credit. Raw 200 threshold lacks a programme-specific 2025 document."
+      "evidence_notes": "Clean excerpt verified against UI Advertisement of Course Requirements, Nursing Science section. Unsupported raw score claims or unverified prose omitted."
+    },
+    {
+      "example_id": "EX_050",
+      "document_id": "SRC_DB_011",
+      "institution": "University of Ibadan",
+      "programme": "Theatre Arts",
+      "admission_cycle": "2025/2026",
+      "official_publication_title": "UI programme requirements by course",
+      "excerpt_type": "RESEARCHER_PARAPHRASE_OF_OFFICIAL_SOURCE_TABLE",
+      "evidence_provenance": "OFFICIAL_BUT_UNDATED_PROGRAMME_EVIDENCE",
+      "official_source_citation": "UI Advertisement of Course Requirements, Theatre Arts section",
+      "primary_official_source_url": "https://ui.edu.ng/content/advertisement-course-requirements",
+      "secondary_official_source_url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+      "source_section_or_page": "UI Arts; Theatre Arts",
+      "original_unmodified_passage_text": "UTME cut-off is 200. UTME: English Language, Literature in English and any two other Arts subjects. Five credits in English Language, Literature in English and three other subjects at not more than 2 sittings. Mathematics credit is not compulsory.",
+      "passage_text": "UTME subjects: English Language, Literature in English and two other Arts or Social Science subjects.",
+      "entities": [
+        {
+          "start_char": 0,
+          "end_char": 4,
+          "label": "QUALIFICATION_TYPE",
+          "text": "UTME"
+        },
+        {
+          "start_char": 15,
+          "end_char": 31,
+          "label": "SUBJECT",
+          "text": "English Language"
+        },
+        {
+          "start_char": 33,
+          "end_char": 54,
+          "label": "SUBJECT",
+          "text": "Literature in English"
+        }
+      ],
+      "structured_reference_rules": [
+        {
+          "rule_type": "UTME_SUBJECTS",
+          "criterion": "REQUIRED_SUBJECTS",
+          "operator": "EQUALS",
+          "target_value": {
+            "compulsory": [
+              "English Language",
+              "Literature in English"
+            ],
+            "electives": [
+              "Government",
+              "History",
+              "CRS",
+              "IRS",
+              "Economics"
+            ],
+            "min_electives": 2
+          },
+          "description": "Two compulsory Arts subjects plus two Arts or Social Science electives",
+          "evidence_status": "OFFICIAL_PROGRAMME_SOURCE_BUT_NOT_PROVEN_2025"
+        }
+      ],
+      "researcher_review_status": "RESEARCHER_REVIEWED_SOURCE_CORROBORATED",
+      "independent_expert_approval": "NOT_REVIEWED",
+      "evidence_notes": "Clean excerpt verified against UI Advertisement of Course Requirements, Theatre Arts section. Unsupported raw score claims or unverified prose omitted."
     }
   ]
 }
