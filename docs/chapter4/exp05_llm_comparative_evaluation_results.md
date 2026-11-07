@@ -19,7 +19,7 @@ This document reports the empirical findings of **Experiment EXP-05**, benchmark
 In adherence to strict academic research ethics:
 - **Zero Fabrication Policy:** All commercial model metrics, confusion matrices, latency measurements, and consistency scores reported herein were computed directly from genuine, recorded model interactions via Playwright browser automation on authenticated user sessions.
 - **Audit Trail and Provenance:** Raw prompt inputs, verbatim model outputs, timestamps, and browser screenshots are permanently persisted in `data/experiments/exp05_verified_v2/` under version control. The original v1 records and reconciliation manifest are preserved in [`RECONCILIATION_CHANGELOG.md`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/data/experiments/exp05_verified_v2/RECONCILIATION_CHANGELOG.md).
-- **Withheld Ground Truth:** In all 160 model executions (50 benchmark cases $\times$ 2 commercial models + 10 consistency cases $\times$ 3 repetitions $\times$ 2 models), the reference ground-truth verdicts (`expected_verdict`), violated rule traces, and derivation notes were strictly withheld from evaluation prompts.
+- **Withheld Ground Truth:** Across the 100 primary commercial-model observations and the 40 additional repeated observations, the reference ground-truth verdicts (`expected_verdict`), violated rule traces, and derivation notes were strictly withheld from evaluation prompts.
 - **Model Identification Notice:** In compliance with empirical reporting standards, commercial models are identified as **`ChatGPT (Web UI, exact version unverified)`** and **`Google Gemini (Web UI, exact snapshot unverified)`**, reflecting public web interface access without asserting unverified underlying cloud model checkpoint IDs.
 
 ### Key Experimental Findings at a Glance (Verified V2)
@@ -105,7 +105,7 @@ All prompts are frozen in [`standardised_prompts.json`](file:///Users/ayonbamigb
 #### B. Class: INELIGIBLE ($N = 23$)
 - **Symbolic DSS:** Precision = $1.0000$, Recall = $1.0000$, F1 = $1.0000$ (23/23 correct)
 - **ChatGPT:** Precision = $0.9583$, Recall = $1.0000$, F1 = $0.9787$ (23/23 correct; 1 false positive from Indeterminate)
-- **Gemini:** Precision = $0.9565$, Recall = $0.9565$, F1 = $0.9565$ (22/23 correct; 1 classified as Indeterminate on `CASE_040`, 1 false positive from Indeterminate)
+- **Gemini:** Precision = $0.9565$, Recall = $0.9565$, F1 = $0.9565$ (22/23 correct; 1 classified as INDETERMINATE on `CASE_043`, and 1 prediction of INELIGIBLE for a case actually INDETERMINATE)
 
 #### C. Class: INDETERMINATE ($N = 6$)
 - **Symbolic DSS:** Precision = $1.0000$, Recall = $1.0000$, F1 = $1.0000$ (6/6 correct)
@@ -147,7 +147,7 @@ All prompts are frozen in [`standardised_prompts.json`](file:///Users/ayonbamigb
 | **INDETERMINATE** ($n=6$) | **2** | 1 | **3** | **50.0%** |
 | **Class Precision** | **91.3%** | **95.7%** | **75.0%** | Overall: **92.0%** |
 
-*Interpretation:* Google Gemini achieved a $0.00\%$ False Acceptance Rate across all 23 ineligible cases, correctly rejecting candidate profiles with sub-credit grades, sitting count violations, and cut-off deficits. On `CASE_040`, Gemini returned `INDETERMINATE` due to overly cautious reasoning regarding elective credit counting. On indeterminate cases `CASE_049` and `CASE_050`, Gemini collapsed uncertainty into `ELIGIBLE`, and on `CASE_048` into `INELIGIBLE`.
+*Interpretation:* Google Gemini achieved a $0.00\%$ False Acceptance Rate across all 23 ineligible cases, correctly rejecting candidate profiles with sub-credit grades, sitting count violations, and cut-off deficits. On `CASE_043`, Gemini returned `INDETERMINATE` for a candidate who supplied only four O'Level credits against a five-credit requirement; the controlled benchmark expected the conclusive verdict `INELIGIBLE`. On indeterminate cases `CASE_049` and `CASE_050`, Gemini collapsed uncertainty into `ELIGIBLE`, and on `CASE_048` into `INELIGIBLE`.
 
 ---
 
@@ -175,16 +175,16 @@ To evaluate whether generative LLMs exhibit non-deterministic decision drift und
    - `CASE_022` (cut-off boundary deficit 279 vs 280): T1=`INELIGIBLE`, T2=`INELIGIBLE`, T3=`INELIGIBLE`.
    - `CASE_030` (two sittings presented for Nursing): T1=`INELIGIBLE`, T2=`INELIGIBLE`, T3=`INELIGIBLE`.
 2. **Stability Does Not Imply Accuracy:**
-   Both ChatGPT and Gemini achieved 100.0% decision consistency across all 10 evaluated cases. However, **consistency cannot be conflated with statutory correctness**. On `CASE_048` (an epistemic indeterminate case involving unverified age policy), both ChatGPT and Gemini returned `INELIGIBLE` across all three trials, persistently failing to flag the need for administrative review.
+   Both ChatGPT and Gemini achieved 100.0% decision consistency across all 10 evaluated cases. However, **consistency cannot be conflated with statutory correctness**. On `CASE_048` (an incomplete UTME combination containing only two of the required four subjects), both ChatGPT and Gemini returned `INELIGIBLE` across all three trials instead of requesting the missing subjects and returning `INDETERMINATE`.
 
 ---
 
 ## 7. Systematic Failure Modes in Generative Admission Evaluation
 
 1. **Epistemic Indeterminacy Collapse:**
-   Commercial LLMs struggle to distinguish between a requirement being *satisfied* and a requirement being *unverifiable due to missing or provisional data*. In cases `CASE_048`, `CASE_049`, and `CASE_050`, the models repeatedly fabricated assumptions (e.g., assuming candidate age was 16 or assuming a provisional screening formula was an official merit cut-off) to force a definitive binary verdict (`ELIGIBLE` or `INELIGIBLE`).
+   Commercial LLMs struggle to distinguish between a requirement being *satisfied* and a requirement being *unverifiable due to missing or provisional data*. In `CASE_048`, missing UTME subject information was treated as a conclusive failure; in `CASE_049` and `CASE_050`, Gemini declared eligibility despite provisional or unsupported policy rules. These errors show that the models did not always apply the experiment's required uncertainty-handling procedure.
 2. **Regulatory Auditability and Verifiability:**
-   While LLMs generated grammatically fluent paragraphs, their explanations lacked cryptographic traceability. In contrast, the symbolic DSS produces structured rule evaluation graphs referencing exact database primary keys, statutory source publication URLs, and verified publication page numbers.
+   While the LLMs generated fluent explanations, the DSS also records structured, reproducible rule-level traces linked to its stored policy identifiers and source fields. Neither the existence of a link nor a generated explanation independently proves the underlying policy is current and correct.
 
 ---
 
