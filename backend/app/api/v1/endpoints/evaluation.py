@@ -160,6 +160,8 @@ def evaluate_candidate(
         sittings_count=request.sittings_count,
         state_of_origin=request.state_of_origin,
         preferred_institution_type=request.preferred_institution_type,
+        age=request.age,
+        date_of_birth=request.date_of_birth,
     )
 
     # 3. Check preliminary target satisfaction: only load full catalog if candidate is ineligible

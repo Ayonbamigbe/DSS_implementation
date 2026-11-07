@@ -17,6 +17,8 @@ class EvaluateCandidateRequest(BaseModel):
     state_of_origin: Optional[str] = None
     preferred_institution_type: Optional[str] = None
     session_id: Optional[str] = None
+    age: Optional[int] = Field(None, ge=0, le=120)
+    date_of_birth: Optional[str] = None
 
 
 class EvaluateCandidateResponse(BaseModel):

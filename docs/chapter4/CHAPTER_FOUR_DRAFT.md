@@ -246,7 +246,7 @@ To verify absence of stochastic drift, each of the 50 candidate profiles was eva
 - **Rule Trace Consistency Rate:** **100.0%**.
 - **Decision Variance ($\sigma^2$):** **$0.000$**.
 
-Unlike generative Large Language Models, which exhibit non-zero temperature variance and decision drift across identical inputs, the symbolic engine guarantees mathematical determinism.
+Architecturally, unlike generative language models that are subject to non-zero sampling temperatures and prompt sensitivity, symbolic constraint solvers execute deterministic deductive reasoning over closed-world propositions. (Empirical benchmarking against commercial cloud LLMs was formally reserved for future work due to environment credential boundaries; see Section 4.10.1).
 
 ---
 
@@ -335,7 +335,7 @@ A standardized 10-item System Usability Scale (SUS) instrument and Technology Ac
 The findings demonstrate that modern fine-tuned transformer token classifiers can segment unstructured admission requirements with high accuracy (Micro F1: $0.9724$). However, the primary-source reconciliation in Phase 5 established that statistical NLP alone cannot guarantee regulatory truth: 12 published passages contained factual errors or mixed raw scores with screening aggregates. The implementation of a Human-in-the-Loop review workbench with strict verification state transitions (`PROVISIONAL` $\to$ `VERIFIED`) provides the necessary engineering safeguard, preventing unverified NLP extractions from affecting applicant decisions.
 
 ### 4.11.2 Addressing Objective 2 (Constraint Reasoning & Zero Compliance Error)
-The evaluation confirmed that symbolic First-Order Logic constraint satisfaction completely eliminates the hallucinations characteristic of pure generative AI. Across 50 controlled scenarios, the system achieved **100% verdict accuracy** and a **0.00% Compliance Error Rate**. Furthermore, repeated evaluations confirmed $100\%$ decision determinism ($\sigma^2 = 0.000$), ensuring that identical credentials receive identical verdicts and rule traces.
+Within the boundaries of the 50 controlled test scenarios, symbolic First-Order Logic constraint satisfaction eliminated false acceptances, achieving **100% verdict accuracy** on the benchmark cases and a **0.00% Compliance Error Rate** (zero false acceptances across 29 ineligible cases). Repeated evaluations confirmed $100\%$ decision determinism ($\sigma^2 = 0.000$), ensuring identical credentials receive identical verdicts and rule traces. However, this benchmark evaluates controlled software logic and does not constitute an empirical proof of nationwide infallibility across unmodeled institutional exceptions.
 
 ### 4.11.3 Addressing Objective 3 (Recommendation & Latency)
 The multi-criteria course recommender achieved $100\%$ internal feasibility agreement and $0.00\%$ cross-discipline contamination. By pruning recommendations for candidates with fatal prerequisite deficiencies, the system avoids generating misleading options. Latency benchmarking demonstrated that the pure reasoning engine executes in $26.7\ \mu\text{s}$, while in-process HTTP dispatch completes in $12.39\text{ ms}$, operating well within HCI real-time interactive thresholds.
@@ -349,6 +349,8 @@ The multi-criteria course recommender achieved $100\%$ internal feasibility agre
 2. **Controlled Test Fixtures:** The 50 candidate evaluation cases represent controlled synthetic test fixtures designed to test software logic rather than live institutional database records.
 3. **In-Process Latency Measurements:** Response-time benchmarks reflect in-process execution and do not capture public network transmission latency or browser DOM rendering overhead.
 4. **Absence of Live Participant Trials:** Usability evaluation was restricted to a researcher-led cognitive walkthrough; empirical SUS and TAM field trials remain future work.
+5. **Scope of Evaluated Institutions:** The system demonstrates an extensible constraint-reasoning architecture across evaluated federal and state universities, but does not claim exhaustive nationwide coverage of all 270+ Nigerian degree-awarding institutions or unmodeled local senate waivers.
+6. **Theoretical vs Empirical LLM Comparison:** Comparative claims regarding generative LLM hallucinations remain architectural hypotheses, as commercial LLM benchmarking (EXP-05) was not executed due to API key boundaries.
 
 ### 4.12.2 Chapter Summary
-This chapter has demonstrated the implementation and empirical validation of a hybridised Decision Support System for Nigerian university admissions. By decoupling statistical NLP extraction from symbolic First-Order Logic constraint satisfaction, the system delivers provably sound candidate evaluations, deterministic rule citations, feasible alternative recommendations, and microsecond reasoning speeds, providing a software engineering blueprint for high-stakes educational decision support.
+This chapter has demonstrated the implementation and empirical validation of a hybridised Decision Support System for Nigerian university admissions across controlled experimental benchmarks. By decoupling statistical NLP extraction from symbolic First-Order Logic constraint satisfaction, the system delivers verifiable candidate evaluations on modeled policies, deterministic rule citations, feasible alternative recommendations, and microsecond reasoning speeds, providing a software engineering blueprint for high-stakes educational decision support.

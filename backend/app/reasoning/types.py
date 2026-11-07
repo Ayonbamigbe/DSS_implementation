@@ -46,6 +46,22 @@ class CandidateProfileInput(BaseModel):
     sittings_count: int = Field(default=1, ge=1, le=2)
     state_of_origin: Optional[str] = None
     preferred_institution_type: Optional[str] = None  # Federal, State, Private
+    age: Optional[int] = Field(None, ge=0, le=120)
+    date_of_birth: Optional[str] = None
+
+    def get_effective_age(self, reference_date_str: str = "2025-09-30") -> Optional[int]:
+        """Calculates candidate age as of the statutory admission cycle reference date."""
+        if self.age is not None:
+            return self.age
+        if self.date_of_birth:
+            try:
+                from datetime import datetime
+                dob = datetime.strptime(self.date_of_birth.strip(), "%Y-%m-%d").date()
+                ref = datetime.strptime(reference_date_str, "%Y-%m-%d").date()
+                return ref.year - dob.year - ((ref.month, ref.day) < (dob.month, dob.day))
+            except Exception:
+                return None
+        return None
 
 
 class RuleTrace(BaseModel):

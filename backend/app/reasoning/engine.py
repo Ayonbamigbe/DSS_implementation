@@ -12,6 +12,8 @@ from backend.app.reasoning.predicates import (
     check_utme_subjects,
     check_olevel_requirements,
     check_sittings,
+    check_institutional_exception,
+    map_research_rule_to_production_schema,
 )
 from backend.app.reasoning.explainer import generate_explanation
 from backend.app.reasoning.recommender import rank_recommendations
@@ -32,7 +34,8 @@ class ConstraintReasoningEngine:
         """Evaluates a candidate profile against a list of rule definitions."""
         traces: List[RuleTrace] = []
 
-        for rule in rules_data:
+        for rule_raw in rules_data:
+            rule = map_research_rule_to_production_schema(rule_raw)
             rtype = rule.get("rule_type")
             code = rule.get("rule_code", "RULE")
             desc = rule.get("description", "")
@@ -127,10 +130,52 @@ class ConstraintReasoningEngine:
                     issuing_authority=doc_auth,
                 )
 
+            elif rtype in ("INSTITUTIONAL_EXCEPTION", "SPECIAL_WAIVER", "STATUTORY_AGE"):
+                trace = check_institutional_exception(
+                    candidate=candidate,
+                    condition_data=cond,
+                    rule_code=code,
+                    description=desc,
+                    citation=citation,
+                    rule_type=rtype,
+                    page=page,
+                    document_title=doc_title,
+                    document_type=doc_type,
+                    issuing_authority=doc_auth,
+                )
+
+            else:
+                # Any unhandled or unsupported rule type MUST NOT be silently ignored!
+                # Mark INDETERMINATE to prevent false ELIGIBLE verdicts.
+                trace = RuleTrace(
+                    rule_id=r_id,
+                    policy_version_id=pv_id,
+                    rule_code=code,
+                    rule_type=rtype or "UNKNOWN",
+                    description=desc,
+                    status=RuleEvaluationStatus.INDETERMINATE,
+                    candidate_value="UNSUPPORTED_RULE_TYPE",
+                    required_value=str(cond),
+                    trace_message=(
+                        f"Rule '{code}' has unsupported type '{rtype}' and cannot be evaluated automatically; "
+                        f"marked INDETERMINATE to prevent false ELIGIBLE verdict."
+                    ),
+                    policy_citation=citation,
+                    source_page=page,
+                    document_title=doc_title,
+                    document_type=doc_type,
+                    issuing_authority=doc_auth,
+                    source_url=rule.get("source_url"),
+                    verification_status=v_status,
+                )
+
             if trace:
-                trace.rule_id = r_id
-                trace.policy_version_id = pv_id
-                trace.source_url = rule.get("source_url")
+                if trace.rule_id is None:
+                    trace.rule_id = r_id
+                if trace.policy_version_id is None:
+                    trace.policy_version_id = pv_id
+                if trace.source_url is None:
+                    trace.source_url = rule.get("source_url")
                 trace.verification_status = v_status
                 traces.append(trace)
 
