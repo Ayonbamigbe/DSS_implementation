@@ -1,0 +1,183 @@
+{
+  "evaluation_timestamp": "2026-11-07T14:55:48Z",
+  "total_runs": 51,
+  "successful_runs": 51,
+  "failed_runs": 0,
+  "overall_tcr_pct": 100.0,
+  "overall_tfr_pct": 0.0,
+  "time_on_task_ms": {
+    "mean": 1404.12,
+    "median": 1437.45,
+    "stdev": 257.14,
+    "min": 998.35,
+    "max": 2182.47
+  },
+  "per_task_metrics": {
+    "T01": {
+      "task_name": "Institution and programme selection",
+      "total_runs": 8,
+      "success_runs": 8,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1063.95,
+      "min_duration_ms": 998.35,
+      "max_duration_ms": 1404.95
+    },
+    "T02": {
+      "task_name": "Complete eligibility assessment",
+      "total_runs": 15,
+      "success_runs": 15,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1452.18,
+      "min_duration_ms": 1190.38,
+      "max_duration_ms": 2182.47
+    },
+    "T03": {
+      "task_name": "Detect and recover from input errors",
+      "total_runs": 4,
+      "success_runs": 4,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1222.0,
+      "min_duration_ms": 1164.39,
+      "max_duration_ms": 1264.21
+    },
+    "T04": {
+      "task_name": "Understand ineligibility",
+      "total_runs": 4,
+      "success_runs": 4,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1427.88,
+      "min_duration_ms": 1250.35,
+      "max_duration_ms": 1498.69
+    },
+    "T05": {
+      "task_name": "Understand uncertainty",
+      "total_runs": 1,
+      "success_runs": 1,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1480.36,
+      "min_duration_ms": 1480.36,
+      "max_duration_ms": 1480.36
+    },
+    "T06": {
+      "task_name": "Explore alternative programmes",
+      "total_runs": 3,
+      "success_runs": 3,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1489.27,
+      "min_duration_ms": 1266.98,
+      "max_duration_ms": 1701.2
+    },
+    "T07": {
+      "task_name": "Modify submitted candidate profile",
+      "total_runs": 4,
+      "success_runs": 4,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1516.62,
+      "min_duration_ms": 1438.37,
+      "max_duration_ms": 1587.45
+    },
+    "T08": {
+      "task_name": "Locate policy evidence",
+      "total_runs": 5,
+      "success_runs": 5,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1828.15,
+      "min_duration_ms": 1595.29,
+      "max_duration_ms": 1999.95
+    },
+    "T09": {
+      "task_name": "Complete assessment on mobile viewports",
+      "total_runs": 2,
+      "success_runs": 2,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1285.42,
+      "min_duration_ms": 1227.38,
+      "max_duration_ms": 1343.46
+    },
+    "T10": {
+      "task_name": "Keyboard accessibility",
+      "total_runs": 1,
+      "success_runs": 1,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1594.91,
+      "min_duration_ms": 1594.91,
+      "max_duration_ms": 1594.91
+    },
+    "T11": {
+      "task_name": "Administrative rule inspection",
+      "total_runs": 1,
+      "success_runs": 1,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1301.13,
+      "min_duration_ms": 1301.13,
+      "max_duration_ms": 1301.13
+    },
+    "T12": {
+      "task_name": "Error and network recovery",
+      "total_runs": 3,
+      "success_runs": 3,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1364.65,
+      "min_duration_ms": 1202.36,
+      "max_duration_ms": 1454.13
+    }
+  },
+  "per_persona_metrics": {
+    "P01_FIRST_TIME_APPLICANT": {
+      "persona_name": "First-Time UTME Applicant",
+      "total_runs": 7,
+      "success_runs": 7,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1477.27
+    },
+    "P02_EXPERIENCED_APPLICANT": {
+      "persona_name": "Experienced High-Proficiency Applicant",
+      "total_runs": 5,
+      "success_runs": 5,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1350.9
+    },
+    "P03_INCOMPLETE_RESULTS": {
+      "persona_name": "Applicant with Incomplete / Deficient Results",
+      "total_runs": 5,
+      "success_runs": 5,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1631.54
+    },
+    "P04_INCORRECT_UTME_SUBJECTS": {
+      "persona_name": "Applicant with Incorrect UTME Subjects",
+      "total_runs": 6,
+      "success_runs": 6,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1413.89
+    },
+    "P05_CONSIDERING_ALTERNATIVES": {
+      "persona_name": "Applicant Considering Alternative Programmes",
+      "total_runs": 9,
+      "success_runs": 9,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1439.84
+    },
+    "P06_MOBILE_USER": {
+      "persona_name": "Mobile Phone User",
+      "total_runs": 11,
+      "success_runs": 11,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1265.18
+    },
+    "P07_KEYBOARD_ONLY_USER": {
+      "persona_name": "Keyboard-Only Accessibility User",
+      "total_runs": 5,
+      "success_runs": 5,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1356.62
+    },
+    "P08_ADMISSIONS_ADMINISTRATOR": {
+      "persona_name": "Admissions Policy Administrator",
+      "total_runs": 3,
+      "success_runs": 3,
+      "tcr_pct": 100.0,
+      "mean_duration_ms": 1404.96
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "evaluation_timestamp": "2026-11-07T14:55:48Z",
+  "total_errors_encountered": 8,
+  "total_back_navigations": 4,
+  "recovery_evaluations_count": 7,
+  "successful_recoveries": 7,
+  "recovery_success_rate_pct": 100.0,
+  "mean_steps_to_completion": 5.73
+}

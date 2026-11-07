@@ -1,0 +1,88 @@
+{
+  "evaluation_timestamp": "2026-11-07T14:55:48Z",
+  "evaluator_type": "Automated Rule-Based & Cognitive Walkthrough Audit",
+  "total_heuristics_assessed": 10,
+  "compliant_count": 10,
+  "heuristics": [
+    {
+      "id": "H01_VISIBILITY_OF_SYSTEM_STATUS",
+      "name": "Visibility of System Status",
+      "principle": "The system should keep users informed about state through timely feedback.",
+      "implementation_in_dss": "Instantaneous evaluation (<15ms), 4-step wizard stepper with active indicators, color-coded status badges (Eligible/Ineligible/Indeterminate), and live server status dot.",
+      "compliance_status": "COMPLIANT",
+      "evidence": "Header connectivity indicator present; 4-step wizard stepper with active indicators."
+    },
+    {
+      "id": "H02_MATCH_SYSTEM_REAL_WORLD",
+      "name": "Match Between System and the Real World",
+      "principle": "The system should speak the users' language with concepts familiar to Nigerian students.",
+      "implementation_in_dss": "Strict adherence to WAEC/NECO grades (A1 to F9) and JAMB UTME score conventions (0 to 400). Familiar Nigerian university faculty designations and degree titles.",
+      "compliance_status": "COMPLIANT",
+      "evidence": "WAEC letter grades mapped to credit thresholds; UTME score clamped to statutory scale."
+    },
+    {
+      "id": "H03_USER_CONTROL_FREEDOM",
+      "name": "User Control and Freedom",
+      "principle": "Users need a clearly marked 'emergency exit' to leave unwanted states without penalty.",
+      "implementation_in_dss": "Step-by-step 'Back' buttons on every wizard step; individual 'Edit' buttons on Step 4 review card; modal dismiss buttons ('X' and Cancel); 'Check Another Course' button on results.",
+      "compliance_status": "COMPLIANT",
+      "evidence": "Users can adjust individual grades or switch programmes without restarting or reloading."
+    },
+    {
+      "id": "H04_CONSISTENCY_STANDARDS",
+      "name": "Consistency and Standards",
+      "principle": "Users should not wonder whether different words or actions mean the same thing.",
+      "implementation_in_dss": "Unified CSS variable tokens for primary green, secondary teal, error red, and warning amber across candidate portal, counsellor mode, and administrative HITL views.",
+      "compliance_status": "COMPLIANT",
+      "evidence": "Consistent button classes (btn-primary, btn-secondary, btn-ghost) and card structures."
+    },
+    {
+      "id": "H05_ERROR_PREVENTION",
+      "name": "Error Prevention",
+      "principle": "Careful design prevents a problem from occurring in the first place.",
+      "implementation_in_dss": "Input validation prevents entering invalid JAMB scores (<0 or >400); subject selector rejects duplicate subject selection; continue button remains disabled until mandatory selections are made.",
+      "compliance_status": "COMPLIANT",
+      "evidence": "Form guards against illegal input before submission; English Language is locked as Subject 1."
+    },
+    {
+      "id": "H06_RECOGNITION_RATHER_THAN_RECALL",
+      "name": "Recognition Rather Than Recall",
+      "principle": "Minimize memory load by making elements, actions, and options visible.",
+      "implementation_in_dss": "Step 4 displays a complete consolidated review of target institution, course, UTME score, 4 subjects, and all O'Level grades before evaluation.",
+      "compliance_status": "COMPLIANT",
+      "evidence": "Step 4 Review card itemizes all user credentials with visual credit pass chips."
+    },
+    {
+      "id": "H07_FLEXIBILITY_EFFICIENCY",
+      "name": "Flexibility and Efficiency of Use",
+      "principle": "Shortcuts speed up interaction for expert users while supporting novices.",
+      "implementation_in_dss": "First-time beginner guide pill for novices; direct course selection from Course Explorer; fast-track keyboard navigation; toggle between Candidate Self-Check and Guidance Counsellor modes.",
+      "compliance_status": "COMPLIANT",
+      "evidence": "Guidance Counsellor toggle adds student reference tracking and printable advisory briefs."
+    },
+    {
+      "id": "H08_AESTHETIC_MINIMALIST",
+      "name": "Aesthetic and Minimalist Design",
+      "principle": "Interfaces should not contain information that is irrelevant or rarely needed.",
+      "implementation_in_dss": "Distraction-free cards focused strictly on eligibility criteria, concise plain-English explanations, and prominent verdict banners with ample whitespace.",
+      "compliance_status": "COMPLIANT",
+      "evidence": "Card layout contains zero advertising, extraneous banners, or complex nested menus."
+    },
+    {
+      "id": "H09_RECOGNIZE_DIAGNOSE_RECOVER",
+      "name": "Help Users Recognize, Diagnose, and Recover from Errors",
+      "principle": "Error messages should be expressed in plain language and constructively suggest solutions.",
+      "implementation_in_dss": "Violations explicitly state numerical shortfalls (e.g. 'Scored 195; 220 required') and suggest viable alternative degree programmes within the same faculty/cluster.",
+      "compliance_status": "COMPLIANT",
+      "evidence": "Clear error text paired with recommended feasible alternatives."
+    },
+    {
+      "id": "H10_HELP_DOCUMENTATION",
+      "name": "Help and Documentation",
+      "principle": "Provide help and documentation when needed to guide users through complex policies.",
+      "implementation_in_dss": "First-Time Quick Guide modal, step-by-step contextual guidance pills on all wizard steps, FAQ section, and official handbook provenance drawer.",
+      "compliance_status": "COMPLIANT",
+      "evidence": "Context pill: 'Step X of 4: ...' on every form; 'View Official Handbook Citation' exposes source."
+    }
+  ]
+}

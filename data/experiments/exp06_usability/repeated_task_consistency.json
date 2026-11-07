@@ -1,0 +1,53 @@
+{
+  "evaluation_timestamp": "2026-11-07T14:55:48Z",
+  "trials": {
+    "P01_FIRST_TIME_APPLICANT_T02_desktop": {
+      "repetitions_count": 3,
+      "durations_ms": [
+        1489.77,
+        1437.59,
+        1474.21
+      ],
+      "mean_duration_ms": 1467.19,
+      "stdev_duration_ms": 21.87,
+      "verdicts": [
+        "ELIGIBLE FOR CONSIDERATION",
+        "ELIGIBLE FOR CONSIDERATION",
+        "ELIGIBLE FOR CONSIDERATION"
+      ],
+      "verdict_consistent": true
+    },
+    "P02_EXPERIENCED_APPLICANT_T02_desktop": {
+      "repetitions_count": 3,
+      "durations_ms": [
+        1390.57,
+        1440.63,
+        1404.08
+      ],
+      "mean_duration_ms": 1411.76,
+      "stdev_duration_ms": 21.15,
+      "verdicts": [
+        "ELIGIBLE FOR CONSIDERATION",
+        "ELIGIBLE FOR CONSIDERATION",
+        "ELIGIBLE FOR CONSIDERATION"
+      ],
+      "verdict_consistent": true
+    },
+    "P06_MOBILE_USER_T02_mobile": {
+      "repetitions_count": 3,
+      "durations_ms": [
+        1206.84,
+        1190.38,
+        1225.95
+      ],
+      "mean_duration_ms": 1207.72,
+      "stdev_duration_ms": 14.53,
+      "verdicts": [
+        "ELIGIBLE FOR CONSIDERATION",
+        "ELIGIBLE FOR CONSIDERATION",
+        "ELIGIBLE FOR CONSIDERATION"
+      ],
+      "verdict_consistent": true
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "T01": {
+    "id": "T01",
+    "name": "Institution and programme selection",
+    "category": "Course Discovery",
+    "user_goal": "Locate and select target university and degree course in Step 1.",
+    "success_criteria": "University and course selected, metadata banner displayed, advance to Step 2."
+  },
+  "T02": {
+    "id": "T02",
+    "name": "Complete eligibility assessment",
+    "category": "Core Assessment",
+    "user_goal": "Complete all 4 wizard steps and submit credentials for evaluation.",
+    "success_criteria": "Evaluation completed, verdict card rendered with official result."
+  },
+  "T03": {
+    "id": "T03",
+    "name": "Detect and recover from input errors",
+    "category": "Error Handling",
+    "user_goal": "Enter invalid UTME score (>400 or <0), verify inline error alert, correct input, and proceed.",
+    "success_criteria": "Validation error displayed, corrected value accepted, proceed successfully."
+  },
+  "T04": {
+    "id": "T04",
+    "name": "Understand ineligibility",
+    "category": "Explainability",
+    "user_goal": "Evaluate an ineligible profile and inspect specific failed constraints in the breakdown.",
+    "success_criteria": "Ineligible status badge shown, violated rules itemized with exact shortfalls."
+  },
+  "T05": {
+    "id": "T05",
+    "name": "Understand uncertainty",
+    "category": "Explainability",
+    "user_goal": "Inspect indeterminate requirements or missing information guidance.",
+    "success_criteria": "Indeterminate / supplementary guidance rendered clearly without arbitrary decision."
+  },
+  "T06": {
+    "id": "T06",
+    "name": "Explore alternative programmes",
+    "category": "Guidance",
+    "user_goal": "Inspect recommended feasible alternative courses and click to switch programme.",
+    "success_criteria": "Recommendation cards visible with match scores and rationale; clicking switches course."
+  },
+  "T07": {
+    "id": "T07",
+    "name": "Modify submitted candidate profile",
+    "category": "User Control",
+    "user_goal": "From Review step or after evaluation, return to modify an input and re-evaluate.",
+    "success_criteria": "Back navigation functions properly, modified score evaluated, results update."
+  },
+  "T08": {
+    "id": "T08",
+    "name": "Locate policy evidence",
+    "category": "Auditability",
+    "user_goal": "Open statutory policy citation drawer from requirement breakdown.",
+    "success_criteria": "Policy audit drawer opens, displaying statutory citation and verification status."
+  },
+  "T09": {
+    "id": "T09",
+    "name": "Complete assessment on mobile viewports",
+    "category": "Responsiveness",
+    "user_goal": "Complete wizard on 390x844 and 320x568 viewports without layout breaking.",
+    "success_criteria": "All wizard steps navigable without horizontal overflow; results rendered legibly."
+  },
+  "T10": {
+    "id": "T10",
+    "name": "Keyboard accessibility",
+    "category": "Accessibility",
+    "user_goal": "Navigate wizard and submit assessment entirely via keyboard (Tab/Enter/Space).",
+    "success_criteria": "Zero mouse events used; focus visible; evaluation completed successfully."
+  },
+  "T11": {
+    "id": "T11",
+    "name": "Administrative rule inspection",
+    "category": "Administration",
+    "user_goal": "Authenticate with admin passcode and inspect policy repository and HITL queue.",
+    "success_criteria": "Passcode accepted, Staff Authorized mode enabled, policy documents and queue loaded."
+  },
+  "T12": {
+    "id": "T12",
+    "name": "Error and network recovery",
+    "category": "Robustness",
+    "user_goal": "Encounter simulated network/server delay or error banner, verify retry recovery.",
+    "success_criteria": "Error banner cleanly rendered; retry restores evaluation state successfully."
+  }
+}

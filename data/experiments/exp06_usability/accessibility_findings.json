@@ -1,0 +1,286 @@
+{
+  "desktop": {
+    "viewport": "Desktop Standard (1366x768)",
+    "dimensions": "1366x768",
+    "headings_audit": {
+      "h1Count": 1,
+      "totalHeadings": 5,
+      "skippedLevels": false,
+      "sample": [
+        {
+          "tag": "h1",
+          "level": 1,
+          "text": "Not Sure If You Qualify for Your Dream C"
+        },
+        {
+          "tag": "h2",
+          "level": 2,
+          "text": "How UniAdmission Works"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Choose Your University & Course"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Enter Your Academic Details"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Get Your Eligibility Result"
+        }
+      ]
+    },
+    "form_control_labels": {
+      "totalInputs": 2,
+      "labelledCount": 2,
+      "unlabelled": []
+    },
+    "touch_targets": {
+      "totalInteractive": 23,
+      "below24pxCount": 4,
+      "below44pxCount": 12,
+      "wcag22TargetPass": false,
+      "aaaTargetPass": false,
+      "sampleBelow44": [
+        {
+          "text": "UA\nUniAdmission NG\nA",
+          "w": 218,
+          "h": 36
+        },
+        {
+          "text": "Home",
+          "w": 61,
+          "h": 27
+        },
+        {
+          "text": "Check Eligibility",
+          "w": 123,
+          "h": 27
+        }
+      ]
+    },
+    "viewport_overflow": {
+      "scrollWidth": 1366,
+      "clientWidth": 1366,
+      "hasHorizontalOverflow": false
+    },
+    "wcag_22_aa_compliance": false
+  },
+  "tablet": {
+    "viewport": "Tablet Portrait (768x1024)",
+    "dimensions": "768x1024",
+    "headings_audit": {
+      "h1Count": 1,
+      "totalHeadings": 5,
+      "skippedLevels": false,
+      "sample": [
+        {
+          "tag": "h1",
+          "level": 1,
+          "text": "Not Sure If You Qualify for Your Dream C"
+        },
+        {
+          "tag": "h2",
+          "level": 2,
+          "text": "How UniAdmission Works"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Choose Your University & Course"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Enter Your Academic Details"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Get Your Eligibility Result"
+        }
+      ]
+    },
+    "form_control_labels": {
+      "totalInputs": 2,
+      "labelledCount": 2,
+      "unlabelled": []
+    },
+    "touch_targets": {
+      "totalInteractive": 23,
+      "below24pxCount": 4,
+      "below44pxCount": 16,
+      "wcag22TargetPass": false,
+      "aaaTargetPass": false,
+      "sampleBelow44": [
+        {
+          "text": "UA\nUniAdmission NG\nA",
+          "w": 218,
+          "h": 36
+        },
+        {
+          "text": "Home",
+          "w": 61,
+          "h": 27
+        },
+        {
+          "text": "Check Eligibility",
+          "w": 123,
+          "h": 27
+        }
+      ]
+    },
+    "viewport_overflow": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "hasHorizontalOverflow": false
+    },
+    "wcag_22_aa_compliance": false
+  },
+  "mobile": {
+    "viewport": "Mobile iPhone 12/13/14 (390x844)",
+    "dimensions": "390x844",
+    "headings_audit": {
+      "h1Count": 1,
+      "totalHeadings": 5,
+      "skippedLevels": false,
+      "sample": [
+        {
+          "tag": "h1",
+          "level": 1,
+          "text": "Not Sure If You Qualify for Your Dream C"
+        },
+        {
+          "tag": "h2",
+          "level": 2,
+          "text": "How UniAdmission Works"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Choose Your University & Course"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Enter Your Academic Details"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Get Your Eligibility Result"
+        }
+      ]
+    },
+    "form_control_labels": {
+      "totalInputs": 2,
+      "labelledCount": 2,
+      "unlabelled": []
+    },
+    "touch_targets": {
+      "totalInteractive": 23,
+      "below24pxCount": 0,
+      "below44pxCount": 18,
+      "wcag22TargetPass": true,
+      "aaaTargetPass": false,
+      "sampleBelow44": [
+        {
+          "text": "UA\nUniAdmission NG\nA",
+          "w": 218,
+          "h": 36
+        },
+        {
+          "text": "Home",
+          "w": 61,
+          "h": 27
+        },
+        {
+          "text": "Check Eligibility",
+          "w": 125,
+          "h": 27
+        }
+      ]
+    },
+    "viewport_overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "hasHorizontalOverflow": false
+    },
+    "wcag_22_aa_compliance": true
+  },
+  "small_mobile": {
+    "viewport": "Mobile iPhone SE (320x568)",
+    "dimensions": "320x568",
+    "headings_audit": {
+      "h1Count": 1,
+      "totalHeadings": 5,
+      "skippedLevels": false,
+      "sample": [
+        {
+          "tag": "h1",
+          "level": 1,
+          "text": "Not Sure If You Qualify for Your Dream C"
+        },
+        {
+          "tag": "h2",
+          "level": 2,
+          "text": "How UniAdmission Works"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Choose Your University & Course"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Enter Your Academic Details"
+        },
+        {
+          "tag": "h3",
+          "level": 3,
+          "text": "Get Your Eligibility Result"
+        }
+      ]
+    },
+    "form_control_labels": {
+      "totalInputs": 2,
+      "labelledCount": 2,
+      "unlabelled": []
+    },
+    "touch_targets": {
+      "totalInteractive": 23,
+      "below24pxCount": 0,
+      "below44pxCount": 18,
+      "wcag22TargetPass": true,
+      "aaaTargetPass": false,
+      "sampleBelow44": [
+        {
+          "text": "UA\nUniAdmission NG\nA",
+          "w": 218,
+          "h": 36
+        },
+        {
+          "text": "Home",
+          "w": 61,
+          "h": 27
+        },
+        {
+          "text": "Check Eligibility",
+          "w": 125,
+          "h": 27
+        }
+      ]
+    },
+    "viewport_overflow": {
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "hasHorizontalOverflow": false
+    },
+    "wcag_22_aa_compliance": true
+  }
+}

@@ -54,6 +54,10 @@ class Settings(BaseSettings):
                 self.ADMIN_PASSWORD = "dss-adm-SecurePass#2026"
             if not self.ADMIN_PASSCODE:
                 self.ADMIN_PASSCODE = "dss-staff-key-2026"
+            self.CORS_ORIGIN_REGEX = (
+                r"(https://.*(\.vercel\.app|\.netlify\.app|\.onrender\.com|\.koyeb\.app)"
+                r"|http://(127\.0\.0\.1|localhost)(:\d+)?)"
+            )
             return self
 
         # 2. Production Strict Safeguards (Rejects default, weak, or placeholder credentials)
