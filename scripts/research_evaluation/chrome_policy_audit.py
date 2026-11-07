@@ -17,7 +17,9 @@ from playwright.async_api import async_playwright
 ROOT = Path("docs/chapter4/reviewer_access")
 INPUT = ROOT / "policy_review_50.csv"
 OUTPUT = ROOT / "chrome_check_results.csv"
-EVIDENCE = ROOT / "evidence"
+# Browser login state and potentially restricted screenshots stay OUTSIDE Git.
+PROFILE = Path.home() / ".dss_policy_audit_profile"
+EVIDENCE = Path.home() / ".dss_policy_audit_evidence"
 
 def normalize(text):
     return re.sub(r"\s+", " ", str(text or "")).strip().casefold()
@@ -33,6 +35,31 @@ def write_csv(records):
         w.writerows(records)
 
 async def main(args):
+    profile_dir = Path(args.profile_dir).expanduser().resolve()
+
+    # Authorized manual authentication: one site at a time, reusing this session on later runs.
+    if args.login_url:
+        if not args.login_url.startswith(("http://", "https://")):
+            raise SystemExit("--login-url must be a valid HTTP(S) URL")
+        async with async_playwright() as p:
+            context = await p.chromium.launch_persistent_context(
+                user_data_dir=str(profile_dir),
+                headless=False,
+                viewport={"width": 1300, "height": 850},
+            )
+            try:
+                page = await context.new_page()
+                await page.goto(args.login_url, wait_until="domcontentloaded",
+                                timeout=args.timeout_ms)
+                print("\nSign in manually using YOUR OWN authorized account.")
+                print("Complete any legitimate MFA or CAPTCHA yourself in the browser.")
+                print("Do not share passwords, cookies or session files.")
+                await asyncio.to_thread(input, "After you have reached the authorized page, press Enter here to save the browser session: ")
+                print(f"Session kept locally in: {profile_dir}")
+            finally:
+                await context.close()
+        return
+
     if not INPUT.exists():
         raise SystemExit("Missing review CSV: "+str(INPUT)+"; run from repository root")
     with INPUT.open(newline="",encoding="utf-8-sig") as f:
@@ -43,8 +70,12 @@ async def main(args):
     EVIDENCE.mkdir(parents=True,exist_ok=True)
     records=[]
     async with async_playwright() as p:
-        browser=await p.chromium.launch(headless=not args.headed)
-        context=await browser.new_context(viewport={"width":1300,"height":850},accept_downloads=False)
+        context=await p.chromium.launch_persistent_context(
+            user_data_dir=str(profile_dir),
+            headless=not args.headed,
+            viewport={"width":1300,"height":850},
+            accept_downloads=False,
+        )
         for index,(url,group) in enumerate(grouped.items(),1):
             info={"source_url":url,"http_status":"","browser_status":"NOT_CHECKED",
                   "final_url":"","page_title":"","content_sha256":"","screenshot_path":"",
@@ -59,8 +90,21 @@ async def main(args):
                 info["http_status"]=str(response.status) if response else ""
                 info["page_title"]=await page.title()
                 ctype=(response.headers.get("content-type","").lower() if response else "")
-                if not response or response.status>=400:
+                final_path = urlparse(page.url).path.lower()
+                login_path = re.search(r"/(?:login|log-in|signin|sign-in|sso)(?:/|$)", final_path)
+                password_form = await page.locator('input[type="password"]').count() > 0
+                access_denied = any(
+                    term in info["page_title"].casefold()
+                    for term in ("access denied", "permission denied", "unauthorized")
+                )
+                if response and response.status in (401,403):
+                    info["browser_status"]="AUTH_REQUIRED_OR_FORBIDDEN"
+                elif not response or response.status>=400:
                     info["browser_status"]="HTTP_ERROR"
+                elif login_path or password_form:
+                    info["browser_status"]="AUTH_REQUIRED"
+                elif access_denied:
+                    info["browser_status"]="ACCESS_DENIED"
                 elif "pdf" in ctype:
                     info["browser_status"]="PDF_REQUIRES_PAGE_REVIEW"
                 else:
@@ -86,8 +130,14 @@ async def main(args):
                 text=normalize(ent.get("draft_passage_text",""))
                 match=("YES" if text and text in info.get("_text","") else "NO")
                 if info["browser_status"]!="HTML_TEXT_CAPTURED": match="NOT_TESTABLE"
-                action=("Compare source statement with publication and review annotation manually"
-                        if match=="YES" else "Locate original publication or correct/replace passage; human review required")
+                if info["browser_status"] in ("AUTH_REQUIRED","AUTH_REQUIRED_OR_FORBIDDEN"):
+                    action="Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+                elif match=="YES":
+                    action="Literal text located. Verify official source, year, programme and rule interpretation manually"
+                elif match=="NO":
+                    action="No literal match; most draft passages are paraphrases. Inspect original policy tables manually"
+                else:
+                    action="Locate an accessible official document or record the source as unavailable; no automatic approval"
                 records.append({**{k:v for k,v in info.items() if k!="_text"},
                                 "passage_id":ent["passage_id"],"exact_text_match":match,
                                 "checked_at_utc":datetime.now(timezone.utc).isoformat(),
@@ -96,13 +146,16 @@ async def main(args):
             write_csv(records)
             await page.close()
         await context.close()
-        await browser.close()
     print(f"Finished: {len(records)} passage checks. Results: {OUTPUT}")
-    print("This confirms URL reachability and literal text occurrence only, NOT policy validity or expert approval.")
+    print("Checks use your separate local browser profile. Login/auth redirects are NOT treated as successful verification.")
+    print("Exact text absence does not disprove a PARAPHRASED policy passage.")
+    print("This confirms URL reachability/literal text occurrence only, NOT policy validity or expert approval.")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--headed",action="store_true",help="Show browser")
+    parser.add_argument("--login-url",default="",help="Open one URL for authorized manual login, then save session")
+    parser.add_argument("--profile-dir",default=str(PROFILE),help="Persistent browser login directory (kept outside Git)")
     parser.add_argument("--limit",type=int,default=0,help="First N passages to check (0=all)")
     parser.add_argument("--delay-ms",type=int,default=900)
     parser.add_argument("--timeout-ms",type=int,default=20000)
