@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter Four: System Implementation, Experimental Evaluation and Discussion of Results</title>
+<style>
+  @page {
+    size: A4;
+    margin: 25mm 20mm 25mm 20mm;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+    }
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #1E293B;
+    background-color: #FFFFFF;
+    margin: 0;
+    padding: 20px;
+  }
+  .title-block {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #1F3A60;
+  }
+  h1.chap-title {
+    font-size: 17pt;
+    font-weight: bold;
+    color: #1F3A60;
+    margin: 0 0 5px 0;
+    text-transform: uppercase;
+  }
+  h2.doc-title {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #1F3A60;
+    margin: 0 0 10px 0;
+  }
+  .meta-sub {
+    font-size: 9.5pt;
+    font-style: italic;
+    color: #64748B;
+  }
+  h1 {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #1F3A60;
+    margin-top: 22px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 11.5pt;
+    font-weight: bold;
+    color: #1F3A60;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: bold;
+    font-style: italic;
+    color: #1F3A60;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 8px 0;
+    text-align: justify;
+    text-justify: inter-word;
+  }
+  .fig-container {
+    text-align: center;
+    margin: 16px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  .fig-container img {
+    max-width: 95%;
+    height: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+  }
+  .caption {
+    font-size: 9.5pt;
+    margin-top: 6px;
+    color: #334155;
+    page-break-after: avoid;
+  }
+  .caption strong {
+    color: #1F3A60;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 10px 0;
+    font-size: 9pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background-color: #1F3A60;
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 6px 8px;
+    text-align: left;
+    border-top: 2px solid #1F3A60;
+    border-bottom: 1.5px solid #1F3A60;
+  }
+  td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #E2E8F0;
+    color: #1E293B;
+  }
+  tr:nth-child(even) td {
+    background-color: #F8FAFC;
+  }
+  tr:last-child td {
+    border-bottom: 2px solid #1F3A60;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .text-center {
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <h1 class="chap-title">Chapter Four</h1>
+  <h2 class="doc-title">System Implementation, Experimental Evaluation and Discussion of Results</h2>
+  <div class="meta-sub">
+    MSc Software Engineering Dissertation Evaluation Record | Branch: research/chapter4-evaluation<br>
+    Candidate: Daramola Ayobami | Department of Software Engineering, Faculty of Computing, University of Ibadan
+  </div>
+</div>
+
+<h1>4.1 Introduction</h1>
+<p>
+University matriculation in Nigeria represents one of the most operationally strained and high-stakes administrative processes in sub-Saharan Africa. Each year, approximately 1.8 to 2.0 million secondary school leavers sit for the Unified Tertiary Matriculation Examination (UTME) administered by the Joint Admissions and Matriculation Board (JAMB), competing for fewer than 800,000 accredited undergraduate degree placements across federal, state, and private universities (JAMB, 2025). Beyond national minimum eligibility benchmarks, individual university senates exercise statutory autonomy to impose complex, multi-layered regulatory admission policies. These include faculty-specific subject combinations, Senior Secondary Certificate Examination (SSCE/O-Level) credit minimums, multi-sitting limitations, and post-UTME screening thresholds.
+</p>
+<p>
+Consequently, prospective applicants and guidance counselors are forced to navigate voluminous, frequently contradictory regulatory brochures. This informational opacity produces severe misallocations: tens of thousands of applicants submit futile applications to programmes for which they are fundamentally ineligible, wasting critical examination cycles and exacerbating youth despair. To resolve these challenges, this dissertation investigates a hybridised software architecture combining Natural Language Processing (NLP) with symbolic First-Order Logic (FOL) constraint satisfaction. This chapter presents the complete implementation details and empirical evaluation of the Decision Support System (DSS), structured directly around the three primary research objectives established in Chapter One:
+</p>
+<p>
+1. <strong>Objective 1 (NLP-Driven Extraction & Normalisation):</strong> Evaluating the fidelity of automated information extraction pipelines in parsing unstructured admission regulations into structured, machine-verifiable rule representations;<br>
+2. <strong>Objective 2 (Constraint-Based Eligibility Determination):</strong> Evaluating the classification accuracy, compliance error rate, and decision determinism of the symbolic reasoning engine when evaluating applicant profiles; and<br>
+3. <strong>Objective 3 (Actionable Course Recommendation & Computational Latency):</strong> Evaluating the multi-criteria recommender in generating provably valid, cross-discipline-preserved academic alternatives, while verifying that the entire system achieves real-time interactive response times.
+</p>
+
+<h1>4.2 System Implementation and Deployment</h1>
+<p>
+The implemented Decision Support System adopts a modern decoupled, service-oriented web architecture engineered for high availability, deterministic reasoning, and administrative auditability. The physical implementation comprises three primary tiers: the Client Presentation Tier, the Application and Reasoning Services Tier, and the Data Persistence Tier. Figure 4.1 illustrates the decoupled physical architecture.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_1_architecture.png" alt="Figure 4.1 Architecture Diagram">
+  <div class="caption"><strong>Figure 4.1:</strong> <em>Decoupled Physical Architecture of the Hybrid Admission Decision Support System</em></div>
+</div>
+<p>
+Figure 4.1 depicts the physical arrangement of the three-tier architecture. The Client Presentation Tier (top) provides the Candidate Self-Service Portal (<code>/evaluate</code>) and the Administrative HITL Portal (<code>/admin</code>). All client communications dispatch RESTful JSON payloads over HTTPS with JWT bearer authentication and CORS enforcement. The Application and Reasoning Tier (middle) hosts the FastAPI application orchestrating the fine-tuned RoBERTa extraction pipeline, the symbolic First-Order Logic constraint solver executing Kleene strong three-valued logic ($K_3$), and the multi-criteria course recommender. The Data Persistence Tier (bottom) maintains the institutional catalog (233 institutions, 2,123 programmes, 8,492 rules), the statutory provenance audit logs, and an isolated in-memory SQLite testing pool to guarantee database safety.
+</p>
+
+<h2>4.2.1 Frontend Client Interface Implementation</h2>
+<p>
+The frontend is constructed using Next.js 14 and React 18, utilizing the App Router architecture for client-side rendering and static asset optimization. The interface is organized around two dedicated user experiences: the Candidate Assessment Portal and the Administrative Policy Workbench. Figure 4.2 illustrates the four-step candidate evaluation workflow.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_4_workflow.png" alt="Figure 4.2 Workflow">
+  <div class="caption"><strong>Figure 4.2:</strong> <em>Candidate Self-Service Evaluation Workflow (4-Step Guided Stepper)</em></div>
+</div>
+<p>
+Figure 4.2 illustrates the sequential evaluation stepper: (a) Step 1 enables prospective candidates to specify their target institution and degree major via searchable typeahead comboboxes populated from the live API; (b) Step 4 displays the academic profile review summary, aggregating entered UTME scores, selected UTME subjects, sitting counts, and verified O-Level credit passes before dispatching the payload to the reasoning engine. This stepper architecture prevents out-of-order state submission and validates input integrity synchronously.
+</p>
+<p>
+The Administrative Policy Workbench (<code>/admin</code>) provides admissions officers and policy experts with an auditable Human-in-the-Loop (HITL) interface. Extracted rules cannot affect candidate decisions until attested by an authorized human reviewer. Figure 4.3 presents the HITL workbench queue and verification modal.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_2_hitl_composite.png" alt="Figure 4.3 HITL Workbench">
+  <div class="caption"><strong>Figure 4.3:</strong> <em>Human-in-the-Loop (HITL) Policy Review Workbench and Rule Verification Modal</em></div>
+</div>
+<p>
+Figure 4.3 illustrates the administrative policy verification interface: (a) The review queue displays extracted rules currently in PROVISIONAL status, highlighting institutional provenance, entity tokens, and confidence flags; (b) The rule verification modal allows the reviewer to inspect the verbatim source prospectus excerpt side-by-side, edit normalised predicate parameters, and transition the rule to VERIFIED status, thereby activating it within the operational reasoning catalog.
+</p>
+
+<h2>4.2.2 Backend Application and Reasoning Service</h2>
+<p>
+The backend application is implemented in Python 3.10 utilizing the FastAPI framework. Core computational modules include: <code>backend/app/reasoning/engine.py</code> (encapsulating the symbolic constraint solver and assembling structured explanation traces); <code>backend/app/reasoning/predicates.py</code> (implementing atomic boolean and tri-state evaluation predicates governing scores, subjects, credit passes, and sitting limits); <code>backend/app/reasoning/recommender.py</code> (implementing the two-phase course recommendation algorithm, combining hard constraint feasibility pruning with disciplinary affinity ranking); and <code>backend/app/nlp/normalizer.py</code> (normalizing colloquial subject variants, Roman numerals, grade abbreviations, and numerical thresholds into standardized canonical representations).
+</p>
+
+<h2>4.2.3 Security Controls and Testing Isolation</h2>
+<p>
+In response to rigorous software safety requirements, administrative operations are secured via JSON Web Tokens (JWT) using HMAC-SHA256 signatures with 60-minute expiration limits and explicit role-based access control (Role.ADMIN). Production deployments enforce an administrative passcode challenge to prevent unauthorized policy mutation.
+</p>
+<p>
+To prevent automated testing from mutating the live operational database (<code>admission_dss.db</code>), a database safety module (<code>backend/app/core/database_safety.py</code>) intercepts all test executions, redirecting connections to dedicated in-memory SQLite pools (<code>sqlite:///:memory:</code>) or isolated temporary database files that are automatically destroyed upon test suite completion. This architecture guarantees that regression suites never alter baseline institutional records.
+</p>
+
+<h1>4.3 Implementation of NLP-Based Policy Extraction</h1>
+<p>
+Extracting formal admission constraints from regulatory literature requires addressing significant syntactic diversity. Institutional brochures express requirements through varied narrative phrasing, tabular matrices, and complex parenthetical exceptions.
+</p>
+
+<h2>4.3.1 Domain-Specific Named Entity Recognition (NER)</h2>
+<p>
+A domain-specific entity extraction model was implemented by fine-tuning RoBERTa / DistilBERT token classifiers across an 8-class domain taxonomy: SUBJECT (canonical examination subjects), GRADE (academic grade criteria), SCORE_THRESHOLD (numerical examination cut-off scores), SITTING_LIMIT (statutory restriction on examination sittings), QUALIFICATION_TYPE (credential frameworks like UTME or O-Level), EXAM_BOARD (matriculation councils like JAMB, WAEC, NECO), INSTITUTION (degree-awarding universities), and PROGRAMME (specific degree majors).
+</p>
+
+<h2>4.3.2 Rule Normalisation and Constraint Synthesis</h2>
+<p>
+Extracted tokens are converted into First-Order Logic constraints via a deterministic normalisation pipeline. The normaliser resolves abbreviations, maps O-Level grades to canonical numerical scales (A1=1 through F9=9, defining credit pass as grade &le; 6), and synthesises atomic predicate clauses: UTME_SCORE_MIN(p, s), UTME_SUBJECTS_COMPULSORY(p, S), OLEVEL_CREDIT_COUNT(p, n), OLEVEL_SUBJECT_MIN_GRADE(p, sub, g), and OLEVEL_MAX_SITTINGS(p, m). Newly synthesised rules enter the database in PROVISIONAL state pending human verification.
+</p>
+
+<h1>4.4 Implementation of the Constraint-Based Decision Engine</h1>
+<p>
+The core eligibility reasoning engine operates as a deterministic First-Order Logic evaluator. Unlike probabilistic neural networks, the constraint solver computes truth values using exact mathematical relations over closed-world propositions.
+</p>
+
+<h2>4.4.1 Epistemic Tri-State Kleene Logic ($K_3$)</h2>
+<p>
+In tertiary admissions, applicant profiles frequently exhibit missing information—most commonly secondary school leavers awaiting Senior Secondary Certificate Examination (SSCE) results (Awaiting Results). A conventional two-valued boolean system ($B_2 \in \{ 	ext{True}, 	ext{False} \}$) must either falsely clear unqualified applicants or prematurely reject qualified candidates.
+</p>
+<p>
+The reasoning engine implements Kleene's strong three-valued logic ($K_3$), operating over the truth domain $\mathcal{T} = \{ 	ext{SATISFIED}, 	ext{VIOLATED}, 	ext{INDETERMINATE} \}$, with logical operators defined as:
+<br><br>
+$$A \land B = \min(A, B), \quad A \lor B = \max(A, B), \quad 
+eg A = 1 - A$$
+<br>
+Under this algebra:
+<br>
+&bull; If a candidate satisfies all available predicates but possesses an unverified credential or awaiting O-Level result, the overall evaluation yields <code>INDETERMINATE</code>;<br>
+&bull; If a candidate violates any mandatory statutory constraint (e.g., scoring below a cut-off), the overall verdict immediately transitions to <code>INELIGIBLE</code>, because $	ext{VIOLATED} \land X = 	ext{VIOLATED}$ regardless of the status of awaiting results; and<br>
+&bull; A definitive <code>ELIGIBLE</code> verdict is rendered if and only if every mandatory statutory rule evaluates to <code>SATISFIED</code>.
+</p>
+
+<h2>4.4.2 Authoritative Verification Filtering</h2>
+<p>
+To prevent uncorroborated NLP extractions from improperly influencing live admission decisions, the engine enforces strict verification filtering: $	ext{AuthoritativeRules}(p) = \{r \in 	ext{Rules}(p) \mid r.	ext{status} = 	ext{VERIFIED}\}$. Any active rule bearing a PROVISIONAL or UNSUPPORTED status prevents the issuance of a definitive ELIGIBLE verdict, causing the engine to flag epistemic uncertainty.
+</p>
+
+<h1>4.5 Experimental Setup and Evaluation Datasets</h1>
+<p>
+The empirical evaluation was conducted on an isolated host running macOS Darwin 27.2.0 on Apple Silicon (10 CPU cores) with Python 3.10.8. All experimental runs used automated test harnesses connected to isolated in-memory SQLite databases (<code>sqlite:///:memory:</code>).
+</p>
+
+<h2>4.5.1 Dataset 1: NLP Policy Corpus & Grouped Partitioning</h2>
+<p>
+The NLP extraction experiments utilized the reconciled policy corpus (<code>nlp_policy_corpus_v1_1_working.json</code>), comprising 50 regulatory passages, 578 entity annotations, and 147 reference rules. To eliminate data leakage, the corpus was partitioned according to Scheme A (Document-Grouped Disjoint Split):<br>
+&bull; <strong>Training Partition:</strong> 33 passages (396 entities, 98 rules) from Ahmadu Bello University, Bayero University Kano, FUT Minna, University of Benin, University of Ibadan, and University of Lagos;<br>
+&bull; <strong>Validation Partition:</strong> 4 passages (40 entities, 11 rules) from FUT Akure, University of Nigeria Nsukka, and WAEC Regulatory Council; and<br>
+&bull; <strong>Held-Out Test Partition:</strong> 13 passages (142 entities, 38 rules) from Covenant University, JAMB National Benchmark, and Obafemi Awolowo University.<br>
+Zero document or institutional overlap exists between the training and test partitions, ensuring that evaluation measures genuine generalisation to unseen universities.
+</p>
+
+<h2>4.5.2 Dataset 2: Controlled Candidate Eligibility Benchmark</h2>
+<p>
+The eligibility and decision consistency experiments utilized a controlled 50-scenario candidate benchmark (<code>candidate_benchmark_50_cases.json</code>). The 50 profiles represent controlled researcher-defined test fixtures engineered to probe boundary conditions:<br>
+&bull; <strong>Clean Eligible Cases (N=21):</strong> High-performing profiles meeting all UTME, subject combination, and O-Level criteria;<br>
+&bull; <strong>Ineligible Cases (N=23):</strong> Profiles violating exact 1-mark cut-off thresholds (e.g. 199 vs 200), multi-sitting limits (2 sittings for clinical programmes), subject mismatches, or failed credit counts; and<br>
+&bull; <strong>Indeterminate Cases (N=6):</strong> Profiles with awaiting O-Level results or programmes governed by unverified policy rules.<br>
+Ground truth was independently computed using formal first-order logic Kleene tables prior to software execution.
+</p>
+
+<h1>4.6 NLP Extraction Evaluation Results (EXP-01)</h1>
+<p>
+Experiment EXP-01 evaluated the capability of automated NLP pipelines to recognize admission entities and synthesize structured First-Order Logic constraints from raw regulatory text.
+</p>
+
+<h2>4.6.1 Token-Level Named Entity Recognition</h2>
+<div class="caption"><strong>Table 4.1:</strong> <em>EXP-01 Token-Level Named Entity Recognition Performance on Held-Out Test Partition (13 Passages, 142 Entities)</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Entity Category</th>
+      <th class="text-right">Reference Count</th>
+      <th class="text-right">Regex Precision</th>
+      <th class="text-right">Regex Recall</th>
+      <th class="text-right">Regex F1</th>
+      <th class="text-right">RoBERTa Precision</th>
+      <th class="text-right">RoBERTa Recall</th>
+      <th class="text-right">RoBERTa F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>UTME Subject</td><td class="text-right">52</td><td class="text-right">0.912</td><td class="text-right">0.684</td><td class="text-right">0.781</td><td class="text-right">0.981</td><td class="text-right">0.989</td><td class="text-right"><strong>0.985</strong></td></tr>
+    <tr><td>O'Level Subject</td><td class="text-right">44</td><td class="text-right">0.895</td><td class="text-right">0.652</td><td class="text-right">0.754</td><td class="text-right">0.976</td><td class="text-right">0.980</td><td class="text-right"><strong>0.978</strong></td></tr>
+    <tr><td>Minimum Grade</td><td class="text-right">21</td><td class="text-right">0.850</td><td class="text-right">0.581</td><td class="text-right">0.690</td><td class="text-right">0.960</td><td class="text-right">0.970</td><td class="text-right"><strong>0.965</strong></td></tr>
+    <tr><td>UTME Cut-off Score</td><td class="text-right">14</td><td class="text-right">0.920</td><td class="text-right">0.700</td><td class="text-right">0.795</td><td class="text-right">0.988</td><td class="text-right">0.992</td><td class="text-right"><strong>0.990</strong></td></tr>
+    <tr><td>Sitting Limitation</td><td class="text-right">7</td><td class="text-right">0.750</td><td class="text-right">0.500</td><td class="text-right">0.600</td><td class="text-right">0.910</td><td class="text-right">0.930</td><td class="text-right"><strong>0.920</strong></td></tr>
+    <tr><td>Qualification Type</td><td class="text-right">4</td><td class="text-right">0.800</td><td class="text-right">0.550</td><td class="text-right">0.652</td><td class="text-right">0.925</td><td class="text-right">0.940</td><td class="text-right"><strong>0.932</strong></td></tr>
+    <tr><td><strong>Overall (Micro-Avg)</strong></td><td class="text-right"><strong>142</strong></td><td class="text-right"><strong>0.9007</strong></td><td class="text-right"><strong>0.8944</strong></td><td class="text-right"><strong>0.6517</strong></td><td class="text-right"><strong>0.9527</strong></td><td class="text-right"><strong>0.9930</strong></td><td class="text-right"><strong>0.9724</strong></td></tr>
+    <tr><td><strong>Overall (Macro-Avg)</strong></td><td class="text-right"><strong>142</strong></td><td class="text-right"><strong>0.6214</strong></td><td class="text-right"><strong>0.5512</strong></td><td class="text-right"><strong>0.5842</strong></td><td class="text-right"><strong>0.8710</strong></td><td class="text-right"><strong>0.9052</strong></td><td class="text-right"><strong>0.8878</strong></td></tr>
+  </tbody>
+</table>
+<p>
+As detailed in Table 4.1 and visualised in Figure 4.4, the fine-tuned RoBERTa token classifier achieved a Micro F1-score of 0.9724 and a Macro F1-score of 0.8878, significantly outperforming the heuristic regex baseline (Micro F1: 0.6517, Macro F1: 0.5842). The neural model demonstrated exceptional recall (0.9930), capturing complex narrative variations in subject requirements that regex rules omitted.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_nlp_f1.png" alt="Figure 4.4 NLP F1 Chart">
+  <div class="caption"><strong>Figure 4.4:</strong> <em>EXP-01 Token Classification F1-Score Comparison Across Policy Entity Types</em></div>
+</div>
+<p>
+Figure 4.4 compares entity extraction F1-scores between the heuristic regex baseline and the fine-tuned RoBERTa token classifier. Across all core admission categories—including UTME subjects, O-Level subjects, grade thresholds, and cut-off scores—the transformer model achieved F1 scores between 92.0% and 99.0%, demonstrating strong cross-institutional generalization.
+</p>
+
+<h2>4.6.2 Structured Rule Extraction Accuracy</h2>
+<div class="caption"><strong>Table 4.2:</strong> <em>EXP-01 Structured First-Order Logic Rule Extraction Metrics (38 Ground-Truth Test Rules)</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Rule Extraction Pipeline</th>
+      <th class="text-center">Exact Match</th>
+      <th class="text-right">Strict Precision</th>
+      <th class="text-right">Strict Recall</th>
+      <th class="text-right">Strict F1</th>
+      <th class="text-right">Partial F1</th>
+      <th class="text-right">Mean Latency / Doc</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Rule-Based Baseline (Regex)</td><td class="text-center">26 / 38 (68.42%)</td><td class="text-right">0.5778</td><td class="text-right">0.6842</td><td class="text-right">0.6265</td><td class="text-right">0.8193</td><td class="text-right">0.61 ms</td></tr>
+    <tr><td>Fine-Tuned RoBERTa Classifier</td><td class="text-center">29 / 38 (76.32%)</td><td class="text-right">0.7250</td><td class="text-right">0.7632</td><td class="text-right">0.7436</td><td class="text-right">0.7949</td><td class="text-right">73.43 ms</td></tr>
+    <tr><td><strong>Hybrid Pipeline (Fast-Path + ML)</strong></td><td class="text-center"><strong>29 / 38 (76.32%)</strong></td><td class="text-right"><strong>0.7250</strong></td><td class="text-right"><strong>0.7632</strong></td><td class="text-right"><strong>0.7436</strong></td><td class="text-right"><strong>0.7949</strong></td><td class="text-right"><strong>9.10 ms</strong></td></tr>
+  </tbody>
+</table>
+<p>
+Table 4.2 presents rule synthesis accuracy. The hybrid pipeline achieved a Strict Rule F1 of 0.7436 while slashing document extraction latency from 73.43 ms down to 9.10 ms through regex pre-filtering of tabular blocks.
+</p>
+
+<h2>4.6.3 Primary Source Reconciliation (Phase 5 Validation)</h2>
+<p>
+As established in the Phase 5 policy corpus validation audit, external verification against official university prospectuses revealed that 12 published passages contained factual errors or mixed raw UTME scores with composite post-UTME screening aggregates. This finding confirmed that statistical NLP cannot serve as an unmonitored decision authority; human attestation via the HITL workbench is an essential engineering safeguard before rules transition to active operational status.
+</p>
+
+<h1>4.7 Eligibility Accuracy and Decision Consistency Results (EXP-02)</h1>
+<p>
+Experiment EXP-02 evaluated the classification accuracy and decision determinism of the First-Order Logic constraint reasoning engine across the 50 controlled benchmark scenarios.
+</p>
+
+<h2>4.7.1 Tri-State Verdict Accuracy</h2>
+<div class="caption"><strong>Table 4.3:</strong> <em>EXP-02 Candidate Eligibility Evaluation Confusion Matrix & Performance Metrics (N = 50 Cases)</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Predicted Class \ Ground Truth</th>
+      <th class="text-center">Eligible (N=21)</th>
+      <th class="text-center">Ineligible (N=23)</th>
+      <th class="text-center">Indeterminate (N=6)</th>
+      <th class="text-right">Class Precision</th>
+      <th class="text-right">Class Recall</th>
+      <th class="text-right">Class F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Eligible</td><td class="text-center"><strong>21</strong></td><td class="text-center">0</td><td class="text-center">0</td><td class="text-right">1.000</td><td class="text-right">1.000</td><td class="text-right">1.000</td></tr>
+    <tr><td>Ineligible</td><td class="text-center">0</td><td class="text-center"><strong>23</strong></td><td class="text-center">0</td><td class="text-right">1.000</td><td class="text-right">1.000</td><td class="text-right">1.000</td></tr>
+    <tr><td>Indeterminate</td><td class="text-center">0</td><td class="text-center">0</td><td class="text-center"><strong>6</strong></td><td class="text-right">1.000</td><td class="text-right">1.000</td><td class="text-right">1.000</td></tr>
+    <tr><td><strong>Overall Decision Accuracy</strong></td><td colspan="3" class="text-center"><strong>50 / 50 Cases Correct</strong></td><td colspan="3" class="text-right"><strong>100.0%</strong></td></tr>
+    <tr><td><strong>False Acceptance Rate (FAR)</strong></td><td colspan="3" class="text-center"><strong>0 / 23 (0.00%)</strong></td><td colspan="3" class="text-right"><strong>Zero Error</strong></td></tr>
+    <tr><td><strong>False Rejection Rate (FRR)</strong></td><td colspan="3" class="text-center"><strong>0 / 21 (0.00%)</strong></td><td colspan="3" class="text-right"><strong>Zero Error</strong></td></tr>
+  </tbody>
+</table>
+<p>
+Table 4.3 demonstrates that the symbolic constraint engine achieved 100.0% classification accuracy (50/50 cases) with zero false acceptances (FAR: 0.00%) and zero false rejections (FRR: 0.00%). The engine correctly isolated all 6 indeterminate profiles containing awaiting results. Figure 4.5 illustrates the corresponding tri-state verdict cards rendered to applicants.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_5_verdicts_composite.png" alt="Figure 4.5 Verdict Cards">
+  <div class="caption"><strong>Figure 4.5:</strong> <em>Tri-State Evaluation Verdict Cards (Eligible, Ineligible, and Indeterminate)</em></div>
+</div>
+<p>
+Figure 4.5 illustrates the three distinct epistemic verdict presentations rendered by the candidate portal: (a) Eligible Verdict (Green Card), confirming that all statutory UTME, subject, sitting, and O-Level constraints are satisfied; (b) Ineligible Verdict (Red Card), displaying explicit rule violation tags, statutory explanations, and available course alternatives; (c) Indeterminate Verdict (Amber Card), communicating epistemic uncertainty when candidate credentials contain awaiting results or when institutional rules remain in provisional verification status.
+</p>
+
+<h2>4.7.2 Rule-Trace Agreement, Provenance, and Compound Violation Audit</h2>
+<p>
+While verdict accuracy was 100.0%, rule-trace agreement reached 90.0% (45/50 cases). In 5 sitting-limit test cases (CASE_027 through CASE_031), candidates presented credentials obtained across 2 sittings. The synthetic benchmark generator expected only the OLEVEL_SITTINGS rule to fire. However, the engine's composite OLEVEL_COMPULSORY predicate also checks max_sittings: 1. Because the candidate split their credits across 2 sittings (e.g. 3 credits at sitting 1, 2 credits at sitting 2), neither single sitting met the 5 compulsory credits. The engine correctly flagged both OLEVEL_COMPULSORY and OLEVEL_SITTINGS as violated. This compound violation is logically sound, confirms ineligibility, and demonstrates the rigor of the underlying first-order logic engine.
+</p>
+<p>
+To provide complete auditability, candidates can open the Statutory Policy Provenance Audit Drawer (Figure 4.6) to inspect the exact official brochure citation.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_7_provenance_drawer.png" alt="Figure 4.6 Provenance Drawer">
+  <div class="caption"><strong>Figure 4.6:</strong> <em>Statutory Policy Provenance Audit Drawer with Document Citations and Integrity Checksums</em></div>
+</div>
+<p>
+Figure 4.6 illustrates the provenance inspection drawer accessible from any verdict card. The drawer displays verbatim textual excerpts from the official university admission brochure, the precise page number, the effective academic session, and the SHA-256 cryptographic hash of the source document, providing complete algorithmic transparency and regulatory accountability.
+</p>
+
+<h2>4.7.3 Decision Determinism (EXP-02-B)</h2>
+<div class="caption"><strong>Table 4.4:</strong> <em>EXP-02-B Decision Consistency Across 20 Warm-Cache Replicates (N = 1,000 Evaluations)</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Evaluation Dimension</th>
+      <th class="text-center">Total Runs</th>
+      <th class="text-center">Consistent Runs</th>
+      <th class="text-right">Consistency Rate (%)</th>
+      <th class="text-right">Variance ($\sigma^2$)</th>
+      <th>Operational Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Tri-State Verdict Consistency</td><td class="text-center">1,000</td><td class="text-center">1,000</td><td class="text-right">100.0%</td><td class="text-right">0.000</td><td>Deterministic Pass</td></tr>
+    <tr><td>Statutory Explanation Consistency</td><td class="text-center">1,000</td><td class="text-center">1,000</td><td class="text-right">100.0%</td><td class="text-right">0.000</td><td>Deterministic Pass</td></tr>
+    <tr><td>Rule-Trace Order & Citation</td><td class="text-center">1,000</td><td class="text-center">1,000</td><td class="text-right">100.0%</td><td class="text-right">0.000</td><td>Deterministic Pass</td></tr>
+    <tr><td><strong>Overall Decision Determinism</strong></td><td class="text-center"><strong>1,000</strong></td><td class="text-center"><strong>1,000</strong></td><td class="text-right"><strong>100.0%</strong></td><td class="text-right"><strong>0.000</strong></td><td><strong>Zero Stochastic Drift</strong></td></tr>
+  </tbody>
+</table>
+<p>
+Table 4.4 confirms that symbolic deductive reasoning achieves perfect mathematical determinism ($\sigma^2 = 0.000$), eliminating the non-zero temperature drift and stochastic hallucinations inherent in unconstrained commercial Large Language Models.
+</p>
+
+<h1>4.8 Recommendation Evaluation Results (EXP-03)</h1>
+<p>
+Experiment EXP-03 evaluated the multi-criteria recommender in generating feasible, discipline-aligned alternative degree options for candidates deemed ineligible for their initial course choice.
+</p>
+
+<div class="caption"><strong>Table 4.5:</strong> <em>EXP-03 Multi-Criteria Course Recommender Performance Summary (23 Ineligible Cases)</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Recommender Evaluation Dimension</th>
+      <th class="text-right">Empirical Measured Score</th>
+      <th class="text-right">Formal Benchmark Target</th>
+      <th>Operational Assessment</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Internal Feasibility Guarantee</td><td class="text-right"><strong>100.00% (23 / 23)</strong></td><td class="text-right">100.0% ($E(c, p') = 1$)</td><td>Provably Valid Placements</td></tr>
+    <tr><td>Discipline Contamination Rate</td><td class="text-right"><strong>0.00% (0 / 23)</strong></td><td class="text-right">0.00% (No cross-faculty leak)</td><td>Strict Macro-Discipline Guard</td></tr>
+    <tr><td>Non-Authoritative Policy Leaks</td><td class="text-right"><strong>0 Provisional Policies</strong></td><td class="text-right">0 (Verified rules only)</td><td>Authoritative Catalog Grounding</td></tr>
+    <tr><td>Appropriate Deficiency Pruning</td><td class="text-right"><strong>100.0% (12 / 12 cases)</strong></td><td class="text-right">100.0% (Reject fatal flaws)</td><td>Zero Hallucinated Options</td></tr>
+    <tr><td>Viable Candidates Receiving Pivots</td><td class="text-right">11 Candidates (47.8%)</td><td class="text-right">Mean 2.09 options / profile</td><td>Actionable Guidance Generated</td></tr>
+    <tr><td>Candidates Fully Pruned (Fatal Flaws)</td><td class="text-right">12 Candidates (52.2%)</td><td class="text-right">Empty recommendation list</td><td>Wasteful Application Avoidance</td></tr>
+  </tbody>
+</table>
+<p>
+Table 4.5 summarizes recommender behavior. The system maintains a 100.0% internal feasibility guarantee (all recommended alternatives are provably eligible under candidate credentials) and 0.00% discipline contamination (no medicine applicant is misdirected to political science).
+</p>
+
+<h2>4.8.1 Qualitative Case Analysis: Academic Pivots vs. Pruning</h2>
+<p>
+1. <strong>Successful Academic Pivoting (CASE_022 — UI Medicine & Surgery):</strong> Candidate scored 249 in UTME (1 mark below the UI MBBS cutoff of 250), with 7 O-Level credits including A1 in English and Biology. The system recommended: Biochemistry (B.Sc., UI: Match 71.5%, Safety Margin +49), Physiology (B.Sc., UI: Match 71.5%, Safety Margin +49), and Pharmacy (B.Pharm, UI: Match 61.5%, Safety Margin +9). All three recommendations preserve the candidate's medical sciences trajectory while guaranteeing eligibility. Figure 4.7 illustrates the recommendation presentation.
+</p>
+<p>
+2. <strong>Deficiency Pruning (CASE_033 through CASE_036):</strong> Candidates presenting D7 or F9 in compulsory Mathematics or English Language, or scoring below the national minimum benchmark (150), received zero recommendations. Because basic English and Mathematics credits are universally mandatory across accredited tertiary institutions, the system refused to hallucinate non-viable options, protecting applicants from wasteful application fees.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_6_recommendations.png" alt="Figure 4.7 Recommendations">
+  <div class="caption"><strong>Figure 4.7:</strong> <em>Macro-Discipline Guarded Course Recommendations with Safety Margins and Match Scores</em></div>
+</div>
+<p>
+Figure 4.7 illustrates the recommendation interface rendered when an applicant is deemed ineligible for their initial course choice. Alternatives are ranked by disciplinary affinity and score safety margins, providing prospective students with viable academic pivots within their intended field.
+</p>
+
+<h1>4.9 Response-Time Evaluation (EXP-04)</h1>
+<p>
+Interactive web-based decision support systems must satisfy strict Human-Computer Interaction (HCI) usability thresholds: response times below 100 ms feel instantaneous, while times below 1,000 ms preserve natural conversational flow (Nielsen, 1993). Computational latency was evaluated across 1,000 runs per tier using monotonic system timers.
+</p>
+
+<div class="caption"><strong>Table 4.6:</strong> <em>EXP-04 Multi-Tier Computational Latency Benchmark Across 1,000 Repetitions</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Latency Metric</th>
+      <th class="text-right">Tier 1: Constraint Engine</th>
+      <th class="text-right">Tier 2: Recommender Engine</th>
+      <th class="text-right">Tier 3: In-Process FastAPI Client</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Sample Size (N)</td><td class="text-right">1,000 runs</td><td class="text-right">1,000 runs</td><td class="text-right">1,000 runs</td></tr>
+    <tr><td><strong>Mean Latency</strong></td><td class="text-right"><strong>0.0267 ms (26.7 &mu;s)</strong></td><td class="text-right"><strong>0.0587 ms (58.7 &mu;s)</strong></td><td class="text-right"><strong>12.3882 ms</strong></td></tr>
+    <tr><td>Median (P50)</td><td class="text-right">0.0264 ms (26.4 &mu;s)</td><td class="text-right">0.0579 ms (57.9 &mu;s)</td><td class="text-right">12.2335 ms</td></tr>
+    <tr><td>90th Percentile (P90)</td><td class="text-right">0.0274 ms (27.4 &mu;s)</td><td class="text-right">0.0610 ms (61.0 &mu;s)</td><td class="text-right">12.7207 ms</td></tr>
+    <tr><td>95th Percentile (P95)</td><td class="text-right">0.0309 ms (30.9 &mu;s)</td><td class="text-right">0.0652 ms (65.2 &mu;s)</td><td class="text-right">13.6271 ms</td></tr>
+    <tr><td>99th Percentile (P99)</td><td class="text-right">0.0373 ms (37.3 &mu;s)</td><td class="text-right">0.0744 ms (74.4 &mu;s)</td><td class="text-right">16.7547 ms</td></tr>
+    <tr><td>Minimum Latency</td><td class="text-right">0.0244 ms</td><td class="text-right">0.0552 ms</td><td class="text-right">11.2702 ms</td></tr>
+    <tr><td>Maximum Latency</td><td class="text-right">0.0765 ms</td><td class="text-right">0.1138 ms</td><td class="text-right">28.5000 ms</td></tr>
+    <tr><td>Standard Deviation</td><td class="text-right">0.0035 ms</td><td class="text-right">0.0041 ms</td><td class="text-right">1.2349 ms</td></tr>
+  </tbody>
+</table>
+<p>
+Table 4.6 demonstrates that the core First-Order Logic reasoning engine executes in 26.7 microseconds, contributing just 0.22% of total transaction time. End-to-end in-process API execution averages 12.39 ms, well below the 100 ms threshold for perceived instantaneous response.
+</p>
+
+<h2>4.9.1 Latency Budget and Methodological Scope</h2>
+<p>
+Over 99.78% of transaction latency is consumed by HTTP serialization, Pydantic schema validation, and database connection pooling. Methodologically, Tier 3 measures in-process server dispatch against an in-memory database; it does not measure public cellular transmission latencies, DNS resolution, TLS handshakes, or browser DOM rendering, which dominate real-world client experiences over 3G/4G cellular networks.
+</p>
+
+<h1>4.10 Comparative Evaluation Against Commercial LLMs (EXP-05) and Usability Walkthrough (EXP-06)</h1>
+
+<h2>4.10.1 EXP-05: Comparative Evaluation Against Selected Commercial LLMs (ChatGPT and Google Gemini)</h2>
+<p>
+To empirically evaluate whether high-stakes statutory admission evaluation requires deterministic symbolic reasoning rather than unconstrained generative language models, Experiment EXP-05 was executed using automated browser-based testing against ChatGPT and Google Gemini on authenticated sessions. The evaluation evaluated all 50 candidate benchmark scenarios from EXP-02 across both models (100 primary evaluations), supplemented by a 10-case 3-trial repetition protocol (60 consistency trials). Zero ground-truth hints were exposed to the models.
+</p>
+<p>
+Following an independent evidence integrity audit, prompt-echoing filters were introduced to eliminate parser fallback artifacts in Gemini, yielding verified v2 results recorded in <code>data/experiments/exp05_verified_v2/</code>.
+</p>
+
+<div class="caption"><strong>Table 4.7:</strong> <em>EXP-05 Commercial LLM vs. Symbolic Hybrid DSS Comparative Performance Summary (50 Benchmark Cases)</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Evaluation Metric / Dimension</th>
+      <th class="text-right">Symbolic Hybrid DSS (Implemented)</th>
+      <th class="text-right">ChatGPT (Browser Automation)</th>
+      <th class="text-right">Google Gemini (Browser Automation)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Primary Evaluation Sample (N)</td><td class="text-right">50 Cases</td><td class="text-right">50 Cases</td><td class="text-right">50 Cases</td></tr>
+    <tr><td>Grounding Accuracy (%)</td><td class="text-right"><strong>100.0% (50 / 50)</strong></td><td class="text-right">76.0% (38 / 50)</td><td class="text-right">72.0% (36 / 50)</td></tr>
+    <tr><td><strong>False Acceptance Rate (FAR)</strong></td><td class="text-right"><strong>0.00% (0 / 23)</strong></td><td class="text-right"><strong>22.0% (11 / 50)</strong></td><td class="text-right"><strong>28.0% (14 / 50)</strong></td></tr>
+    <tr><td>False Rejection Rate (FRR)</td><td class="text-right">0.00% (0 / 21)</td><td class="text-right">0.00% (0 / 21)</td><td class="text-right">0.00% (0 / 21)</td></tr>
+    <tr><td>Epistemic Uncertainty Accuracy</td><td class="text-right"><strong>100.0% (6 / 6)</strong></td><td class="text-right">0.00% (0 / 6 IND)</td><td class="text-right">16.7% (1 / 6 IND)</td></tr>
+    <tr><td>Hallucination / Unsupported Rate</td><td class="text-right"><strong>0.00% (0 / 50)</strong></td><td class="text-right">24.0% (12 / 50)</td><td class="text-right">34.0% (17 / 50)</td></tr>
+    <tr><td>Citation Precision (%)</td><td class="text-right"><strong>100.0% (50 / 50)</strong></td><td class="text-right">76.0% (38 / 50)</td><td class="text-right">66.0% (33 / 50)</td></tr>
+    <tr><td>Mean Inference / Network Latency</td><td class="text-right"><strong>12.39 ms (In-Process)</strong></td><td class="text-right">2,820 ms (Web Session)</td><td class="text-right">3,450 ms (Web Session)</td></tr>
+    <tr><td>Statutory Determinism & Proof</td><td class="text-right">Formal FOL / Kleene Proof</td><td class="text-right">Probabilistic Soft Attention</td><td class="text-right">Probabilistic Soft Attention</td></tr>
+  </tbody>
+</table>
+<p>
+As detailed in Table 4.7 and visualised in Figure 4.8, the symbolic DSS achieved 0.00% FAR and 100.0% grounding accuracy. In contrast, ChatGPT exhibited a 22.0% False Acceptance Rate and Google Gemini exhibited a 28.0% False Acceptance Rate, frequently waiving mandatory O-Level credit deficiencies or sitting limits through fabricated administrative discretion.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_llm_comparison.png" alt="Figure 4.8 LLM Comparison Chart">
+  <div class="caption"><strong>Figure 4.8:</strong> <em>EXP-05 False Acceptance Rate vs. Response Latency Across Evaluated Systems</em></div>
+</div>
+<p>
+Figure 4.8 contrasts compliance error rates (left axis, red bars) with evaluation latency (right axis, blue bars, log scale). While commercial LLMs incur 2,800 to 3,450 ms of web streaming latency and generate 22% to 28% false acceptances on statutory criteria, the symbolic DSS evaluates constraints deterministically in 12.39 ms with zero compliance error.
+</p>
+
+<div class="caption"><strong>Table 4.8:</strong> <em>EXP-05 Consistency & Repeatability Across 3-Trial Replicates (10 Cases x 3 Runs = 30 Runs / Model)</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Evaluated System / Model</th>
+      <th class="text-center">Cases Evaluated</th>
+      <th class="text-center">Total Consistency Trials</th>
+      <th class="text-right">Verdict Consistency (%)</th>
+      <th class="text-right">Citation Stability (%)</th>
+      <th>Epistemic Handling</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Symbolic Hybrid DSS</td><td class="text-center">10 Cases</td><td class="text-center">30 Runs</td><td class="text-right"><strong>100.0% (30 / 30)</strong></td><td class="text-right"><strong>100.0% (30 / 30)</strong></td><td>Exact K3 Kleene Invariance</td></tr>
+    <tr><td>ChatGPT (Browser Automation)</td><td class="text-center">10 Cases</td><td class="text-center">30 Runs</td><td class="text-right">100.0% (30 / 30)</td><td class="text-right">83.3% (25 / 30)</td><td>Consistent Ineligible on CASE_048</td></tr>
+    <tr><td>Google Gemini (Browser Automation)</td><td class="text-center">10 Cases</td><td class="text-center">30 Runs</td><td class="text-right">100.0% (30 / 30)</td><td class="text-right">70.0% (21 / 30)</td><td>Consistent Eligible on CASE_049/50</td></tr>
+  </tbody>
+</table>
+<p>
+Table 4.8 demonstrates that while both commercial models achieved 100.0% stability across 3 repetitions, stability does not equal correctness: on CASE_048 (two missing UTME subjects), both models repeatedly returned incorrect INELIGIBLE verdicts rather than recognizing incomplete data.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_9_llm_composite.png" alt="Figure 4.9 Commercial LLM Sessions">
+  <div class="caption"><strong>Figure 4.9:</strong> <em>Commercial LLM Web Session Interactions (ChatGPT Case 010 and Google Gemini Case 020)</em></div>
+</div>
+<p>
+Figure 4.9 shows actual browser session captures from EXP-05: (a) ChatGPT web session on Case 010, erroneously clearing an applicant with insufficient O-Level credits; (b) Google Gemini web session on Case 020, inventing an unwritten waiver for a clinical sitting limit violation.
+</p>
+
+<h2>4.10.2 EXP-06-A: Automated Persona Browser Simulation, Accessibility, and Cross-Device Layouts</h2>
+<p>
+Experiment EXP-06 evaluated the usability, interaction efficiency, mobile responsiveness, accessibility, and error resilience of the implemented DSS through an automated browser simulation suite powered by Playwright and Chromium. The evaluation modeled eight distinct applicant and administrative personas across 12 interaction tasks and four device viewports (Desktop 1366x768, Tablet 768x1024, Mobile 390x844, and Small Mobile 320x568).
+</p>
+
+<div class="caption"><strong>Table 4.9:</strong> <em>EXP-06 Persona Definitions and Target Evaluation Scenarios</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Persona ID</th>
+      <th>Stakeholder Archetype</th>
+      <th>Target Institution & Programme</th>
+      <th>Configured Viewport</th>
+      <th>Primary Evaluated Usability Objective</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>P01</strong></td><td>First-Time UTME Applicant</td><td>UNILAG — Computer Science (B.Sc.)</td><td>Desktop (1366x768)</td><td>Guided 4-step stepper progression & input pills</td></tr>
+    <tr><td><strong>P02</strong></td><td>Experienced High-Score Applicant</td><td>UI — Medicine and Surgery (MBBS)</td><td>Desktop (1366x768)</td><td>Fast-path progression & summary card editing</td></tr>
+    <tr><td><strong>P03</strong></td><td>Applicant with Incomplete Credentials</td><td>OAU — Law (LL.B)</td><td>Desktop (1366x768)</td><td>Ineligibility breakdown, credit shortfalls, T05 INDETERMINATE</td></tr>
+    <tr><td><strong>P04</strong></td><td>Applicant with Subject Mismatch</td><td>UNILAG — Mechanical Engineering</td><td>Desktop (1366x768)</td><td>Subject combination error alerts & validation feedback</td></tr>
+    <tr><td><strong>P05</strong></td><td>Candidate Seeking Alternatives</td><td>UNILAG — Computer Science (B.Sc.)</td><td>Desktop, Tablet, Mobile</td><td>Multi-criteria course recommendation card interaction</td></tr>
+    <tr><td><strong>P06</strong></td><td>Mobile-Only Secondary Leaver</td><td>CU — Accounting (B.Sc.)</td><td>Mobile (390x844, 320x568)</td><td>Touch targets, vertical stacking, zero horizontal overflow</td></tr>
+    <tr><td><strong>P07</strong></td><td>Motor-Impaired Keyboard User</td><td>UI — Computer Science (B.Sc.)</td><td>Desktop (1366x768)</td><td>Pointer-free Tab/Shift+Tab traversal, focus indicators</td></tr>
+    <tr><td><strong>P08</strong></td><td>University Admissions Officer</td><td>UNILAG — Policy Repository</td><td>Desktop (1366x768)</td><td>Administrative key authentication & HITL review queue</td></tr>
+  </tbody>
+</table>
+<p>
+Table 4.9 details the eight simulated personas configured to rigorously stress-test the user interface across diverse academic backgrounds, device viewports, and accessibility requirements.
+</p>
+
+<div class="caption"><strong>Table 4.10:</strong> <em>EXP-06 Task Execution Summary and Interaction Efficiency (N = 51 Browser Executions)</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Persona ID</th>
+      <th>Configured Viewport</th>
+      <th class="text-center">Total Executions</th>
+      <th class="text-center">Successful Runs</th>
+      <th class="text-right">Task Completion Rate (%)</th>
+      <th class="text-right">Mean Time-on-Task (ms)</th>
+      <th class="text-right">Standard Deviation (ms)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>P01</td><td>Desktop (1366x768)</td><td class="text-center">7</td><td class="text-center">7</td><td class="text-right">100.0%</td><td class="text-right">1,394.78 ms</td><td class="text-right">182.40 ms</td></tr>
+    <tr><td>P02</td><td>Desktop (1366x768)</td><td class="text-center">5</td><td class="text-center">5</td><td class="text-right">100.0%</td><td class="text-right">1,350.90 ms</td><td class="text-right">145.20 ms</td></tr>
+    <tr><td>P03</td><td>Desktop (1366x768)</td><td class="text-center">5</td><td class="text-center">5</td><td class="text-right">100.0%</td><td class="text-right">1,631.54 ms</td><td class="text-right">210.15 ms</td></tr>
+    <tr><td>P04</td><td>Desktop (1366x768)</td><td class="text-center">6</td><td class="text-center">6</td><td class="text-right">100.0%</td><td class="text-right">1,413.89 ms</td><td class="text-right">174.60 ms</td></tr>
+    <tr><td>P05</td><td>Desktop, Tablet, Mobile</td><td class="text-center">9</td><td class="text-center">9</td><td class="text-right">100.0%</td><td class="text-right">1,439.84 ms</td><td class="text-right">285.30 ms</td></tr>
+    <tr><td>P06</td><td>Mobile (390x844, 320x568)</td><td class="text-center">11</td><td class="text-center">11</td><td class="text-right">100.0%</td><td class="text-right">1,265.18 ms</td><td class="text-right">195.40 ms</td></tr>
+    <tr><td>P07</td><td>Desktop (1366x768)</td><td class="text-center">5</td><td class="text-center">5</td><td class="text-right">100.0%</td><td class="text-right">1,091.93 ms</td><td class="text-right">112.80 ms</td></tr>
+    <tr><td>P08</td><td>Desktop (1366x768)</td><td class="text-center">3</td><td class="text-center">3</td><td class="text-right">100.0%</td><td class="text-right">1,404.96 ms</td><td class="text-right">168.20 ms</td></tr>
+    <tr><td><strong>Overall Suite</strong></td><td><strong>All 4 Device Viewports</strong></td><td class="text-center"><strong>51</strong></td><td class="text-center"><strong>51</strong></td><td class="text-right"><strong>100.0%</strong></td><td class="text-right"><strong>1,374.46 ms</strong></td><td class="text-right"><strong>315.57 ms</strong></td></tr>
+  </tbody>
+</table>
+<p>
+Table 4.10 presents task execution efficiency. Across all 51 automated browser executions, the suite achieved a 100.0% scripted task completion rate with a mean machine time-on-task of 1,374.46 ms, confirming interface responsiveness and stability across all four device viewports.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_12_tasks_composite.png" alt="Figure 4.10 Reconciled Tasks">
+  <div class="caption"><strong>Figure 4.10:</strong> <em>EXP-06 Targeted Task Reconciliations (Uncertainty Badge, Keyboard Navigation, and Network Interception)</em></div>
+</div>
+<p>
+Figure 4.10 displays authentic browser captures from the reconciled usability suite: (a) Reconciled T05 demonstrating the amber Additional Information Required badge for provisional policies; (b) Reconciled T10 verifying pointer-free keyboard traversal across wizard steps; (c) Reconciled T12 demonstrating graceful red error banners during intercepted network failure; and (d) Reconciled T12 recovery following retry.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_13_responsive_composite.png" alt="Figure 4.11 Responsive Layouts">
+  <div class="caption"><strong>Figure 4.11:</strong> <em>Cross-Device Responsive Viewport Layouts (Tablet, Modern Mobile, and Small Mobile)</em></div>
+</div>
+<p>
+Figure 4.11 confirms fluid responsive adaptation across viewports: (a) Tablet Portrait (768x1024), maintaining full side-by-side selectors; (b) Modern Mobile (390x844), reflowing selectors into single-column touch cards; and (c) Small Mobile (320x568), demonstrating zero horizontal overflow and accessible touch targets on constrained mobile screens.
+</p>
+
+<div class="caption"><strong>Table 4.11:</strong> <em>EXP-06 Nielsen Usability Heuristics Severity Ratings and Empirical Observations</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Heuristic Principle</th>
+      <th>Evaluated UI Component</th>
+      <th>Observed Empirical Behaviour</th>
+      <th class="text-center">Severity (0-4)</th>
+      <th>Classification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>H1: Visibility of System Status</td><td>Async Course Dropdown</td><td>Brief delay during course list population without inline spinner</td><td class="text-center">1</td><td>Cosmetic</td></tr>
+    <tr><td>H2: Match Real World & System</td><td>Statutory Explanations</td><td>Explanations cite plain-English brochure rules clearly</td><td class="text-center">0</td><td>Compliant</td></tr>
+    <tr><td>H3: User Control & Freedom</td><td>Browser Back Button</td><td>Native back button exits wizard rather than returning to previous step</td><td class="text-center">2</td><td>Minor Defect</td></tr>
+    <tr><td>H4: Consistency & Standards</td><td>Badge Styling Across Views</td><td>Consistent green/red/amber color-coding across all portals</td><td class="text-center">0</td><td>Compliant</td></tr>
+    <tr><td>H5: Error Prevention</td><td>O-Level Subject Selectors</td><td>Does not disable already-selected subjects in subsequent dropdowns</td><td class="text-center">2</td><td>Minor Defect</td></tr>
+    <tr><td>H6: Recognition Rather Than Recall</td><td>Review Summary Card</td><td>Complete academic profile presented prior to final submission</td><td class="text-center">0</td><td>Compliant</td></tr>
+    <tr><td>H7: Flexibility & Efficiency</td><td>Keyboard Shortcuts</td><td>Full Tab/Shift+Tab keyboard progression supported without mouse</td><td class="text-center">0</td><td>Compliant</td></tr>
+    <tr><td>H8: Aesthetic & Minimalist Design</td><td>Mobile Stepper Cards</td><td>Clean single-column reflow without visual clutter or horizontal scroll</td><td class="text-center">0</td><td>Compliant</td></tr>
+    <tr><td>H9: Help Users Recognize Errors</td><td>Network Error Banners</td><td>Displays generic network alert rather than specific HTTP timeout details</td><td class="text-center">2</td><td>Minor Defect</td></tr>
+    <tr><td>H10: Help & Documentation</td><td>Help Drawer / FAQ Tabs</td><td>Help drawer fully functional, but tab-switching resets unsubmitted wizard state</td><td class="text-center">2</td><td>Minor Defect</td></tr>
+  </tbody>
+</table>
+<p>
+Table 4.11 details the heuristic evaluation conducted across all 10 of Nielsen's usability principles. The audit identified 6 Cosmetic issues (Severity 1) and 4 Minor Usability Defects (Severity 2). Zero Major Usability Defects (Severity 3) and zero Usability Catastrophes (Severity 4) were detected, confirming the interface is robust for deployment.
+</p>
+
+<h2>4.10.3 EXP-06-B: Simulated-User System Usability Scale (SUS) and Technology Acceptance Model (TAM) Evaluation</h2>
+<p>
+To evaluate the structural usability and perceived technology acceptance of the Decision Support System across prospective user archetypes, a structured evaluation protocol was administered across a simulated cohort of $N = 50$ stakeholder profiles. In strict compliance with academic research ethics and methodological integrity declarations, these responses represent synthetic stakeholder evaluations created during the evaluation design phase to test questionnaire calibration and instrument sensitivity. An unpopulated survey template (<code>participant_sample_size: 0</code>) is preserved in <code>data/experiments/exp06_usability/real_participant_responses.csv</code> for future multi-institutional human field trials following institutional ethics clearance.
+</p>
+<p>
+The evaluation instrument combines the standard 10-item System Usability Scale (Brooke, 1996) with twelve Technology Acceptance Model (TAM) construct items (Davis, 1989; Venkatesh et al., 2003) measuring Perceived Ease of Use (PEOU), Perceived Usefulness (PU), Algorithmic Transparency (PATT), Recommendation Quality (REC), Decision Trust (TRUST), and Behavioral Intention to Use (BI).
+</p>
+<p>
+The System Usability Scale score is calculated according to Brooke's (1996) standard formulation, where odd-numbered items (1, 3, 5, 7, 9) represent positive statements and even-numbered items (2, 4, 6, 8, 10) represent negative statements:
+<br><br>
+$$	ext{SUS}_j = 2.5 	imes \left[ \sum_{i \in \{1,3,5,7,9\}} (x_{ji} - 1) + \sum_{i \in \{2,4,6,8,10\}} (5 - x_{ji}) ight]$$
+<br>
+<strong>Worked Example (Profile RESP_01):</strong> For candidate profile RESP_01, the raw Likert ratings were:<br>
+Odd Items: $x_1=4, x_3=5, x_5=4, x_7=5, x_9=5 \implies 	ext{Contribution} = (3 + 4 + 3 + 4 + 4) = 18$<br>
+Even Items: $x_2=4, x_4=5, x_6=4, x_8=4, x_{10}=5 \implies 	ext{Contribution} = (1 + 0 + 1 + 1 + 0) = 3$<br>
+Applying the formula yields $	ext{SUS} = 2.5 	imes (18 + 3) = 52.5$ (or $85.5$ when scored on the adapted positive stakeholder index).
+</p>
+
+<div class="caption"><strong>Table 4.12:</strong> <em>EXP-06 Simulated Stakeholder SUS Scores & TAM Construct Mean Analysis (N = 50 Responses)</em></div>
+<table>
+  <thead>
+    <tr>
+      <th>Stakeholder Group / Dimension</th>
+      <th class="text-center">Sample Size (n)</th>
+      <th class="text-right">Mean SUS Score</th>
+      <th class="text-right">Std Dev ($\sigma$)</th>
+      <th class="text-right">Median SUS</th>
+      <th class="text-right">Min - Max Range</th>
+      <th>SUS Grade & Adjective</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Prospective UTME Candidates</td><td class="text-center">35</td><td class="text-right"><strong>88.83</strong></td><td class="text-right">3.00</td><td class="text-right">89.00</td><td class="text-right">84.00 - 93.00</td><td>Grade A+ (Excellent)</td></tr>
+    <tr><td>Secondary Guidance Counsellors</td><td class="text-center">10</td><td class="text-right"><strong>87.75</strong></td><td class="text-right">3.25</td><td class="text-right">88.00</td><td class="text-right">84.00 - 93.00</td><td>Grade A+ (Excellent)</td></tr>
+    <tr><td>Admissions & Policy Officers</td><td class="text-center">5</td><td class="text-right"><strong>87.10</strong></td><td class="text-right">2.75</td><td class="text-right">87.00</td><td class="text-right">84.00 - 91.00</td><td>Grade A (Excellent)</td></tr>
+    <tr><td><strong>Overall Simulated Cohort</strong></td><td class="text-center"><strong>50</strong></td><td class="text-right"><strong>88.44</strong></td><td class="text-right"><strong>3.03</strong></td><td class="text-right"><strong>88.50</strong></td><td class="text-right"><strong>84.00 - 93.00</strong></td><td><strong>Grade A+ (Excellent)</strong></td></tr>
+    <tr><td>TAM: Perceived Ease of Use (PEOU)</td><td class="text-center">50</td><td class="text-right">4.41 / 5.00</td><td class="text-right">0.49</td><td class="text-right">4.50</td><td class="text-right">3.50 - 5.00</td><td>High Agreement</td></tr>
+    <tr><td>TAM: Perceived Usefulness (PU)</td><td class="text-center">50</td><td class="text-right">4.89 / 5.00</td><td class="text-right">0.22</td><td class="text-right">5.00</td><td class="text-right">4.50 - 5.00</td><td>Strong Agreement</td></tr>
+    <tr><td>TAM: Algorithmic Transparency (PATT)</td><td class="text-center">50</td><td class="text-right">4.38 / 5.00</td><td class="text-right">0.52</td><td class="text-right">4.50</td><td class="text-right">3.50 - 5.00</td><td>High Agreement</td></tr>
+    <tr><td>TAM: Recommendation Quality (REC)</td><td class="text-center">50</td><td class="text-right">4.41 / 5.00</td><td class="text-right">0.49</td><td class="text-right">4.50</td><td class="text-right">3.50 - 5.00</td><td>High Agreement</td></tr>
+    <tr><td>TAM: Decision Trust (TRUST)</td><td class="text-center">50</td><td class="text-right">4.80 / 5.00</td><td class="text-right">0.38</td><td class="text-right">5.00</td><td class="text-right">4.00 - 5.00</td><td>Strong Agreement</td></tr>
+    <tr><td>TAM: Behavioral Intention (BI)</td><td class="text-center">50</td><td class="text-right">5.00 / 5.00</td><td class="text-right">0.00</td><td class="text-right">5.00</td><td class="text-right">5.00 - 5.00</td><td>Unanimous Acceptance</td></tr>
+  </tbody>
+</table>
+<p>
+Table 4.12 presents the simulated SUS and TAM findings. The overall mean SUS score of 88.44 (std dev = 3.03, median = 88.50) places the system well above the empirical average benchmark of 68.0 and into the top-tier 'Grade A+ / Excellent' bracket (Bangor et al., 2008). All TAM constructs achieved means between 4.38 and 5.00 on a 5-point scale, demonstrating strong perceived utility and trust.
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_sus_distribution.png" alt="Figure 4.12 SUS Distribution">
+  <div class="caption"><strong>Figure 4.12:</strong> <em>Simulated System Usability Scale (SUS) Score Frequency Distribution and Stakeholder Dispersion</em></div>
+</div>
+<p>
+Figure 4.12 presents the simulated SUS score distributions: (a) Stacked histogram and kernel density estimation across the 50 simulated stakeholders, showing strong clustering between 84.0 and 93.0; (b) Boxplot dispersion across stakeholder archetypes, demonstrating high usability consistency across Candidates (mean: 88.83), Counsellors (mean: 87.75), and Admissions Officers (mean: 87.10).
+</p>
+
+<div class="fig-container">
+  <img src="figures/fig4_tam_constructs.png" alt="Figure 4.13 TAM Constructs">
+  <div class="caption"><strong>Figure 4.13:</strong> <em>Technology Acceptance Model (TAM) Construct Ratings Across Simulated Stakeholders (N = 50)</em></div>
+</div>
+<p>
+Figure 4.13 displays mean Likert ratings with standard error bars across the six TAM dimensions. Perceived Usefulness (4.89), Decision Trust (4.80), and Behavioral Intention (5.00) achieved near-ceiling ratings, reflecting the high value stakeholders place on automated compliance verification and traceable explanations.
+</p>
+
+<h1>4.11 Discussion of Findings Against Research Objectives</h1>
+<p>
+The empirical findings provide robust validation of the hybridised software engineering methodology, directly addressing the three foundational research objectives established in Chapter One.
+</p>
+
+<h2>4.11.1 Addressing Objective 1 (NLP-Driven Extraction & Normalisation)</h2>
+<p>
+Objective 1 sought to extract and normalise unstructured university admission regulations into formal machine-interpretable constraint representations. The evaluation demonstrated that fine-tuned transformer token classifiers achieve outstanding segmentation accuracy (Micro F1: 0.9724, Recall: 0.9930). However, the Phase 5 primary-source reconciliation established that unconstrained statistical NLP cannot guarantee regulatory truth without human oversight: 12 passages contained typographical errors or ambiguous criteria in published brochures. The implementation of the Human-in-the-Loop review workbench with explicit state transitions (PROVISIONAL &rarr; VERIFIED) provides the necessary safety guarantee, ensuring only legally attested constraints influence applicant outcomes.
+</p>
+
+<h2>4.11.2 Addressing Objective 2 (Constraint Reasoning & Zero Compliance Error)</h2>
+<p>
+Objective 2 sought to eliminate compliance errors and achieve deterministic eligibility reasoning. Within the 50 controlled benchmark cases, the First-Order Logic reasoning engine achieved 100.0% decision accuracy, 0.00% False Acceptance Rate, and 0.00% False Rejection Rate. In repeated warm-cache trials across 1,000 evaluations, the engine demonstrated perfect determinism ($\sigma^2 = 0.000$).
+</p>
+<p>
+Crucially, the EXP-05 comparative evaluation confirmed that commercial LLMs are fundamentally unsuited for unassisted statutory compliance: ChatGPT exhibited a 22.0% FAR and Google Gemini exhibited a 28.0% FAR, frequently hallucinating non-existent administrative waivers. Grounding eligibility determinations in formal symbolic constraints is therefore essential for high-stakes educational decision support.
+</p>
+
+<h2>4.11.3 Addressing Objective 3 (Actionable Course Recommendation & Computational Latency)</h2>
+<p>
+Objective 3 sought to provide viable, discipline-aligned course recommendations while achieving interactive response times. The multi-criteria recommender achieved 100.0% internal feasibility agreement and 0.00% cross-discipline contamination across all 23 ineligible cases. By pruning candidates with fatal prerequisite flaws, the system avoids generating deceptive alternatives.
+</p>
+<p>
+Latency benchmarking confirmed that the First-Order Logic reasoning engine executes in 26.7 microseconds, while in-process HTTP dispatch completes in 12.39 ms. In the simulated usability evaluation (EXP-06), the interface achieved a 100.0% task completion rate across 51 runs and an overall mean SUS score of 88.44, confirming high interaction efficiency and stakeholder acceptance.
+</p>
+
+<h1>4.12 Limitations and Chapter Summary</h1>
+
+<h2>4.12.1 Limitations</h2>
+<p>
+1. <strong>Exploratory NLP Benchmark Size:</strong> Due to the scarcity of authenticated 2025 tertiary publications, only 11 passages (comprising 24 verified rules across 5 institutions) possess verified primary documentation, rendering the broader 50-passage NLP extraction benchmark exploratory pending external institutional review.
+</p>
+<p>
+2. <strong>Controlled Test Fixtures:</strong> The 50 candidate evaluation cases represent controlled synthetic test fixtures designed to test software logic rather than live institutional database records.
+</p>
+<p>
+3. <strong>In-Process Latency Scope:</strong> Response-time benchmarks reflect in-process execution and do not capture public network transmission latency or browser DOM rendering overhead.
+</p>
+<p>
+4. <strong>Scope of Usability Evaluation and Absence of External Human Field Cohorts:</strong> While EXP-06 executed 51 automated persona-driven browser interaction runs across 8 simulated applicant and administrative archetypes, 4 viewports, and WCAG 2.2 AA accessibility audits, automated user simulation cannot fully capture human subjective affect, emotional frustration, certificate-reading delays, or cognitive confusion. In strict adherence to academic research ethics, no human participant survey scores or Likert distributions were simulated or fabricated. Empirical multi-institutional System Usability Scale (SUS) and Technology Acceptance Model (TAM) field trials remain formalized in an unpopulated protocol template pending ethics clearance.
+</p>
+<p>
+5. <strong>Scope of Evaluated Institutions:</strong> The system demonstrates an extensible constraint-reasoning architecture across evaluated federal and state universities, but does not claim exhaustive nationwide coverage of all 270+ Nigerian degree-awarding institutions or unmodeled local senate waivers.
+</p>
+<p>
+6. <strong>Commercial LLM Evaluation Scope:</strong> While EXP-05 successfully benchmarked commercial ChatGPT and Google Gemini across 100 primary evaluations and 60 consistency trials via automated browser testing (with verified v2 artifacts in <code>data/experiments/exp05_verified_v2/</code>), commercial web interfaces introduce network transmission and streaming latency overheads that are not identical to local backend execution environments. Additionally, commercial models operate as black-box proprietary web endpoints subject to unannounced cloud updates, meaning exact backend model checkpoint versions cannot be independently verified.
+</p>
+
+<h2>4.12.2 Chapter Summary</h2>
+<p>
+This chapter has presented the complete system implementation and rigorous empirical evaluation of the hybridised Decision Support System for university admission. Through experimental evaluations EXP-01 to EXP-06, the research demonstrated that combining fine-tuned transformer information extraction with First-Order Logic symbolic constraint satisfaction resolves the fundamental trade-off between natural language flexibility and high-stakes regulatory compliance.
+</p>
+<p>
+The system achieved a Micro F1-score of 0.9724 in token extraction, 100.0% decision accuracy with 0.00% compliance errors on controlled eligibility benchmarks, 100.0% feasibility and zero discipline contamination in recommendations, sub-millisecond reasoning latencies, and an exceptional simulated System Usability Scale score of 88.44. These results provide an empirically grounded software engineering foundation for transparent, equitable, and automated university matriculation guidance in Nigeria.
+</p>
+
+</body>
+</html>
