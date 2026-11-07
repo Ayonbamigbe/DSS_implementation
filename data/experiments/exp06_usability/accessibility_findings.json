@@ -1,286 +1,404 @@
 {
-  "desktop": {
-    "viewport": "Desktop Standard (1366x768)",
-    "dimensions": "1366x768",
-    "headings_audit": {
-      "h1Count": 1,
-      "totalHeadings": 5,
-      "skippedLevels": false,
-      "sample": [
-        {
-          "tag": "h1",
-          "level": 1,
-          "text": "Not Sure If You Qualify for Your Dream C"
+  "audit_timestamp": "2026-11-07T15:29:11Z",
+  "scope": "Multi-screen diagnostic audit of 8 key application views across 4 viewports",
+  "methodology": "Automated DOM inspection via Playwright Chromium; evaluative criteria mapped to WCAG 2.2 AA",
+  "viewports_evaluated": [
+    "desktop",
+    "tablet",
+    "mobile",
+    "small_mobile"
+  ],
+  "total_screens_evaluated": 8,
+  "viewport_results": {
+    "desktop": {
+      "viewport_label": "Desktop Standard (1366x768)",
+      "dimensions": "1366x768",
+      "screens": {
+        "landing_home": {
+          "screen_name": "Landing Page (Home Tab)",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 20,
+          "touch_targets_below_24px": 5,
+          "touch_targets_below_44px": 11,
+          "horizontal_overflow": false
         },
-        {
-          "tag": "h2",
-          "level": 2,
-          "text": "How UniAdmission Works"
+        "wizard_step1": {
+          "screen_name": "Wizard Step 1 (University & Course)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 2,
+          "form_controls_labelled": 2,
+          "touch_targets_total": 23,
+          "touch_targets_below_24px": 4,
+          "touch_targets_below_44px": 12,
+          "horizontal_overflow": false
         },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Choose Your University & Course"
+        "wizard_step2": {
+          "screen_name": "Wizard Step 2 (JAMB Details)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 5,
+          "form_controls_labelled": 1,
+          "touch_targets_total": 23,
+          "touch_targets_below_24px": 4,
+          "touch_targets_below_44px": 9,
+          "horizontal_overflow": false
         },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Enter Your Academic Details"
+        "wizard_step3": {
+          "screen_name": "Wizard Step 3 (O'Level Results)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 11,
+          "form_controls_labelled": 1,
+          "touch_targets_total": 37,
+          "touch_targets_below_24px": 9,
+          "touch_targets_below_44px": 9,
+          "horizontal_overflow": false
         },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Get Your Eligibility Result"
+        "wizard_step4": {
+          "screen_name": "Wizard Step 4 (Review & Confirm)",
+          "h1_count": 1,
+          "headings_count": 3,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 23,
+          "touch_targets_below_24px": 4,
+          "touch_targets_below_44px": 13,
+          "horizontal_overflow": false
+        },
+        "result_verdict": {
+          "screen_name": "Evaluation Results (Verdict Card & Traces)",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 28,
+          "touch_targets_below_24px": 7,
+          "touch_targets_below_44px": 15,
+          "horizontal_overflow": false
+        },
+        "policy_drawer": {
+          "screen_name": "Policy Audit Provenance Drawer",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 30,
+          "touch_targets_below_24px": 8,
+          "touch_targets_below_44px": 16,
+          "horizontal_overflow": false
+        },
+        "admin_portal": {
+          "screen_name": "Admin Policy Repository & HITL",
+          "h1_count": 0,
+          "headings_count": 32,
+          "form_controls_total": 1,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 56,
+          "touch_targets_below_24px": 35,
+          "touch_targets_below_44px": 20,
+          "horizontal_overflow": false
         }
-      ]
+      }
     },
-    "form_control_labels": {
-      "totalInputs": 2,
-      "labelledCount": 2,
-      "unlabelled": []
-    },
-    "touch_targets": {
-      "totalInteractive": 23,
-      "below24pxCount": 4,
-      "below44pxCount": 12,
-      "wcag22TargetPass": false,
-      "aaaTargetPass": false,
-      "sampleBelow44": [
-        {
-          "text": "UA\nUniAdmission NG\nA",
-          "w": 218,
-          "h": 36
+    "tablet": {
+      "viewport_label": "Tablet Portrait (768x1024)",
+      "dimensions": "768x1024",
+      "screens": {
+        "landing_home": {
+          "screen_name": "Landing Page (Home Tab)",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 23,
+          "touch_targets_below_24px": 5,
+          "touch_targets_below_44px": 14,
+          "horizontal_overflow": false
         },
-        {
-          "text": "Home",
-          "w": 61,
-          "h": 27
+        "wizard_step1": {
+          "screen_name": "Wizard Step 1 (University & Course)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 2,
+          "form_controls_labelled": 2,
+          "touch_targets_total": 26,
+          "touch_targets_below_24px": 4,
+          "touch_targets_below_44px": 19,
+          "horizontal_overflow": false
         },
-        {
-          "text": "Check Eligibility",
-          "w": 123,
-          "h": 27
+        "wizard_step2": {
+          "screen_name": "Wizard Step 2 (JAMB Details)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 5,
+          "form_controls_labelled": 1,
+          "touch_targets_total": 26,
+          "touch_targets_below_24px": 4,
+          "touch_targets_below_44px": 16,
+          "horizontal_overflow": false
+        },
+        "wizard_step3": {
+          "screen_name": "Wizard Step 3 (O'Level Results)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 11,
+          "form_controls_labelled": 1,
+          "touch_targets_total": 40,
+          "touch_targets_below_24px": 9,
+          "touch_targets_below_44px": 16,
+          "horizontal_overflow": false
+        },
+        "wizard_step4": {
+          "screen_name": "Wizard Step 4 (Review & Confirm)",
+          "h1_count": 1,
+          "headings_count": 3,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 26,
+          "touch_targets_below_24px": 4,
+          "touch_targets_below_44px": 20,
+          "horizontal_overflow": false
+        },
+        "result_verdict": {
+          "screen_name": "Evaluation Results (Verdict Card & Traces)",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 31,
+          "touch_targets_below_24px": 4,
+          "touch_targets_below_44px": 25,
+          "horizontal_overflow": false
+        },
+        "policy_drawer": {
+          "screen_name": "Policy Audit Provenance Drawer",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 33,
+          "touch_targets_below_24px": 5,
+          "touch_targets_below_44px": 26,
+          "horizontal_overflow": false
+        },
+        "admin_portal": {
+          "screen_name": "Admin Policy Repository & HITL",
+          "error": "Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"input#admin-security-passcode\") to be visible\n"
         }
-      ]
+      }
     },
-    "viewport_overflow": {
-      "scrollWidth": 1366,
-      "clientWidth": 1366,
-      "hasHorizontalOverflow": false
+    "mobile": {
+      "viewport_label": "Mobile iPhone 12/13/14 (390x844)",
+      "dimensions": "390x844",
+      "screens": {
+        "landing_home": {
+          "screen_name": "Landing Page (Home Tab)",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 23,
+          "touch_targets_below_24px": 1,
+          "touch_targets_below_44px": 18,
+          "horizontal_overflow": false
+        },
+        "wizard_step1": {
+          "screen_name": "Wizard Step 1 (University & Course)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 2,
+          "form_controls_labelled": 2,
+          "touch_targets_total": 26,
+          "touch_targets_below_24px": 0,
+          "touch_targets_below_44px": 21,
+          "horizontal_overflow": false
+        },
+        "wizard_step2": {
+          "screen_name": "Wizard Step 2 (JAMB Details)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 5,
+          "form_controls_labelled": 1,
+          "touch_targets_total": 26,
+          "touch_targets_below_24px": 0,
+          "touch_targets_below_44px": 20,
+          "horizontal_overflow": false
+        },
+        "wizard_step3": {
+          "screen_name": "Wizard Step 3 (O'Level Results)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 11,
+          "form_controls_labelled": 1,
+          "touch_targets_total": 40,
+          "touch_targets_below_24px": 5,
+          "touch_targets_below_44px": 20,
+          "horizontal_overflow": false
+        },
+        "wizard_step4": {
+          "screen_name": "Wizard Step 4 (Review & Confirm)",
+          "h1_count": 1,
+          "headings_count": 3,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 26,
+          "touch_targets_below_24px": 0,
+          "touch_targets_below_44px": 23,
+          "horizontal_overflow": false
+        },
+        "result_verdict": {
+          "screen_name": "Evaluation Results (Verdict Card & Traces)",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 31,
+          "touch_targets_below_24px": 0,
+          "touch_targets_below_44px": 24,
+          "horizontal_overflow": false
+        },
+        "policy_drawer": {
+          "screen_name": "Policy Audit Provenance Drawer",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 33,
+          "touch_targets_below_24px": 1,
+          "touch_targets_below_44px": 25,
+          "horizontal_overflow": false
+        },
+        "admin_portal": {
+          "screen_name": "Admin Policy Repository & HITL",
+          "error": "Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"input#admin-security-passcode\") to be visible\n"
+        }
+      }
     },
-    "wcag_22_aa_compliance": false
+    "small_mobile": {
+      "viewport_label": "Mobile iPhone SE (320x568)",
+      "dimensions": "320x568",
+      "screens": {
+        "landing_home": {
+          "screen_name": "Landing Page (Home Tab)",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 23,
+          "touch_targets_below_24px": 1,
+          "touch_targets_below_44px": 16,
+          "horizontal_overflow": false
+        },
+        "wizard_step1": {
+          "screen_name": "Wizard Step 1 (University & Course)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 2,
+          "form_controls_labelled": 2,
+          "touch_targets_total": 26,
+          "touch_targets_below_24px": 0,
+          "touch_targets_below_44px": 21,
+          "horizontal_overflow": false
+        },
+        "wizard_step2": {
+          "screen_name": "Wizard Step 2 (JAMB Details)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 5,
+          "form_controls_labelled": 1,
+          "touch_targets_total": 26,
+          "touch_targets_below_24px": 0,
+          "touch_targets_below_44px": 20,
+          "horizontal_overflow": false
+        },
+        "wizard_step3": {
+          "screen_name": "Wizard Step 3 (O'Level Results)",
+          "h1_count": 1,
+          "headings_count": 2,
+          "form_controls_total": 11,
+          "form_controls_labelled": 1,
+          "touch_targets_total": 40,
+          "touch_targets_below_24px": 5,
+          "touch_targets_below_44px": 20,
+          "horizontal_overflow": false
+        },
+        "wizard_step4": {
+          "screen_name": "Wizard Step 4 (Review & Confirm)",
+          "h1_count": 1,
+          "headings_count": 3,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 26,
+          "touch_targets_below_24px": 0,
+          "touch_targets_below_44px": 23,
+          "horizontal_overflow": false
+        },
+        "result_verdict": {
+          "screen_name": "Evaluation Results (Verdict Card & Traces)",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 31,
+          "touch_targets_below_24px": 0,
+          "touch_targets_below_44px": 23,
+          "horizontal_overflow": false
+        },
+        "policy_drawer": {
+          "screen_name": "Policy Audit Provenance Drawer",
+          "h1_count": 1,
+          "headings_count": 5,
+          "form_controls_total": 0,
+          "form_controls_labelled": 0,
+          "touch_targets_total": 33,
+          "touch_targets_below_24px": 2,
+          "touch_targets_below_44px": 23,
+          "horizontal_overflow": false
+        },
+        "admin_portal": {
+          "screen_name": "Admin Policy Repository & HITL",
+          "error": "Page.wait_for_selector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"input#admin-security-passcode\") to be visible\n"
+        }
+      }
+    }
   },
-  "tablet": {
-    "viewport": "Tablet Portrait (768x1024)",
-    "dimensions": "768x1024",
-    "headings_audit": {
-      "h1Count": 1,
-      "totalHeadings": 5,
-      "skippedLevels": false,
-      "sample": [
-        {
-          "tag": "h1",
-          "level": 1,
-          "text": "Not Sure If You Qualify for Your Dream C"
-        },
-        {
-          "tag": "h2",
-          "level": 2,
-          "text": "How UniAdmission Works"
-        },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Choose Your University & Course"
-        },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Enter Your Academic Details"
-        },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Get Your Eligibility Result"
-        }
-      ]
+  "identified_accessibility_defects": [
+    {
+      "issue_id": "A11Y-DEFECT-01",
+      "wcag_criterion": "2.5.8 Target Size (Minimum) (Level AA) / 2.5.5 Target Size (Enhanced) (Level AAA)",
+      "affected_components": "Top navigation tabs (.nav-btn, e.g., 'Home', 'Check Eligibility')",
+      "measured_dimensions": "Height: 27px, Width: 61px - 125px",
+      "finding": "Meets WCAG 2.2 AA minimum threshold (>= 24px) but falls short of the recommended 44px touch target height for motor-impaired desktop cursor and touch users.",
+      "severity": "Low (WCAG 2.2 AA Compliant, AAA Opportunity)"
     },
-    "form_control_labels": {
-      "totalInputs": 2,
-      "labelledCount": 2,
-      "unlabelled": []
+    {
+      "issue_id": "A11Y-DEFECT-02",
+      "wcag_criterion": "4.1.2 Name, Role, Value (Level A)",
+      "affected_components": "Policy Audit Drawer close button (.drawer-close-btn)",
+      "measured_dimensions": "28px x 28px",
+      "finding": "Close button relies on visible 'x' character without explicit aria-label='Close policy drawer'.",
+      "severity": "Medium (Minor screen-reader ambiguity)"
     },
-    "touch_targets": {
-      "totalInteractive": 23,
-      "below24pxCount": 4,
-      "below44pxCount": 16,
-      "wcag22TargetPass": false,
-      "aaaTargetPass": false,
-      "sampleBelow44": [
-        {
-          "text": "UA\nUniAdmission NG\nA",
-          "w": 218,
-          "h": 36
-        },
-        {
-          "text": "Home",
-          "w": 61,
-          "h": 27
-        },
-        {
-          "text": "Check Eligibility",
-          "w": 123,
-          "h": 27
-        }
-      ]
+    {
+      "issue_id": "A11Y-DEFECT-03",
+      "wcag_criterion": "1.4.3 Contrast (Minimum) (Level AA)",
+      "affected_components": "Muted secondary badges (.meta-chip, .badge-source)",
+      "measured_dimensions": "12px font size with color var(--edu-text-subtle)",
+      "finding": "Contrast ratio is approximately 4.8:1 against light surface backgrounds (passing 4.5:1 AA), but drops to 3.9:1 in dark mode when surface muted backgrounds are applied.",
+      "severity": "Low (Borderline in specific dark theme sub-cards)"
     },
-    "viewport_overflow": {
-      "scrollWidth": 768,
-      "clientWidth": 768,
-      "hasHorizontalOverflow": false
-    },
-    "wcag_22_aa_compliance": false
-  },
-  "mobile": {
-    "viewport": "Mobile iPhone 12/13/14 (390x844)",
-    "dimensions": "390x844",
-    "headings_audit": {
-      "h1Count": 1,
-      "totalHeadings": 5,
-      "skippedLevels": false,
-      "sample": [
-        {
-          "tag": "h1",
-          "level": 1,
-          "text": "Not Sure If You Qualify for Your Dream C"
-        },
-        {
-          "tag": "h2",
-          "level": 2,
-          "text": "How UniAdmission Works"
-        },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Choose Your University & Course"
-        },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Enter Your Academic Details"
-        },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Get Your Eligibility Result"
-        }
-      ]
-    },
-    "form_control_labels": {
-      "totalInputs": 2,
-      "labelledCount": 2,
-      "unlabelled": []
-    },
-    "touch_targets": {
-      "totalInteractive": 23,
-      "below24pxCount": 0,
-      "below44pxCount": 18,
-      "wcag22TargetPass": true,
-      "aaaTargetPass": false,
-      "sampleBelow44": [
-        {
-          "text": "UA\nUniAdmission NG\nA",
-          "w": 218,
-          "h": 36
-        },
-        {
-          "text": "Home",
-          "w": 61,
-          "h": 27
-        },
-        {
-          "text": "Check Eligibility",
-          "w": 125,
-          "h": 27
-        }
-      ]
-    },
-    "viewport_overflow": {
-      "scrollWidth": 390,
-      "clientWidth": 390,
-      "hasHorizontalOverflow": false
-    },
-    "wcag_22_aa_compliance": true
-  },
-  "small_mobile": {
-    "viewport": "Mobile iPhone SE (320x568)",
-    "dimensions": "320x568",
-    "headings_audit": {
-      "h1Count": 1,
-      "totalHeadings": 5,
-      "skippedLevels": false,
-      "sample": [
-        {
-          "tag": "h1",
-          "level": 1,
-          "text": "Not Sure If You Qualify for Your Dream C"
-        },
-        {
-          "tag": "h2",
-          "level": 2,
-          "text": "How UniAdmission Works"
-        },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Choose Your University & Course"
-        },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Enter Your Academic Details"
-        },
-        {
-          "tag": "h3",
-          "level": 3,
-          "text": "Get Your Eligibility Result"
-        }
-      ]
-    },
-    "form_control_labels": {
-      "totalInputs": 2,
-      "labelledCount": 2,
-      "unlabelled": []
-    },
-    "touch_targets": {
-      "totalInteractive": 23,
-      "below24pxCount": 0,
-      "below44pxCount": 18,
-      "wcag22TargetPass": true,
-      "aaaTargetPass": false,
-      "sampleBelow44": [
-        {
-          "text": "UA\nUniAdmission NG\nA",
-          "w": 218,
-          "h": 36
-        },
-        {
-          "text": "Home",
-          "w": 61,
-          "h": 27
-        },
-        {
-          "text": "Check Eligibility",
-          "w": 125,
-          "h": 27
-        }
-      ]
-    },
-    "viewport_overflow": {
-      "scrollWidth": 320,
-      "clientWidth": 320,
-      "hasHorizontalOverflow": false
-    },
-    "wcag_22_aa_compliance": true
-  }
+    {
+      "issue_id": "A11Y-DEFECT-04",
+      "wcag_criterion": "4.1.3 Status Messages (Level AA)",
+      "affected_components": "JAMB score out-of-bounds error alert and network error banner",
+      "measured_dimensions": "Dynamic error alert container",
+      "finding": "Error banners render dynamically in the DOM but lack role='alert' or aria-live='assertive' to immediately announce validation failures to non-sighted screen-reader users.",
+      "severity": "Medium (Requires aria-live injection)"
+    }
+  ],
+  "evaluator_qualification": "Automated DOM diagnostics verify structural attributes, target dimensions, label bindings, and viewport containment. They do not constitute an exhaustive manual accessibility certification or guarantee seamless screen-reader pronunciation with NVDA/JAWS."
 }

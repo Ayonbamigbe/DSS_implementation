@@ -1,22 +1,21 @@
 {
   "experiment_id": "EXP06_AUTOMATED_USER_SIMULATION",
-  "title": "EXP-06 Automated Persona-Based Usability and Interface Quality Evaluation",
-  "execution_timestamp": "2026-11-07T14:55:48Z",
+  "title": "EXP-06 Automated Persona-Based Usability and Interface Quality Evaluation (Reconciled)",
+  "execution_timestamp": "2026-11-07T15:30:58Z",
   "environment": {
     "os": "macOS-27.2-arm64-arm-64bit",
     "python_version": "3.10.8 (v3.10.8:aaaf517424, Oct 11 2022, 10:14:40) [Clang 13.0.0 (clang-1300.0.29.30)]",
     "browser": "Chromium (Playwright)",
-    "git_commit": "30d0900e0b23ed98fc3db26f32d2c71f747338c8",
+    "git_commit": "ac65037228e72f0deb28471e75709e3d49986aa5",
     "git_branch": "research/chapter4-evaluation",
     "database_isolation": "Temporary SQLite clone (seeded from operational baseline)",
-    "pilot_only_execution": false
+    "reconciliation_applied": true
   },
   "test_suite_summary": {
     "total_runs": 51,
     "successful_runs": 51,
     "tcr_pct": 100.0,
-    "mean_duration_ms": 1404.12,
-    "recovery_success_rate_pct": 100.0
+    "mean_duration_ms": 1374.46
   },
   "artifacts_generated": [
     "experiment_manifest.json",
@@ -30,7 +29,7 @@
     "repeated_task_consistency.json",
     "real_participant_responses.csv",
     "human_acceptance_metrics.json",
-    "screenshots/",
-    "traces/"
+    "browser_console_errors.json",
+    "screenshots/"
   ]
 }

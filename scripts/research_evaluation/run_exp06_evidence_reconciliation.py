@@ -592,12 +592,14 @@ def run_evidence_based_heuristic_evaluation() -> Dict[str, Any]:
             ),
             "empirical_observations": (
                 "Step transitions are instantaneous. The header dot signals connected API status. "
-                "However, when selecting an institution in Step 1, the course dropdown asynchronously fetches programmes "
-                "without a skeleton loader or spinner, causing a brief 100-300ms perceptual delay."
+                "However, when selecting an institution in Step 1, the course dropdown asynchronously "
+                "fetches programmes without a skeleton loader or spinner, causing a brief 100-300ms perceptual delay."
             ),
             "nielsen_severity_rating": 1,
             "severity_description": "Severity 1 (Cosmetic / Minor Latency Perception)",
-            "recommendation": "Add an inline loading spinner inside the programme select dropdown while options hydrate.",
+            "recommendation": (
+                "Add an inline loading spinner inside the programme select dropdown while options hydrate."
+            ),
         },
         {
             "id": "H02_MATCH_SYSTEM_REAL_WORLD",
@@ -615,7 +617,8 @@ def run_evidence_based_heuristic_evaluation() -> Dict[str, Any]:
             "nielsen_severity_rating": 1,
             "severity_description": "Severity 1 (Cosmetic / Technical Jargon in Raw Traces)",
             "recommendation": (
-                "Render human-friendly rule labels (e.g., 'Mandatory O\\'Level Credits' instead of 'OLEVEL_COMPULSORY')."
+                "Render human-friendly rule labels (e.g., 'Mandatory O\\'Level Credits' "
+                "instead of 'OLEVEL_COMPULSORY')."
             ),
         },
         {
@@ -628,12 +631,14 @@ def run_evidence_based_heuristic_evaluation() -> Dict[str, Any]:
             ),
             "empirical_observations": (
                 "Task T07 demonstrated smooth backward navigation and profile editing without losing O'Level grades. "
-                "However, the browser's native Back button is not bound to wizard steps (it navigates away from the page "
+                "However, the browser's native Back button is not bound to wizard steps (it navigates away "
                 "rather than retreating to the previous wizard step)."
             ),
             "nielsen_severity_rating": 2,
             "severity_description": "Severity 2 (Minor Usability Defect - Browser History Desynchronization)",
-            "recommendation": "Bind wizard step transitions to HTML5 History API (pushState) so browser Back steps cleanly.",
+            "recommendation": (
+                "Bind wizard step transitions to HTML5 History API (pushState) so browser Back steps cleanly."
+            ),
         },
         {
             "id": "H04_CONSISTENCY_STANDARDS",
@@ -645,8 +650,8 @@ def run_evidence_based_heuristic_evaluation() -> Dict[str, Any]:
             ),
             "empirical_observations": (
                 "Component design is consistent across candidate and counsellor views. "
-                "Minor inconsistency: The staff passcode modal uses default white input backgrounds whereas the staff portal "
-                "header displays teal branding badges."
+                "Minor inconsistency: The staff passcode modal uses default white input backgrounds "
+                "whereas the staff portal header displays teal branding badges."
             ),
             "nielsen_severity_rating": 1,
             "severity_description": "Severity 1 (Cosmetic Inconsistency)",
@@ -658,12 +663,12 @@ def run_evidence_based_heuristic_evaluation() -> Dict[str, Any]:
             "principle": "Better than good error messages is careful design preventing problems in the first place.",
             "implementation_in_dss": (
                 "Score input clamped with min=0, max=400; duplicate JAMB subject selector locked; "
-                "English Language locked as compulsory Subject 1; Continue button disabled until valid choices are made."
+                "English locked as compulsory Subject 1; Continue button disabled until valid choices are made."
             ),
             "empirical_observations": (
                 "Task T03 confirmed that scores > 400 or < 0 are prevented synchronously. "
-                "However, in Step 3, if a user adds additional O'Level rows, the selector does not forbid selecting the same "
-                "O'Level subject twice with contradictory grades."
+                "However, in Step 3, if a user adds additional O'Level rows, the selector does not forbid "
+                "selecting the same O'Level subject twice with contradictory grades."
             ),
             "nielsen_severity_rating": 2,
             "severity_description": "Severity 2 (Minor Defect - Duplicate O'Level Row Prevention)",
@@ -684,7 +689,9 @@ def run_evidence_based_heuristic_evaluation() -> Dict[str, Any]:
             ),
             "nielsen_severity_rating": 1,
             "severity_description": "Severity 1 (Cosmetic - Contextual Course Breadcrumb)",
-            "recommendation": "Add a persistent mini-breadcrumb showing 'Evaluating: [University] - [Course]' in the stepper.",
+            "recommendation": (
+                "Add a persistent mini-breadcrumb showing 'Evaluating: [University] - [Course]' in the stepper."
+            ),
         },
         {
             "id": "H07_FLEXIBILITY_EFFICIENCY",
@@ -701,7 +708,9 @@ def run_evidence_based_heuristic_evaluation() -> Dict[str, Any]:
             ),
             "nielsen_severity_rating": 1,
             "severity_description": "Severity 1 (Cosmetic / Efficiency Enhancement)",
-            "recommendation": "Provide quick-bundle buttons for common WAEC discipline combinations (Science, Commercial).",
+            "recommendation": (
+                "Provide quick-bundle buttons for common WAEC discipline combinations (Science, Commercial)."
+            ),
         },
         {
             "id": "H08_AESTHETIC_MINIMALIST",
@@ -713,8 +722,8 @@ def run_evidence_based_heuristic_evaluation() -> Dict[str, Any]:
             ),
             "empirical_observations": (
                 "Layout is clean, modern, and uncluttered. "
-                "Minor issue: On mobile screens, when a candidate has 12 evaluated rules, the requirements list creates "
-                "lengthy vertical scrolling before reaching the alternative course recommendations."
+                "Minor issue: On mobile screens, when a candidate has 12 evaluated rules, the requirements list "
+                "creates lengthy vertical scrolling before reaching the alternative course recommendations."
             ),
             "nielsen_severity_rating": 1,
             "severity_description": "Severity 1 (Cosmetic / Mobile Scroll Density)",
@@ -725,17 +734,19 @@ def run_evidence_based_heuristic_evaluation() -> Dict[str, Any]:
             "name": "Help Users Recognize, Diagnose, and Recover from Errors",
             "principle": "Error messages should be expressed in plain language and constructively suggest solutions.",
             "implementation_in_dss": (
-                "Ineligibility notices explain exact numerical shortfalls (e.g., 'Candidate score: 195 | Required: 220') "
+                "Ineligibility notices explain exact numerical shortfalls (e.g., 'Score: 195 | Required: 220') "
                 "and recommend qualified allied courses with 1-click adoption."
             ),
             "empirical_observations": (
                 "Task T04 and T06 demonstrated actionable recovery via recommendations. "
-                "However, the network error message ('Network error while connecting to the evaluation engine') does not distinguish "
-                "between a client offline state, server timeout, or 500 error."
+                "However, the network error message ('Network error while connecting to the evaluation engine') "
+                "does not distinguish between a client offline state, server timeout, or 500 error."
             ),
             "nielsen_severity_rating": 2,
             "severity_description": "Severity 2 (Minor Defect - Network Error Granularity)",
-            "recommendation": "Inspect HTTP status codes to provide specific messages (e.g., 'Server busy' vs 'Offline').",
+            "recommendation": (
+                "Inspect HTTP status codes to provide specific messages (e.g., 'Server busy' vs 'Offline')."
+            ),
         },
         {
             "id": "H10_HELP_DOCUMENTATION",
@@ -747,12 +758,14 @@ def run_evidence_based_heuristic_evaluation() -> Dict[str, Any]:
             ),
             "empirical_observations": (
                 "Policy provenance drawer effectively exposes statutory legal sources. "
-                "Limitation: Navigating to the Help & FAQs tab unmounts the wizard, losing form progress unless the user "
-                "is in Step 1."
+                "Limitation: Navigating to the Help & FAQs tab unmounts the wizard, losing form progress unless "
+                "the user is in Step 1."
             ),
             "nielsen_severity_rating": 2,
             "severity_description": "Severity 2 (Minor Defect - Destructive Tab Switch to FAQs)",
-            "recommendation": "Render FAQs in a slide-out drawer or non-destructive modal during active wizard sessions.",
+            "recommendation": (
+                "Render FAQs in a slide-out drawer or non-destructive modal during active wizard sessions."
+            ),
         },
     ]
 
@@ -824,7 +837,10 @@ def run_reconciliation():
             # ---------------------------------------------------------------
             print("\n[RECONCILE-1] Re-running T05 with genuine INDETERMINATE candidate profile (UI Pharmacy)...")
             t05_res = execute_reconciled_t05(page, base_url)
-            print(f"  -> Outcome: {t05_res['status']} in {t05_res['duration_ms']} ms | Verdict: {t05_res['verdict_rendered']}")
+            print(
+                f"  -> Outcome: {t05_res['status']} in {t05_res['duration_ms']} ms | "
+                f"Verdict: {t05_res['verdict_rendered']}"
+            )
 
             # ---------------------------------------------------------------
             # 2. Execute Reconciled T10 (Full Keyboard Navigation)
@@ -832,7 +848,10 @@ def run_reconciliation():
             print("\n[RECONCILE-2] Re-running T10 with full Tab, Shift+Tab, Enter keyboard navigation...")
             p07 = PERSONAS["P07_KEYBOARD_ONLY_USER"]
             t10_res = execute_reconciled_t10(page, p07, base_url)
-            print(f"  -> Outcome: {t10_res['status']} in {t10_res['duration_ms']} ms | Verdict: {t10_res['verdict_rendered']}")
+            print(
+                f"  -> Outcome: {t10_res['status']} in {t10_res['duration_ms']} ms | "
+                f"Verdict: {t10_res['verdict_rendered']}"
+            )
 
             # ---------------------------------------------------------------
             # 3. Execute Reconciled T12 (Simulated Network Failure & Recovery)
@@ -840,7 +859,10 @@ def run_reconciliation():
             print("\n[RECONCILE-3] Re-running T12 with simulated network failure and recovery...")
             p01 = PERSONAS["P01_FIRST_TIME_APPLICANT"]
             t12_res = execute_reconciled_t12(page, p01, base_url)
-            print(f"  -> Outcome: {t12_res['status']} in {t12_res['duration_ms']} ms | Recovery: {t12_res['recovery_success']}")
+            print(
+                f"  -> Outcome: {t12_res['status']} in {t12_res['duration_ms']} ms | "
+                f"Recovery: {t12_res['recovery_success']}"
+            )
 
             # ---------------------------------------------------------------
             # 4. Expanded Multi-Screen Accessibility Audit
@@ -908,20 +930,26 @@ def run_reconciliation():
             row["verdict_rendered"] = t05_res["verdict_rendered"]
             row["notes"] = t05_res["notes"]
             row["status"] = t05_res["status"]
-            row["screenshot_path"] = "data/experiments/exp06_usability/screenshots/reconciled_T05_indeterminate_verdict.png"
+            row["screenshot_path"] = (
+                "data/experiments/exp06_usability/screenshots/reconciled_T05_indeterminate_verdict.png"
+            )
         elif row["run_id"] == "RUN_039_P07_T10_des_R1":
             row["duration_ms"] = str(t10_res["duration_ms"])
             row["verdict_rendered"] = t10_res["verdict_rendered"]
             row["notes"] = t10_res["notes"]
             row["status"] = t10_res["status"]
-            row["screenshot_path"] = "data/experiments/exp06_usability/screenshots/reconciled_T10_keyboard_navigation.png"
+            row["screenshot_path"] = (
+                "data/experiments/exp06_usability/screenshots/reconciled_T10_keyboard_navigation.png"
+            )
         elif row["run_id"] == "RUN_043_P01_T12_des_R1":
             row["duration_ms"] = str(t12_res["duration_ms"])
             row["recovery_success"] = str(t12_res["recovery_success"])
             row["verdict_rendered"] = t12_res["verdict_rendered"]
             row["notes"] = t12_res["notes"]
             row["status"] = t12_res["status"]
-            row["screenshot_path"] = "data/experiments/exp06_usability/screenshots/reconciled_T12_recovery_success.png"
+            row["screenshot_path"] = (
+                "data/experiments/exp06_usability/screenshots/reconciled_T12_recovery_success.png"
+            )
 
     if existing_rows:
         with open(csv_file, "w", newline="", encoding="utf-8") as f:

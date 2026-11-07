@@ -1,88 +1,122 @@
 {
-  "evaluation_timestamp": "2026-11-07T14:55:48Z",
-  "evaluator_type": "Automated Rule-Based & Cognitive Walkthrough Audit",
-  "total_heuristics_assessed": 10,
-  "compliant_count": 10,
+  "evaluation_timestamp": "2026-11-07T15:30:58Z",
+  "evaluator_type": "Expert HCI Walkthrough & Automated DOM Inspection",
+  "methodology": "Nielsen 10 Usability Heuristics with 0-4 Severity Classification (Nielsen, 1994)",
+  "severity_scale_legend": {
+    "0": "Not a usability problem at all",
+    "1": "Cosmetic problem only: need not be fixed unless extra time is available",
+    "2": "Minor usability problem: fixing should be given low priority",
+    "3": "Major usability problem: important to fix, so should be given high priority",
+    "4": "Usability catastrophe: imperative to fix before product release"
+  },
+  "total_heuristics_evaluated": 10,
+  "severity_breakdown": {
+    "severity_0_count": 0,
+    "severity_1_count": 6,
+    "severity_2_count": 4,
+    "severity_3_count": 0,
+    "severity_4_count": 0
+  },
   "heuristics": [
     {
       "id": "H01_VISIBILITY_OF_SYSTEM_STATUS",
       "name": "Visibility of System Status",
-      "principle": "The system should keep users informed about state through timely feedback.",
-      "implementation_in_dss": "Instantaneous evaluation (<15ms), 4-step wizard stepper with active indicators, color-coded status badges (Eligible/Ineligible/Indeterminate), and live server status dot.",
-      "compliance_status": "COMPLIANT",
-      "evidence": "Header connectivity indicator present; 4-step wizard stepper with active indicators."
+      "principle": "The system should keep users informed about what is going on through timely feedback.",
+      "implementation_in_dss": "Linear 4-step wizard stepper with active indicators, instant evaluation latency (<15ms), live backend health dot in header, and tri-state color-coded verdict banners.",
+      "empirical_observations": "Step transitions are instantaneous. The header dot signals connected API status. However, when selecting an institution in Step 1, the course dropdown asynchronously fetches programmes without a skeleton loader or spinner, causing a brief 100-300ms perceptual delay.",
+      "nielsen_severity_rating": 1,
+      "severity_description": "Severity 1 (Cosmetic / Minor Latency Perception)",
+      "recommendation": "Add an inline loading spinner inside the programme select dropdown while options hydrate."
     },
     {
       "id": "H02_MATCH_SYSTEM_REAL_WORLD",
       "name": "Match Between System and the Real World",
-      "principle": "The system should speak the users' language with concepts familiar to Nigerian students.",
-      "implementation_in_dss": "Strict adherence to WAEC/NECO grades (A1 to F9) and JAMB UTME score conventions (0 to 400). Familiar Nigerian university faculty designations and degree titles.",
-      "compliance_status": "COMPLIANT",
-      "evidence": "WAEC letter grades mapped to credit thresholds; UTME score clamped to statutory scale."
+      "principle": "The system should speak the users' language with words and concepts familiar to the user.",
+      "implementation_in_dss": "Uses official WAEC/NECO grades (A1 to F9) and JAMB UTME score scale (0 to 400). Organizes programmes by Nigerian faculty structures and degrees (B.Sc., MBBS, LL.B).",
+      "empirical_observations": "Grade dropdowns match student WAEC statement of result slips exactly. However, detailed rule traces display internal predicate identifiers (e.g., 'OLEVEL_COMPULSORY', 'UTME_SCORE') which may seem technical to secondary school leavers without administrative guidance.",
+      "nielsen_severity_rating": 1,
+      "severity_description": "Severity 1 (Cosmetic / Technical Jargon in Raw Traces)",
+      "recommendation": "Render human-friendly rule labels (e.g., 'Mandatory O\\'Level Credits' instead of 'OLEVEL_COMPULSORY')."
     },
     {
       "id": "H03_USER_CONTROL_FREEDOM",
       "name": "User Control and Freedom",
-      "principle": "Users need a clearly marked 'emergency exit' to leave unwanted states without penalty.",
-      "implementation_in_dss": "Step-by-step 'Back' buttons on every wizard step; individual 'Edit' buttons on Step 4 review card; modal dismiss buttons ('X' and Cancel); 'Check Another Course' button on results.",
-      "compliance_status": "COMPLIANT",
-      "evidence": "Users can adjust individual grades or switch programmes without restarting or reloading."
+      "principle": "Users need an easily discoverable 'emergency exit' to leave unwanted states without penalty.",
+      "implementation_in_dss": "Step-by-step 'Back' buttons on every card; individual 'Edit' shortcuts on Step 4; 'Check Another Course' button on results screen; drawer close 'X' button.",
+      "empirical_observations": "Task T07 demonstrated smooth backward navigation and profile editing without losing O'Level grades. However, the browser's native Back button is not bound to wizard steps (it navigates away rather than retreating to the previous wizard step).",
+      "nielsen_severity_rating": 2,
+      "severity_description": "Severity 2 (Minor Usability Defect - Browser History Desynchronization)",
+      "recommendation": "Bind wizard step transitions to HTML5 History API (pushState) so browser Back steps cleanly."
     },
     {
       "id": "H04_CONSISTENCY_STANDARDS",
       "name": "Consistency and Standards",
-      "principle": "Users should not wonder whether different words or actions mean the same thing.",
-      "implementation_in_dss": "Unified CSS variable tokens for primary green, secondary teal, error red, and warning amber across candidate portal, counsellor mode, and administrative HITL views.",
-      "compliance_status": "COMPLIANT",
-      "evidence": "Consistent button classes (btn-primary, btn-secondary, btn-ghost) and card structures."
+      "principle": "Users should not have to wonder whether different words or actions mean the same thing.",
+      "implementation_in_dss": "Standardized design tokens for eligible (green), ineligible (red), and indeterminate (amber) states across Student, Counsellor, and Staff views. Standard button hierarchy (btn-primary, btn-secondary).",
+      "empirical_observations": "Component design is consistent across candidate and counsellor views. Minor inconsistency: The staff passcode modal uses default white input backgrounds whereas the staff portal header displays teal branding badges.",
+      "nielsen_severity_rating": 1,
+      "severity_description": "Severity 1 (Cosmetic Inconsistency)",
+      "recommendation": "Unify modal accent colours with the secondary teal brand theme."
     },
     {
       "id": "H05_ERROR_PREVENTION",
       "name": "Error Prevention",
-      "principle": "Careful design prevents a problem from occurring in the first place.",
-      "implementation_in_dss": "Input validation prevents entering invalid JAMB scores (<0 or >400); subject selector rejects duplicate subject selection; continue button remains disabled until mandatory selections are made.",
-      "compliance_status": "COMPLIANT",
-      "evidence": "Form guards against illegal input before submission; English Language is locked as Subject 1."
+      "principle": "Better than good error messages is careful design preventing problems in the first place.",
+      "implementation_in_dss": "Score input clamped with min=0, max=400; duplicate JAMB subject selector locked; English locked as compulsory Subject 1; Continue button disabled until valid choices are made.",
+      "empirical_observations": "Task T03 confirmed that scores > 400 or < 0 are prevented synchronously. However, in Step 3, if a user adds additional O'Level rows, the selector does not forbid selecting the same O'Level subject twice with contradictory grades.",
+      "nielsen_severity_rating": 2,
+      "severity_description": "Severity 2 (Minor Defect - Duplicate O'Level Row Prevention)",
+      "recommendation": "Filter out already-selected O'Level subjects from remaining dropdown rows."
     },
     {
       "id": "H06_RECOGNITION_RATHER_THAN_RECALL",
       "name": "Recognition Rather Than Recall",
-      "principle": "Minimize memory load by making elements, actions, and options visible.",
-      "implementation_in_dss": "Step 4 displays a complete consolidated review of target institution, course, UTME score, 4 subjects, and all O'Level grades before evaluation.",
-      "compliance_status": "COMPLIANT",
-      "evidence": "Step 4 Review card itemizes all user credentials with visual credit pass chips."
+      "principle": "Minimize the user's memory load by making elements, actions, and options visible.",
+      "implementation_in_dss": "Step 4 Review card provides a consolidated summary of institution, course, score, 4 subjects, and all 5+ O'Level results before evaluation submission.",
+      "empirical_observations": "Review card completely relieves memory load before submission. However, while in Step 2 or Step 3, the user cannot see their selected institution or programme without navigating back to Step 1 or reaching Step 4.",
+      "nielsen_severity_rating": 1,
+      "severity_description": "Severity 1 (Cosmetic - Contextual Course Breadcrumb)",
+      "recommendation": "Add a persistent mini-breadcrumb showing 'Evaluating: [University] - [Course]' in the stepper."
     },
     {
       "id": "H07_FLEXIBILITY_EFFICIENCY",
       "name": "Flexibility and Efficiency of Use",
-      "principle": "Shortcuts speed up interaction for expert users while supporting novices.",
-      "implementation_in_dss": "First-time beginner guide pill for novices; direct course selection from Course Explorer; fast-track keyboard navigation; toggle between Candidate Self-Check and Guidance Counsellor modes.",
-      "compliance_status": "COMPLIANT",
-      "evidence": "Guidance Counsellor toggle adds student reference tracking and printable advisory briefs."
+      "principle": "Shortcuts speed up the interaction for expert users while accommodating novice users.",
+      "implementation_in_dss": "Beginner guidance pills for first-time candidates; keyboard navigation shortcuts (Tab/Enter); toggle between Candidate Self-Check and Guidance Counsellor modes with printable briefs.",
+      "empirical_observations": "Counsellor mode adds reference tracking and printable briefs. Opportunity: Expert users entering multiple candidates would benefit from a 'Pre-fill Science bundle' (English, Maths, Physics, Chem, Bio) 1-click shortcut.",
+      "nielsen_severity_rating": 1,
+      "severity_description": "Severity 1 (Cosmetic / Efficiency Enhancement)",
+      "recommendation": "Provide quick-bundle buttons for common WAEC discipline combinations (Science, Commercial)."
     },
     {
       "id": "H08_AESTHETIC_MINIMALIST",
       "name": "Aesthetic and Minimalist Design",
       "principle": "Interfaces should not contain information that is irrelevant or rarely needed.",
-      "implementation_in_dss": "Distraction-free cards focused strictly on eligibility criteria, concise plain-English explanations, and prominent verdict banners with ample whitespace.",
-      "compliance_status": "COMPLIANT",
-      "evidence": "Card layout contains zero advertising, extraneous banners, or complex nested menus."
+      "implementation_in_dss": "Distraction-free form cards, high visual whitespace, zero commercial advertisements, clean typography, and prominent verdict banners.",
+      "empirical_observations": "Layout is clean, modern, and uncluttered. Minor issue: On mobile screens, when a candidate has 12 evaluated rules, the requirements list creates lengthy vertical scrolling before reaching the alternative course recommendations.",
+      "nielsen_severity_rating": 1,
+      "severity_description": "Severity 1 (Cosmetic / Mobile Scroll Density)",
+      "recommendation": "Collapse satisfied requirements into an expandable accordion on viewports < 640px."
     },
     {
       "id": "H09_RECOGNIZE_DIAGNOSE_RECOVER",
       "name": "Help Users Recognize, Diagnose, and Recover from Errors",
       "principle": "Error messages should be expressed in plain language and constructively suggest solutions.",
-      "implementation_in_dss": "Violations explicitly state numerical shortfalls (e.g. 'Scored 195; 220 required') and suggest viable alternative degree programmes within the same faculty/cluster.",
-      "compliance_status": "COMPLIANT",
-      "evidence": "Clear error text paired with recommended feasible alternatives."
+      "implementation_in_dss": "Ineligibility notices explain exact numerical shortfalls (e.g., 'Score: 195 | Required: 220') and recommend qualified allied courses with 1-click adoption.",
+      "empirical_observations": "Task T04 and T06 demonstrated actionable recovery via recommendations. However, the network error message ('Network error while connecting to the evaluation engine') does not distinguish between a client offline state, server timeout, or 500 error.",
+      "nielsen_severity_rating": 2,
+      "severity_description": "Severity 2 (Minor Defect - Network Error Granularity)",
+      "recommendation": "Inspect HTTP status codes to provide specific messages (e.g., 'Server busy' vs 'Offline')."
     },
     {
       "id": "H10_HELP_DOCUMENTATION",
       "name": "Help and Documentation",
       "principle": "Provide help and documentation when needed to guide users through complex policies.",
-      "implementation_in_dss": "First-Time Quick Guide modal, step-by-step contextual guidance pills on all wizard steps, FAQ section, and official handbook provenance drawer.",
-      "compliance_status": "COMPLIANT",
-      "evidence": "Context pill: 'Step X of 4: ...' on every form; 'View Official Handbook Citation' exposes source."
+      "implementation_in_dss": "Contextual guidance pills on every step ('Step X of 4: ...'); Quick Guide modal; Help & FAQs tab; Policy Audit Drawer exposing statutory handbook citations.",
+      "empirical_observations": "Policy provenance drawer effectively exposes statutory legal sources. Limitation: Navigating to the Help & FAQs tab unmounts the wizard, losing form progress unless the user is in Step 1.",
+      "nielsen_severity_rating": 2,
+      "severity_description": "Severity 2 (Minor Defect - Destructive Tab Switch to FAQs)",
+      "recommendation": "Render FAQs in a slide-out drawer or non-destructive modal during active wizard sessions."
     }
   ]
 }

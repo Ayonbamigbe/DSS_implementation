@@ -1,0 +1,58 @@
+{
+  "evaluation_timestamp": "2026-11-07T15:30:58Z",
+  "total_console_messages": 2,
+  "total_page_errors": 0,
+  "page_errors": [],
+  "warnings_and_errors": [
+    {
+      "timestamp": "2026-11-07T15:29:11Z",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED",
+      "location": {
+        "url": "http://127.0.0.1:8020/api/v1/evaluate",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "timestamp": "2026-11-07T15:29:11Z",
+      "type": "error",
+      "text": "Evaluation request error: TypeError: Failed to fetch\n    at e4 (http://127.0.0.1:3020/_next/static/chunks/0uv_4963ytp16.js:9:22082)\n    at s5 (http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:174585)\n    at http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:180433\n    at tU (http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:40938)\n    at cn (http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:175818)\n    at fq (http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:214046)\n    at fQ (http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:213868)",
+      "location": {
+        "url": "http://127.0.0.1:3020/_next/static/chunks/0uv_4963ytp16.js",
+        "line": 8,
+        "column": 22375,
+        "lineNumber": 8,
+        "columnNumber": 22375
+      }
+    }
+  ],
+  "all_console_messages": [
+    {
+      "timestamp": "2026-11-07T15:29:11Z",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED",
+      "location": {
+        "url": "http://127.0.0.1:8020/api/v1/evaluate",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "timestamp": "2026-11-07T15:29:11Z",
+      "type": "error",
+      "text": "Evaluation request error: TypeError: Failed to fetch\n    at e4 (http://127.0.0.1:3020/_next/static/chunks/0uv_4963ytp16.js:9:22082)\n    at s5 (http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:174585)\n    at http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:180433\n    at tU (http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:40938)\n    at cn (http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:175818)\n    at fq (http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:214046)\n    at fQ (http://127.0.0.1:3020/_next/static/chunks/3dmm3v_fq28gc.js:1:213868)",
+      "location": {
+        "url": "http://127.0.0.1:3020/_next/static/chunks/0uv_4963ytp16.js",
+        "line": 8,
+        "column": 22375,
+        "lineNumber": 8,
+        "columnNumber": 22375
+      }
+    }
+  ]
+}

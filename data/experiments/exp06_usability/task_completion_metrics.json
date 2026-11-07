@@ -1,15 +1,15 @@
 {
-  "evaluation_timestamp": "2026-11-07T14:55:48Z",
+  "evaluation_timestamp": "2026-11-07T15:30:58Z",
   "total_runs": 51,
   "successful_runs": 51,
   "failed_runs": 0,
   "overall_tcr_pct": 100.0,
   "overall_tfr_pct": 0.0,
   "time_on_task_ms": {
-    "mean": 1404.12,
-    "median": 1437.45,
-    "stdev": 257.14,
-    "min": 998.35,
+    "mean": 1374.46,
+    "median": 1404.95,
+    "stdev": 315.57,
+    "min": 271.44,
     "max": 2182.47
   },
   "per_task_metrics": {
@@ -54,9 +54,9 @@
       "total_runs": 1,
       "success_runs": 1,
       "tcr_pct": 100.0,
-      "mean_duration_ms": 1480.36,
-      "min_duration_ms": 1480.36,
-      "max_duration_ms": 1480.36
+      "mean_duration_ms": 1868.81,
+      "min_duration_ms": 1868.81,
+      "max_duration_ms": 1868.81
     },
     "T06": {
       "task_name": "Explore alternative programmes",
@@ -99,9 +99,9 @@
       "total_runs": 1,
       "success_runs": 1,
       "tcr_pct": 100.0,
-      "mean_duration_ms": 1594.91,
-      "min_duration_ms": 1594.91,
-      "max_duration_ms": 1594.91
+      "mean_duration_ms": 271.44,
+      "min_duration_ms": 271.44,
+      "max_duration_ms": 271.44
     },
     "T11": {
       "task_name": "Administrative rule inspection",
@@ -117,8 +117,8 @@
       "total_runs": 3,
       "success_runs": 3,
       "tcr_pct": 100.0,
-      "mean_duration_ms": 1364.65,
-      "min_duration_ms": 1202.36,
+      "mean_duration_ms": 1172.16,
+      "min_duration_ms": 860.0,
       "max_duration_ms": 1454.13
     }
   },
@@ -128,7 +128,7 @@
       "total_runs": 7,
       "success_runs": 7,
       "tcr_pct": 100.0,
-      "mean_duration_ms": 1477.27
+      "mean_duration_ms": 1394.78
     },
     "P02_EXPERIENCED_APPLICANT": {
       "persona_name": "Experienced High-Proficiency Applicant",
@@ -142,7 +142,7 @@
       "total_runs": 5,
       "success_runs": 5,
       "tcr_pct": 100.0,
-      "mean_duration_ms": 1631.54
+      "mean_duration_ms": 1709.23
     },
     "P04_INCORRECT_UTME_SUBJECTS": {
       "persona_name": "Applicant with Incorrect UTME Subjects",
@@ -170,7 +170,7 @@
       "total_runs": 5,
       "success_runs": 5,
       "tcr_pct": 100.0,
-      "mean_duration_ms": 1356.62
+      "mean_duration_ms": 1091.93
     },
     "P08_ADMISSIONS_ADMINISTRATOR": {
       "persona_name": "Admissions Policy Administrator",
