@@ -1,0 +1,120 @@
+﻿passage_id,source_url,http_status,browser_status,exact_text_match,final_url,page_title,content_sha256,screenshot_path,snapshot_path,checked_at_utc,error,next_action
+EX_001,https://med.ui.edu.ng/medicine-surgery,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:53:40.953665+00:00,"Page.goto: net::ERR_NAME_NOT_RESOLVED at https://med.ui.edu.ng/medicine-surgery
+Call log:
+  - navigating to ""https://med.ui.edu.ng/medicine-surgery"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_002,https://admissions.unilag.edu.ng/prospectus,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:53:41.562181+00:00,"Page.goto: net::ERR_CERT_DATE_INVALID at https://admissions.unilag.edu.ng/prospectus
+Call log:
+  - navigating to ""https://admissions.unilag.edu.ng/prospectus"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_007,https://admissions.unilag.edu.ng/prospectus,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:53:41.562213+00:00,"Page.goto: net::ERR_CERT_DATE_INVALID at https://admissions.unilag.edu.ng/prospectus
+Call log:
+  - navigating to ""https://admissions.unilag.edu.ng/prospectus"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_012,https://admissions.unilag.edu.ng/prospectus,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:53:41.562231+00:00,"Page.goto: net::ERR_CERT_DATE_INVALID at https://admissions.unilag.edu.ng/prospectus
+Call log:
+  - navigating to ""https://admissions.unilag.edu.ng/prospectus"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_027,https://admissions.unilag.edu.ng/prospectus,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:53:41.562255+00:00,"Page.goto: net::ERR_CERT_DATE_INVALID at https://admissions.unilag.edu.ng/prospectus
+Call log:
+  - navigating to ""https://admissions.unilag.edu.ng/prospectus"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_031,https://admissions.unilag.edu.ng/prospectus,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:53:41.562269+00:00,"Page.goto: net::ERR_CERT_DATE_INVALID at https://admissions.unilag.edu.ng/prospectus
+Call log:
+  - navigating to ""https://admissions.unilag.edu.ng/prospectus"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_040,https://admissions.unilag.edu.ng/prospectus,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:53:41.562282+00:00,"Page.goto: net::ERR_CERT_DATE_INVALID at https://admissions.unilag.edu.ng/prospectus
+Call log:
+  - navigating to ""https://admissions.unilag.edu.ng/prospectus"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_044,https://admissions.unilag.edu.ng/prospectus,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:53:41.562293+00:00,"Page.goto: net::ERR_CERT_DATE_INVALID at https://admissions.unilag.edu.ng/prospectus
+Call log:
+  - navigating to ""https://admissions.unilag.edu.ng/prospectus"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_047,https://admissions.unilag.edu.ng/prospectus,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:53:41.562303+00:00,"Page.goto: net::ERR_CERT_DATE_INVALID at https://admissions.unilag.edu.ng/prospectus
+Call log:
+  - navigating to ""https://admissions.unilag.edu.ng/prospectus"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_003,https://admissions.oauife.edu.ng/screening,404,HTTP_ERROR,NOT_TESTABLE,https://admissions.oauife.edu.ng/screening,Not Found,,,,2026-11-07T04:53:42.928219+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_004,https://www.abu.edu.ng/handbook,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:54:02.974796+00:00,"Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to ""https://www.abu.edu.ng/handbook"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_011,https://www.abu.edu.ng/handbook,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:54:02.974862+00:00,"Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to ""https://www.abu.edu.ng/handbook"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_015,https://www.abu.edu.ng/handbook,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:54:02.974892+00:00,"Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to ""https://www.abu.edu.ng/handbook"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_025,https://www.abu.edu.ng/handbook,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:54:02.974925+00:00,"Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to ""https://www.abu.edu.ng/handbook"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_029,https://www.abu.edu.ng/handbook,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:54:02.974960+00:00,"Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to ""https://www.abu.edu.ng/handbook"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_034,https://www.abu.edu.ng/handbook,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:54:02.975002+00:00,"Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to ""https://www.abu.edu.ng/handbook"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_038,https://www.abu.edu.ng/handbook,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:54:02.975032+00:00,"Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to ""https://www.abu.edu.ng/handbook"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_043,https://www.abu.edu.ng/handbook,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:54:02.975057+00:00,"Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to ""https://www.abu.edu.ng/handbook"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_049,https://www.abu.edu.ng/handbook,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:54:02.975091+00:00,"Page.goto: Timeout 20000ms exceeded.
+Call log:
+  - navigating to ""https://www.abu.edu.ng/handbook"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_005,https://admissions.ui.edu.ng/prospectus,200,AUTH_REQUIRED,NOT_TESTABLE,https://admissions.ui.edu.ng/prospectus#/,UI Undergraduate Admissions,,,,2026-11-07T04:54:10.073061+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_008,https://admissions.ui.edu.ng/prospectus,200,AUTH_REQUIRED,NOT_TESTABLE,https://admissions.ui.edu.ng/prospectus#/,UI Undergraduate Admissions,,,,2026-11-07T04:54:10.073092+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_013,https://admissions.ui.edu.ng/prospectus,200,AUTH_REQUIRED,NOT_TESTABLE,https://admissions.ui.edu.ng/prospectus#/,UI Undergraduate Admissions,,,,2026-11-07T04:54:10.073105+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_022,https://admissions.ui.edu.ng/prospectus,200,AUTH_REQUIRED,NOT_TESTABLE,https://admissions.ui.edu.ng/prospectus#/,UI Undergraduate Admissions,,,,2026-11-07T04:54:10.073118+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_026,https://admissions.ui.edu.ng/prospectus,200,AUTH_REQUIRED,NOT_TESTABLE,https://admissions.ui.edu.ng/prospectus#/,UI Undergraduate Admissions,,,,2026-11-07T04:54:10.073131+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_032,https://admissions.ui.edu.ng/prospectus,200,AUTH_REQUIRED,NOT_TESTABLE,https://admissions.ui.edu.ng/prospectus#/,UI Undergraduate Admissions,,,,2026-11-07T04:54:10.073143+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_039,https://admissions.ui.edu.ng/prospectus,200,AUTH_REQUIRED,NOT_TESTABLE,https://admissions.ui.edu.ng/prospectus#/,UI Undergraduate Admissions,,,,2026-11-07T04:54:10.073154+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_041,https://admissions.ui.edu.ng/prospectus,200,AUTH_REQUIRED,NOT_TESTABLE,https://admissions.ui.edu.ng/prospectus#/,UI Undergraduate Admissions,,,,2026-11-07T04:54:10.073163+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_045,https://admissions.ui.edu.ng/prospectus,200,AUTH_REQUIRED,NOT_TESTABLE,https://admissions.ui.edu.ng/prospectus#/,UI Undergraduate Admissions,,,,2026-11-07T04:54:10.073173+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_050,https://admissions.ui.edu.ng/prospectus,200,AUTH_REQUIRED,NOT_TESTABLE,https://admissions.ui.edu.ng/prospectus#/,UI Undergraduate Admissions,,,,2026-11-07T04:54:10.073186+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_006,https://www.jamb.gov.ng/ibass,200,BROWSER_ERROR,NOT_TESTABLE,https://www.jamb.gov.ng/ibass,SYLLABUS SYSTEM (IBASS),,,,2026-11-07T04:54:17.449434+00:00,"Locator.inner_text: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator(""body"")
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_018,https://www.jamb.gov.ng/ibass,200,BROWSER_ERROR,NOT_TESTABLE,https://www.jamb.gov.ng/ibass,SYLLABUS SYSTEM (IBASS),,,,2026-11-07T04:54:17.449489+00:00,"Locator.inner_text: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator(""body"")
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_024,https://www.jamb.gov.ng/ibass,200,BROWSER_ERROR,NOT_TESTABLE,https://www.jamb.gov.ng/ibass,SYLLABUS SYSTEM (IBASS),,,,2026-11-07T04:54:17.449524+00:00,"Locator.inner_text: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator(""body"")
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_046,https://www.jamb.gov.ng/ibass,200,BROWSER_ERROR,NOT_TESTABLE,https://www.jamb.gov.ng/ibass,SYLLABUS SYSTEM (IBASS),,,,2026-11-07T04:54:17.449547+00:00,"Locator.inner_text: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator(""body"")
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_009,https://uniben.edu/prospectus,404,HTTP_ERROR,NOT_TESTABLE,https://uniben.edu/prospectus,404 Not Found,,,,2026-11-07T04:54:19.509636+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_035,https://uniben.edu/prospectus,404,HTTP_ERROR,NOT_TESTABLE,https://uniben.edu/prospectus,404 Not Found,,,,2026-11-07T04:54:19.509670+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_010,https://buk.edu.ng/admissions,404,HTTP_ERROR,NOT_TESTABLE,https://buk.edu.ng/admissions,404 Page Not Found | Bayero University,,,,2026-11-07T04:54:22.657401+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_014,https://futa.edu.ng/handbook,403,AUTH_REQUIRED_OR_FORBIDDEN,NOT_TESTABLE,https://futa.edu.ng/handbook,Just a moment...,,,,2026-11-07T04:54:24.361711+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_016,https://unn.edu.ng/prospectus,200,HTML_TEXT_CAPTURED,NO,https://www.unn.edu.ng/,Homepage 2 - University Of Nigeria Nsukka,e70ba46e09eb0f5481b9d81ae63952e2e171396705c3ef2f1c0081f38b6844b1,/Users/ayonbamigbe/.dss_policy_audit_evidence/10_unn_edu_ng.png,/Users/ayonbamigbe/.dss_policy_audit_evidence/10_unn_edu_ng.txt,2026-11-07T04:54:27.823666+00:00,,No literal match; most draft passages are paraphrases. Inspect original policy tables manually
+EX_030,https://unn.edu.ng/prospectus,200,HTML_TEXT_CAPTURED,NO,https://www.unn.edu.ng/,Homepage 2 - University Of Nigeria Nsukka,e70ba46e09eb0f5481b9d81ae63952e2e171396705c3ef2f1c0081f38b6844b1,/Users/ayonbamigbe/.dss_policy_audit_evidence/10_unn_edu_ng.png,/Users/ayonbamigbe/.dss_policy_audit_evidence/10_unn_edu_ng.txt,2026-11-07T04:54:27.823685+00:00,,No literal match; most draft passages are paraphrases. Inspect original policy tables manually
+EX_017,https://covenantuniversity.edu.ng/handbook,404,HTTP_ERROR,NOT_TESTABLE,https://covenantuniversity.edu.ng/handbook,404 - Error: 404,,,,2026-11-07T04:54:30.299973+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_023,https://covenantuniversity.edu.ng/handbook,404,HTTP_ERROR,NOT_TESTABLE,https://covenantuniversity.edu.ng/handbook,404 - Error: 404,,,,2026-11-07T04:54:30.299997+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_048,https://covenantuniversity.edu.ng/handbook,404,HTTP_ERROR,NOT_TESTABLE,https://covenantuniversity.edu.ng/handbook,404 - Error: 404,,,,2026-11-07T04:54:30.300007+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_019,https://futminna.edu.ng/admissions,403,AUTH_REQUIRED_OR_FORBIDDEN,NOT_TESTABLE,https://futminna.edu.ng/admissions,Just a moment...,,,,2026-11-07T04:54:31.820929+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_020,https://www.oauife.edu.ng/academic-handbook,404,HTTP_ERROR,NOT_TESTABLE,https://oauife.edu.ng/academic-handbook,Page not found – Obafemi Awolowo University,,,,2026-11-07T04:54:36.203439+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_042,https://www.oauife.edu.ng/academic-handbook,404,HTTP_ERROR,NOT_TESTABLE,https://oauife.edu.ng/academic-handbook,Page not found – Obafemi Awolowo University,,,,2026-11-07T04:54:36.203464+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_021,https://science.unilag.edu.ng/departments/computer-science,,BROWSER_ERROR,NOT_TESTABLE,,,,,,2026-11-07T04:54:36.965054+00:00,"Page.goto: net::ERR_NAME_NOT_RESOLVED at https://science.unilag.edu.ng/departments/computer-science
+Call log:
+  - navigating to ""https://science.unilag.edu.ng/departments/computer-science"", waiting until ""domcontentloaded""
+",Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_028,https://law.oauife.edu.ng/admissions,404,HTTP_ERROR,NOT_TESTABLE,https://law.oauife.edu.ng/admissions,404 Not Found,,,,2026-11-07T04:54:38.190873+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
+EX_033,https://covenantuniversity.edu.ng/accounting,403,AUTH_REQUIRED_OR_FORBIDDEN,NOT_TESTABLE,https://covenantuniversity.edu.ng/accounting,Just a moment...,,,,2026-11-07T04:54:39.449371+00:00,,"Login with an authorized account using --login-url, then rerun; otherwise mark ACCESS_RESTRICTED"
+EX_036,https://www.jamb.gov.ng/caps,200,HTML_TEXT_CAPTURED,NO,https://www.jamb.gov.ng/caps,JOINT ADMISSIONS AND MATRICULATION BOARD,6ec82a412b4d9ce46bcfd3ce3744e99eadd41954c70582832e6310bd2623fcae,/Users/ayonbamigbe/.dss_policy_audit_evidence/17_www_jamb_gov_ng.png,/Users/ayonbamigbe/.dss_policy_audit_evidence/17_www_jamb_gov_ng.txt,2026-11-07T04:54:41.489224+00:00,,No literal match; most draft passages are paraphrases. Inspect original policy tables manually
+EX_037,https://www.waeconline.org.ng/syllabus,404,HTTP_ERROR,NOT_TESTABLE,https://www.waeconline.org.ng/syllabus,404 - File or directory not found.,,,,2026-11-07T04:54:42.625187+00:00,,Locate an accessible official document or record the source as unavailable; no automatic approval
