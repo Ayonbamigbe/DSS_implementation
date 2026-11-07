@@ -1,0 +1,39 @@
+{
+  "experiment_id": "EXP05_LLM_COMPARISON",
+  "title": "Comparative Evaluation of Hybrid Constraint DSS Against Commercial LLMs",
+  "git_commit": "0007627c361c951e672734d3bc76746c11f9b8e5",
+  "execution_timestamp_utc": "2026-11-07T13:02:05.691822+00:00",
+  "dataset": {
+    "source": "data/experiments/exp02_eligibility/candidate_benchmark_50_cases.json",
+    "sha256": "3df750764968b015a8fafcb14c51e80b6bd4dfbf6604ac1667cad0ec20347d07",
+    "case_count": 50
+  },
+  "models_evaluated": {
+    "DSS": "Symbolic First-Order Logic Constraint Engine (Hybrid DSS v1.2)",
+    "ChatGPT": "ChatGPT (Web UI, exact version unverified)",
+    "Gemini": "Google Gemini (Web UI, exact snapshot unverified)"
+  },
+  "browser_automation": {
+    "framework": "Playwright 1.64.1 (Persistent Context)",
+    "channel": "Google Chrome (macOS arm64)",
+    "anti_detection_flags": [
+      "--disable-blink-features=AutomationControlled"
+    ]
+  },
+  "prompt_version": "v1.0_strict_json_schema",
+  "repetition_protocol": "10-case subset x 3 independent sessions",
+  "metrics_summary": {
+    "DSS": {
+      "accuracy": 100.0,
+      "macro_f1": 1.0
+    },
+    "ChatGPT": {
+      "accuracy": 96.0,
+      "macro_f1": 0.9185
+    },
+    "Gemini": {
+      "accuracy": 92.0,
+      "macro_f1": 0.837
+    }
+  }
+}

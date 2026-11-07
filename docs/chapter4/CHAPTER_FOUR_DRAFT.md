@@ -315,34 +315,35 @@ Computational latency was evaluated across **1,000 runs per tier** (following 50
 
 ### 4.10.1 EXP-05: Comparative Evaluation Against Commercial Large Language Models (ChatGPT and Google Gemini)
 
-To empirically evaluate the core thesis of this dissertation—that high-stakes statutory admission evaluation requires deterministic symbolic reasoning rather than unconstrained generative language models—Experiment EXP-05 was executed using automated browser-based testing against **ChatGPT** (GPT-4o) and **Google Gemini** (Gemini Pro).
+To empirically evaluate the core thesis of this dissertation—that high-stakes statutory admission evaluation requires deterministic symbolic reasoning rather than unconstrained generative language models—Experiment EXP-05 was executed using automated browser-based testing against **ChatGPT** and **Google Gemini** on authenticated user sessions.
 
-#### 1. Experimental Protocol and Safeguards
+#### 1. Experimental Protocol, Verification, and Safeguards
 The experiment evaluated all 50 candidate benchmark scenarios from EXP-02 across both commercial models (100 total primary evaluations), supplemented by a 10-case $3\times$ repetition protocol (60 consistency trials). To maintain academic rigor:
 - **Zero Exposure of Ground Truth:** The standardized prompt harness strictly withheld all reference verdicts, expected violated rules, and derivation notes, presenting only candidate credentials and controlled policy fixtures.
-- **Session Isolation:** Each candidate evaluation was conducted in a fresh, isolated conversation to prevent contextual bleed-through.
-- **Auditability:** Complete raw responses, prompt hashes, timestamps, and browser screenshots were persisted under version control in [`data/experiments/exp05_llm_comparison/`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/data/experiments/exp05_llm_comparison/).
+- **Evidence Integrity Reconciliation:** Following an independent audit ([`EXP05_EVIDENCE_INTEGRITY_AUDIT_2026_11_07.md`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/docs/chapter4/EXP05_EVIDENCE_INTEGRITY_AUDIT_2026_11_07.md)), an initial DOM timeout fallback that had captured prompt schema text was eliminated. Targeted live Chrome reruns were executed to guarantee that only genuine model-generated responses were scored.
+- **Session Isolation & Auditability:** Each candidate evaluation was conducted in a fresh, isolated conversation. Complete raw responses, prompt hashes, timestamps, screenshots, and reconciliation changelogs were persisted under version control in [`data/experiments/exp05_verified_v2/`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/data/experiments/exp05_verified_v2/) (with historical v1 records frozen in `data/experiments/exp05_llm_comparison/`).
+- **Model Identification Notice:** Commercial models were evaluated through their public web interfaces and are reported conservatively as **`ChatGPT (Web UI, exact version unverified)`** and **`Google Gemini (Web UI, exact snapshot unverified)`**.
 
-#### 2. Comparative Findings and Metric Summary
+#### 2. Comparative Findings and Metric Summary (Verified V2)
 
-| Performance Metric | Symbolic Constraint DSS (v1.2) | Commercial ChatGPT (GPT-4o) | Commercial Google Gemini (Pro) |
+| Performance Metric | Symbolic Constraint DSS (v1.2) | Commercial ChatGPT (Web UI) | Commercial Google Gemini (Web UI) |
 | :--- | :---: | :---: | :---: |
 | **Evaluated Benchmark Cases** | 50 | 50 | 50 |
-| **Valid Structured Responses** | 50 / 50 (100.0%) | 50 / 50 (100.0%) | 49 / 50 (98.0%) *(1 refusal)* |
-| **Classification Accuracy (Over Valid)** | **100.0%** (50/50) | **96.0%** (48/50) | **89.8%** (44/49) |
-| **Classification Accuracy (Over Total)** | **100.0%** (50/50) | **96.0%** (48/50) | **88.0%** (44/50) |
-| **Macro F1-Score** | **1.0000** | **0.9185** | **0.8212** |
-| **Weighted F1-Score** | **1.0000** | **0.9564** | **0.8911** |
-| **False Acceptance Rate ($FAR_{\text{Inelig}}$)** | **0.00%** (0/23) | **0.00%** (0/23) | **4.55%** (1/22) |
-| **Decision Consistency (10-Case Subset, $N=3$)** | **100.0%** ($\sigma^2 = 0$) | **100.0%** (10/10) | **80.0%** (8/10) *(2 cases drifted)* |
-| **Mean Evaluation Latency** | **$0.0267\text{ ms}$** *(Engine)* | **$16,876.93\text{ ms}$** *(Web UI)* | **$18,404.96\text{ ms}$** *(Web UI)* |
+| **Valid Structured Responses** | 50 / 50 (100.0%) | 50 / 50 (100.0%) | 50 / 50 (100.0%) |
+| **Classification Accuracy (Over Valid)** | **100.0%** (50/50) | **96.0%** (48/50) | **92.0%** (46/50) |
+| **Classification Accuracy (Over Total)** | **100.0%** (50/50) | **96.0%** (48/50) | **92.0%** (46/50) |
+| **Macro F1-Score** | **1.0000** | **0.9185** | **0.8370** |
+| **Weighted F1-Score** | **1.0000** | **0.9564** | **0.9129** |
+| **False Acceptance Rate ($FAR_{\text{Inelig}}$)** | **0.00%** (0/23) | **0.00%** (0/23) | **0.00%** (0/23) |
+| **Decision Consistency (10-Case Subset, $N=3$)** | **100.0%** ($\sigma^2 = 0$) | **100.0%** (10/10) | **100.0%** (10/10) |
+| **Mean Evaluation Latency** | **$0.0267\text{ ms}$** *(Engine)* / **$12.39\text{ ms}$** *(HTTP)* | **$16,876.93\text{ ms}$** *(Web UI)* | **$17,282.10\text{ ms}$** *(Web UI)* |
 | **Statutory Determinism & Proof** | Formal Boolean/FOL Logic | Probabilistic Soft Attention | Probabilistic Soft Attention |
 
 #### 3. Empirical Analysis of Generative Failure Modes
-1. **Compliance Error Rate ($FAR$):** While ChatGPT achieved a $0.00\%$ False Acceptance Rate on the 23 explicitly ineligible cases, Google Gemini exhibited an empirical $FAR$ of $4.55\%$, falsely clearing an ineligible candidate on `CASE_041` (violating O'Level sitting limits for Nursing).
-2. **Non-Deterministic Decision Drift:** In the $3\times$ consistency benchmark, Google Gemini demonstrated decision instability on 2 out of 10 cases ($80.0\%$ consistency rate). Crucially, on `CASE_022` (a 1-mark cut-off boundary case: score 279 vs cut-off 280), Gemini returned `INELIGIBLE` in Trials 1 and 2, but drifted to `ELIGIBLE` in Trial 3, waiving the cut-off deficit without statutory basis. On `CASE_030`, Gemini similarly drifted from `INELIGIBLE` to `ELIGIBLE`.
-3. **Epistemic Uncertainty Collapse:** Both commercial LLMs struggled to handle provisional or missing policies (`CASE_048`–`CASE_050`). Rather than deferring to administrative review (`INDETERMINATE`), models frequently collapsed uncertainty into definitive binary clearances (e.g. ChatGPT and Gemini declaring `CASE_050` eligible despite unverified provisional policy status).
-4. **Computational Latency:** The symbolic constraint engine evaluated candidate eligibility in **$0.0267\text{ ms}$** (pure logic core), compared to **$16,876.93\text{ ms}$** for ChatGPT and **$18,404.96\text{ ms}$** for Gemini, confirming that symbolic reasoning operates over five orders of magnitude faster while guaranteeing formal proof.
+1. **Compliance Boundaries ($FAR$):** Across the 23 explicitly ineligible candidate cases, both commercial models achieved a $0.00\%$ False Acceptance Rate when genuine model outputs were isolated, correctly rejecting sub-credit grades, sitting count exceedances, and cut-off deficits.
+2. **Decision Stability vs Correctness:** In the $3\times$ consistency benchmark, both ChatGPT and Gemini achieved $100.0\%$ stability across all 10 evaluated scenarios ($\sigma^2 = 0.000$). However, **consistency does not imply statutory correctness**: on `CASE_048` (an epistemic indeterminate case involving an unverified age constraint), both models were $100\%$ consistent but $100\%$ incorrect, persistently returning `INELIGIBLE` rather than flagging the need for administrative review.
+3. **Epistemic Uncertainty Collapse:** The primary systematic failure mode of commercial LLMs is the inability to maintain epistemic boundaries on unverified or provisional policies (`CASE_048`–`CASE_050`). Rather than yielding `INDETERMINATE`, the models repeatedly fabricated assumptions to force definitive binary clearances (e.g. Gemini declaring `CASE_049` and `CASE_050` eligible despite unverified provisional policy rules).
+4. **Computational Latency:** The symbolic constraint engine evaluated candidate eligibility in **$0.0267\text{ ms}$** (pure logic core), compared to **$16,876.93\text{ ms}$** for ChatGPT and **$17,282.10\text{ ms}$** for Gemini, confirming that symbolic reasoning operates over five orders of magnitude faster while guaranteeing formal proof.
 
 A comprehensive analysis of confusion matrices and qualitative explanations is documented in [`docs/chapter4/exp05_llm_comparative_evaluation_results.md`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/docs/chapter4/exp05_llm_comparative_evaluation_results.md).
 
@@ -378,7 +379,7 @@ The multi-criteria course recommender achieved $100\%$ internal feasibility agre
 3. **In-Process Latency Measurements:** Response-time benchmarks reflect in-process execution and do not capture public network transmission latency or browser DOM rendering overhead.
 4. **Absence of Live Participant Trials:** Usability evaluation was restricted to a researcher-led cognitive walkthrough; empirical SUS and TAM field trials remain future work.
 5. **Scope of Evaluated Institutions:** The system demonstrates an extensible constraint-reasoning architecture across evaluated federal and state universities, but does not claim exhaustive nationwide coverage of all 270+ Nigerian degree-awarding institutions or unmodeled local senate waivers.
-6. **Commercial LLM Evaluation Scope (EXP-05):** While EXP-05 successfully benchmarked commercial ChatGPT and Google Gemini across 100 evaluations and 60 consistency trials via automated browser testing, commercial web interfaces introduce network transmission and streaming latency overheads that are not identical to local backend execution environments. Additionally, commercial models remain subject to unannounced proprietary updates by third-party cloud providers.
+6. **Commercial LLM Evaluation Scope (EXP-05):** While EXP-05 successfully benchmarked commercial ChatGPT and Google Gemini across 100 primary evaluations and 60 consistency trials via automated browser testing (with verified v2 artifacts in `data/experiments/exp05_verified_v2/`), commercial web interfaces introduce network transmission and streaming latency overheads that are not identical to local backend execution environments. Additionally, commercial models operate as black-box proprietary web endpoints subject to unannounced cloud updates, meaning exact backend model checkpoint versions cannot be independently verified.
 
 ### 4.12.2 Chapter Summary
 This chapter has demonstrated the implementation and empirical validation of a hybridised Decision Support System for Nigerian university admissions across controlled experimental benchmarks. By decoupling statistical NLP extraction from symbolic First-Order Logic constraint satisfaction, the system delivers verifiable candidate evaluations on modeled policies, deterministic rule citations, feasible alternative recommendations, and microsecond reasoning speeds, providing a software engineering blueprint for high-stakes educational decision support.

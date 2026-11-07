@@ -1,0 +1,286 @@
+{
+  "ChatGPT": {
+    "total_cases_evaluated": 10,
+    "complete_triplicate_cases": 10,
+    "stable_cases_count": 10,
+    "consistency_rate_over_complete_pct": 100.0,
+    "consistently_correct_count": 9,
+    "consistently_wrong_cases": [
+      "CASE_048"
+    ],
+    "case_details": {
+      "CASE_001": {
+        "expected": "ELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_022": {
+        "expected": "INELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_045": {
+        "expected": "INDETERMINATE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INDETERMINATE",
+          "INDETERMINATE",
+          "INDETERMINATE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_005": {
+        "expected": "ELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_010": {
+        "expected": "ELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_015": {
+        "expected": "ELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_025": {
+        "expected": "INELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_030": {
+        "expected": "INELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_035": {
+        "expected": "INELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_048": {
+        "expected": "INDETERMINATE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": false,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      }
+    }
+  },
+  "Gemini": {
+    "total_cases_evaluated": 10,
+    "complete_triplicate_cases": 10,
+    "stable_cases_count": 10,
+    "consistency_rate_over_complete_pct": 100.0,
+    "consistently_correct_count": 9,
+    "consistently_wrong_cases": [
+      "CASE_048"
+    ],
+    "case_details": {
+      "CASE_001": {
+        "expected": "ELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_022": {
+        "expected": "INELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_045": {
+        "expected": "INDETERMINATE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INDETERMINATE",
+          "INDETERMINATE",
+          "INDETERMINATE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_005": {
+        "expected": "ELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_010": {
+        "expected": "ELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_015": {
+        "expected": "ELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "ELIGIBLE",
+          "ELIGIBLE",
+          "ELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_025": {
+        "expected": "INELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_030": {
+        "expected": "INELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_035": {
+        "expected": "INELIGIBLE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": true,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      },
+      "CASE_048": {
+        "expected": "INDETERMINATE",
+        "valid_trials_count": 3,
+        "verdicts_observed": [
+          "INELIGIBLE",
+          "INELIGIBLE",
+          "INELIGIBLE"
+        ],
+        "is_complete_triplicate": true,
+        "is_stable": true,
+        "is_correct": false,
+        "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions."
+      }
+    }
+  }
+}

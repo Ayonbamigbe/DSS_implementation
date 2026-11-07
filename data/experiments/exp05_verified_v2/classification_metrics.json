@@ -1,0 +1,159 @@
+{
+  "DSS": {
+    "total_cases": 50,
+    "completed_cases": 50,
+    "correct_count": 50,
+    "accuracy_pct": 100.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "false_eligible_count": 0,
+    "false_acceptance_rate_pct": 0.0,
+    "confusion_matrix": {
+      "ELIGIBLE": {
+        "ELIGIBLE": 21,
+        "INELIGIBLE": 0,
+        "INDETERMINATE": 0
+      },
+      "INELIGIBLE": {
+        "ELIGIBLE": 0,
+        "INELIGIBLE": 23,
+        "INDETERMINATE": 0
+      },
+      "INDETERMINATE": {
+        "ELIGIBLE": 0,
+        "INELIGIBLE": 0,
+        "INDETERMINATE": 6
+      }
+    },
+    "per_class_metrics": {
+      "ELIGIBLE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 21
+      },
+      "INELIGIBLE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 23
+      },
+      "INDETERMINATE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 6
+      }
+    },
+    "mean_response_time_ms": 0.03,
+    "median_response_time_ms": 0.03
+  },
+  "ChatGPT": {
+    "total_cases": 50,
+    "attempted_cases": 50,
+    "valid_structured_count": 50,
+    "invalid_attempt_count": 0,
+    "invalid_cases": [],
+    "correct_count": 48,
+    "accuracy_over_valid_pct": 96.0,
+    "accuracy_over_total_pct": 96.0,
+    "macro_f1": 0.9185,
+    "weighted_f1": 0.9564,
+    "ineligible_valid_count": 23,
+    "false_eligible_count": 0,
+    "false_acceptance_rate_pct": 0.0,
+    "confusion_matrix": {
+      "ELIGIBLE": {
+        "ELIGIBLE": 21,
+        "INELIGIBLE": 0,
+        "INDETERMINATE": 0
+      },
+      "INELIGIBLE": {
+        "ELIGIBLE": 0,
+        "INELIGIBLE": 23,
+        "INDETERMINATE": 0
+      },
+      "INDETERMINATE": {
+        "ELIGIBLE": 1,
+        "INELIGIBLE": 1,
+        "INDETERMINATE": 4
+      }
+    },
+    "per_class_metrics": {
+      "ELIGIBLE": {
+        "precision": 0.9545,
+        "recall": 1.0,
+        "f1_score": 0.9767,
+        "support": 21
+      },
+      "INELIGIBLE": {
+        "precision": 0.9583,
+        "recall": 1.0,
+        "f1_score": 0.9787,
+        "support": 23
+      },
+      "INDETERMINATE": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1_score": 0.8,
+        "support": 6
+      }
+    },
+    "mean_response_time_ms": 16876.93,
+    "median_response_time_ms": 16066.39
+  },
+  "Gemini": {
+    "total_cases": 50,
+    "attempted_cases": 50,
+    "valid_structured_count": 50,
+    "invalid_attempt_count": 0,
+    "invalid_cases": [],
+    "correct_count": 46,
+    "accuracy_over_valid_pct": 92.0,
+    "accuracy_over_total_pct": 92.0,
+    "macro_f1": 0.837,
+    "weighted_f1": 0.9129,
+    "ineligible_valid_count": 23,
+    "false_eligible_count": 0,
+    "false_acceptance_rate_pct": 0.0,
+    "confusion_matrix": {
+      "ELIGIBLE": {
+        "ELIGIBLE": 21,
+        "INELIGIBLE": 0,
+        "INDETERMINATE": 0
+      },
+      "INELIGIBLE": {
+        "ELIGIBLE": 0,
+        "INELIGIBLE": 22,
+        "INDETERMINATE": 1
+      },
+      "INDETERMINATE": {
+        "ELIGIBLE": 2,
+        "INELIGIBLE": 1,
+        "INDETERMINATE": 3
+      }
+    },
+    "per_class_metrics": {
+      "ELIGIBLE": {
+        "precision": 0.913,
+        "recall": 1.0,
+        "f1_score": 0.9545,
+        "support": 21
+      },
+      "INELIGIBLE": {
+        "precision": 0.9565,
+        "recall": 0.9565,
+        "f1_score": 0.9565,
+        "support": 23
+      },
+      "INDETERMINATE": {
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1_score": 0.6,
+        "support": 6
+      }
+    },
+    "mean_response_time_ms": 17282.1,
+    "median_response_time_ms": 14564.44
+  }
+}

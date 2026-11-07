@@ -41,6 +41,7 @@ import datetime as dt
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -146,25 +147,45 @@ class PromptBuilder:
 
 
 class VerdictParser:
-    """Parses and validates LLM responses."""
+    """Parses and validates LLM responses strictly against the required JSON schema."""
 
     @classmethod
     def parse(cls, raw_text: str) -> Tuple[Optional[str], Optional[Dict[str, Any]], str]:
-        """Extract verdict, structured dict, and parse status."""
+        """Extract verdict, structured dict, and parse status.
+
+        Strict requirements:
+        1. Reject any echoed prompt text or schema instructions immediately.
+        2. Require valid JSON parsing into a dict.
+        3. Require 'verdict' in ('ELIGIBLE', 'INELIGIBLE', 'INDETERMINATE').
+        4. Require rule evaluation / explanation keys matching the expected schema.
+        5. Zero regex fallback extraction from syntax errors or unstructured text.
+        """
         if not raw_text or not raw_text.strip():
             return None, None, "EMPTY_RESPONSE"
 
         text = raw_text.strip()
+
+        # Strict Anti-Prompt-Echo Guard:
+        # Detect whether the captured text is an echo of the prompt fixture or instructions
+        prompt_echo_indicators = [
+            "CONTROLLED EXPERIMENTAL CASE FIXTURE",
+            '"verdict": "ELIGIBLE" | "INELIGIBLE"',
+            "Respond ONLY with a valid JSON object matching this schema",
+            "Evaluate the candidate's credentials against each applicable constraint",
+        ]
+        if any(ind in text for ind in prompt_echo_indicators):
+            return None, None, "PROMPT_ECHO_INVALID"
+
         # Strip markdown code blocks
         clean = re.sub(r"^```(?:json)?\s*", "", text, flags=re.I)
-        clean = re.sub(r"\s*```$", "", clean)
+        clean = re.sub(r"\s*```$", "", clean).strip()
 
         candidates = [clean]
         # Search for first { to last }
         start = clean.find("{")
         end = clean.rfind("}")
         if start >= 0 and end > start:
-            candidates.append(clean[start : end + 1])
+            candidates.append(clean[start: end + 1])
 
         for c in candidates:
             try:
@@ -172,23 +193,19 @@ class VerdictParser:
                 if isinstance(data, dict):
                     v = str(data.get("verdict", "")).strip().upper()
                     if v in LABELS:
-                        return v, data, "VALID_JSON"
+                        has_rules = any(
+                            k in data for k in ("rules_checked", "failed_rules", "violated_constraints")
+                        )
+                        has_explanation = any(
+                            k in data for k in ("explanation", "reason", "details")
+                        )
+                        if has_rules or has_explanation:
+                            return v, data, "VALID_JSON"
             except (json.JSONDecodeError, TypeError):
                 pass
 
-        # Regex fallback for verdict mention if JSON syntax had issues
-        m = re.search(r'"verdict"\s*:\s*"([A-Z]+)"', text, re.I)
-        if m:
-            cand = m.group(1).upper()
-            if cand in LABELS:
-                return cand, None, "JSON_SYNTAX_ERROR_VERDICT_EXTRACTED"
-
-        # Text level fallback search
-        for label in LABELS:
-            if re.search(rf"\b{label}\b", text):
-                return label, None, "UNSTRUCTURED_TEXT_VERDICT_INFERRED"
-
-        return None, None, "INVALID_RESPONSE"
+        # If it does not parse as valid schema-conforming JSON, do NOT regex-mine a verdict!
+        return None, None, "INVALID_JSON"
 
 
 # ==============================================================================
@@ -349,45 +366,12 @@ class ChromeSessionManager:
         return status
 
     def _detect_chatgpt_model(self, page) -> str:
-        """Detect visible ChatGPT model name."""
-        try:
-            for sel in [
-                'button[data-testid="model-switcher-dropdown-button"]',
-                'button[aria-haspopup="menu"]:has-text("ChatGPT")',
-                'button:has-text("GPT-4")',
-                'button:has-text("GPT-4o")',
-                'div:has-text("ChatGPT 4o")',
-                'button:has-text("ChatGPT")',
-            ]:
-                loc = page.locator(sel)
-                if loc.count() > 0:
-                    t = loc.first.inner_text().strip()
-                    if t and len(t) < 40:
-                        return t
-            if "ChatGPT" in page.title():
-                return "ChatGPT (Auto/Default Web Model)"
-        except Exception:
-            pass
-        return "ChatGPT"
+        """Detect visible ChatGPT model name or return unverified web model notice."""
+        return "ChatGPT (Web UI, exact version unverified)"
 
     def _detect_gemini_model(self, page) -> str:
-        """Detect visible Google Gemini model name."""
-        try:
-            for sel in [
-                'div[class*="model"]',
-                'button[aria-label*="Model selector"]',
-                'span:has-text("Pro")',
-                'span:has-text("Flash")',
-                'span:has-text("Advanced")',
-            ]:
-                loc = page.locator(sel)
-                for i in range(loc.count()):
-                    t = loc.nth(i).inner_text().strip()
-                    if any(k in t for k in ("Pro", "Flash", "Advanced")) and len(t) < 30:
-                        return f"Google Gemini ({t})"
-        except Exception:
-            pass
-        return "Google Gemini (Web Interface)"
+        """Detect visible Google Gemini model name or return unverified web model notice."""
+        return "Google Gemini (Web UI, exact snapshot unverified)"
 
     def execute_chatgpt_case(
         self,
@@ -466,15 +450,6 @@ class ChromeSessionManager:
                         raw_response = t
                         break
 
-            if not raw_response:
-                main_text = page.inner_text("main")
-                if prompt[:40] in main_text:
-                    parts = main_text.split(prompt[:40], 1)
-                    if len(parts) > 1:
-                        raw_response = parts[1].strip()
-                else:
-                    raw_response = main_text.strip()
-
             # Clean ChatGPT system banners and extract actual assistant turn
             if "ChatGPT said:" in raw_response:
                 raw_response = raw_response.split("ChatGPT said:")[-1].strip()
@@ -484,6 +459,16 @@ class ChromeSessionManager:
             raw_response = re.sub(r"ChatGPT can make mistakes.*$", "", raw_response, flags=re.I | re.DOTALL).strip()
             raw_response = re.sub(r"Latest response.*$", "", raw_response, flags=re.I | re.DOTALL).strip()
             raw_response = re.sub(r"Thinking effort.*$", "", raw_response, flags=re.I | re.DOTALL).strip()
+
+            # Anti-prompt-echo guard
+            if (
+                "CONTROLLED EXPERIMENTAL CASE FIXTURE" in raw_response
+                or '"verdict": "ELIGIBLE" | "INELIGIBLE"' in raw_response
+            ):
+                raw_response = ""
+                capture_error = "Captured element contained prompt echo instead of model response"
+            else:
+                capture_error = None if raw_response else "Empty response captured"
 
             if screenshot_path:
                 screenshot_path.parent.mkdir(parents=True, exist_ok=True)
@@ -497,7 +482,7 @@ class ChromeSessionManager:
                 "model_version": model_id,
                 "raw_response": raw_response,
                 "response_time_ms": round(elapsed_ms, 2),
-                "error": None if raw_response else "Empty response captured",
+                "error": capture_error,
             }
         except Exception as exc:
             return {
@@ -570,48 +555,78 @@ class ChromeSessionManager:
 
             submit_time = time.time()
 
-            # Wait for generation to complete
-            page.wait_for_timeout(4000)
-            stop_btn = page.locator('button[aria-label*="Stop response"], button:has-text("Stop")')
-            deadline = time.time() + timeout_seconds
-            while time.time() < deadline:
-                if stop_btn.count() == 0 or not stop_btn.first.is_visible():
+            # Wait for generation to start (up to 10 seconds)
+            start_wait = time.time()
+            while time.time() - start_wait < 10:
+                stop_btn = page.locator('button[aria-label*="Stop response"], button:has-text("Stop")')
+                if stop_btn.count() > 0 and stop_btn.first.is_visible():
                     break
-                page.wait_for_timeout(1500)
+                if page.locator('message-content, model-response, .model-response-text').count() > 0:
+                    break
+                page.wait_for_timeout(500)
 
-            page.wait_for_timeout(3000)
+            # Wait for generation to complete (stop button disappears and response text stabilizes)
+            deadline = time.time() + timeout_seconds
+            last_text = ""
+            stable_count = 0
+            while time.time() < deadline:
+                stop_btn = page.locator('button[aria-label*="Stop response"], button:has-text("Stop")')
+                stop_vis = stop_btn.first.is_visible() if stop_btn.count() > 0 else False
+
+                resp_loc = page.locator('message-content, .model-response-text, model-response')
+                cur_text = resp_loc.last.inner_text().strip() if resp_loc.count() > 0 else ""
+
+                if not stop_vis and len(cur_text) > 10:
+                    if cur_text == last_text:
+                        stable_count += 1
+                        if stable_count >= 2:
+                            break
+                    else:
+                        stable_count = 0
+                        last_text = cur_text
+                else:
+                    stable_count = 0
+                    last_text = cur_text
+
+                page.wait_for_timeout(1000)
+
+            page.wait_for_timeout(2000)
             elapsed_ms = (time.time() - submit_time) * 1000
 
-            # Extract response
+            # Extract assistant response strictly from genuine assistant elements
             raw_response = ""
             for sel in [
-                'model-response',
                 'message-content',
-                'div.model-response-text',
+                '.model-response-text',
+                'model-response',
                 'div.response-content',
-                'div[class*="markdown"]',
-                'div[data-test-id*="response"]',
+                'div.markdown',
             ]:
-                loc = page.locator(sel).all()
-                if loc:
-                    for turn in reversed(loc):
-                        t = turn.inner_text().strip()
-                        if t and not t.startswith(prompt[:30]):
-                            raw_response = t
-                            break
-                    if raw_response:
+                loc = page.locator(sel)
+                if loc.count() > 0:
+                    t = loc.last.inner_text().strip()
+                    if t and not t.startswith(prompt[:30]):
+                        raw_response = t
                         break
 
-            if not raw_response:
-                main_text = page.inner_text("main")
-                if prompt[:40] in main_text:
-                    parts = main_text.split(prompt[:40], 1)
-                    if len(parts) > 1:
-                        raw_response = parts[1].strip()
-                else:
-                    raw_response = main_text.strip()
+            # STRICT SAFEGUARD: Never fall back to page.inner_text("main") or body!
+            # Strip preamble banners if present
+            if raw_response.startswith("Gemini said\n"):
+                raw_response = raw_response[len("Gemini said\n"):].strip()
+            if raw_response.startswith("JSON\n"):
+                raw_response = raw_response[len("JSON\n"):].strip()
 
             raw_response = re.sub(r"Gemini is AI and can make mistakes.*$", "", raw_response, flags=re.I).strip()
+
+            # Anti-prompt-echo guard
+            if (
+                "CONTROLLED EXPERIMENTAL CASE FIXTURE" in raw_response
+                or '"verdict": "ELIGIBLE" | "INELIGIBLE"' in raw_response
+            ):
+                raw_response = ""
+                capture_error = "Captured element contained prompt echo instead of model response"
+            else:
+                capture_error = None if raw_response else "Empty response captured (timeout or element not found)"
 
             if screenshot_path:
                 screenshot_path.parent.mkdir(parents=True, exist_ok=True)
@@ -625,7 +640,7 @@ class ChromeSessionManager:
                 "model_version": model_id,
                 "raw_response": raw_response,
                 "response_time_ms": round(elapsed_ms, 2),
-                "error": None if raw_response else "Empty response captured",
+                "error": capture_error,
             }
         except Exception as exc:
             return {
@@ -903,6 +918,191 @@ class ExperimentCoordinator:
                     pass
         return records
 
+    def run_targeted_gemini_primary(self, case_ids: List[str] = ["CASE_027", "CASE_041"]) -> None:
+        """Rerun specific Gemini primary cases to capture genuine assistant responses."""
+        print("\n" + "=" * 70)
+        print("STARTING TARGETED GEMINI PRIMARY RERUNS")
+        print(f"Target cases: {case_ids}")
+        print("=" * 70)
+
+        pw = self.session_manager._get_playwright()
+        with pw as p:
+            context, browser = self.session_manager.get_context(p)
+            try:
+                log_file = self.output_dir / "gemini_raw_responses.jsonl"
+                existing = self._load_existing_records(log_file)
+                records_by_cid = {r["case_id"]: r for r in existing}
+
+                for cid in case_ids:
+                    case = next((c for c in self.cases if c["case_id"] == cid), None)
+                    if not case:
+                        print(f"Case {cid} not found in benchmark!")
+                        continue
+
+                    prompt = PromptBuilder.build_case_prompt(case)
+                    shot_path = self.screenshots_dir / f"gemini_{cid}_v2.png"
+
+                    print(f"\n>>> Executing Gemini for {cid} ({case['programme_name']})...")
+                    attempts = 0
+                    max_attempts = 2
+                    res = None
+                    verdict, parsed_json, status = None, None, "NOT_RUN"
+
+                    while attempts < max_attempts:
+                        attempts += 1
+                        res = self.session_manager.execute_gemini_case(
+                            context=context,
+                            prompt=prompt,
+                            screenshot_path=shot_path,
+                            timeout_seconds=120,
+                        )
+                        verdict, parsed_json, status = VerdictParser.parse(res["raw_response"])
+                        if status == "VALID_JSON":
+                            break
+                        print(f"  Attempt {attempts} produced {status}. Retrying in 4s...")
+                        time.sleep(4)
+
+                    record = {
+                        "experiment_id": "EXP05_LLM_COMPARISON",
+                        "case_id": cid,
+                        "trial": 1,
+                        "institution": case["institution_name"],
+                        "programme": case["programme_name"],
+                        "expected_verdict": case["expected_verdict"],
+                        "model_name": "Gemini",
+                        "model_version": res["model_version"] if res else "Google Gemini (Web UI)",
+                        "prompt_sha256": compute_sha256(prompt),
+                        "parsed_verdict": verdict,
+                        "validity_status": status,
+                        "is_correct": verdict == case["expected_verdict"],
+                        "response_time_ms": res["response_time_ms"] if res else 0.0,
+                        "success": res["success"] if res else False,
+                        "error": res["error"] if res else "Unknown execution failure",
+                        "screenshot": shot_path.name if shot_path.exists() else None,
+                        "recorded_at_utc": utcnow_str(),
+                        "parsed_json": parsed_json,
+                        "raw_response": res["raw_response"] if res else "",
+                    }
+
+                    records_by_cid[cid] = record
+                    print(
+                        f"  [RESULT] {cid}: verdict={verdict} (Expected: {case['expected_verdict']}) "
+                        f"| status={status} | time={record['response_time_ms']}ms"
+                    )
+                    time.sleep(3)
+
+                # Re-write gemini_raw_responses.jsonl preserving order of benchmark
+                ordered_records = []
+                for c in self.cases:
+                    c_id = c["case_id"]
+                    if c_id in records_by_cid:
+                        ordered_records.append(records_by_cid[c_id])
+
+                with log_file.open("w", encoding="utf-8") as f:
+                    for rec in ordered_records:
+                        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+                print(f"\nUpdated {log_file} with {len(ordered_records)} total records.")
+            finally:
+                context.close()
+
+    def run_targeted_gemini_consistency(
+        self,
+        target_trials: Optional[List[Tuple[str, int]]] = None,
+    ) -> None:
+        """Rerun incomplete Gemini consistency trials to ensure 3 valid trials per case."""
+        if target_trials is None:
+            target_trials = [
+                ("CASE_005", 3),
+                ("CASE_010", 3),
+                ("CASE_015", 3),
+                ("CASE_022", 3),
+                ("CASE_030", 2),
+                ("CASE_030", 3),
+                ("CASE_035", 2),
+            ]
+
+        print("\n" + "=" * 70)
+        print("STARTING TARGETED GEMINI CONSISTENCY RERUNS")
+        print(f"Target trials to collect: {target_trials}")
+        print("=" * 70)
+
+        pw = self.session_manager._get_playwright()
+        with pw as p:
+            context, browser = self.session_manager.get_context(p)
+            try:
+                consistency_file = self.output_dir / "consistency_records.jsonl"
+                existing = self._load_existing_records(consistency_file)
+
+                # Map existing by (model, case_id, trial)
+                by_key = {
+                    (r.get("model_name") or r.get("model"), r["case_id"], r["trial"]): r
+                    for r in existing
+                }
+
+                for cid, trial in target_trials:
+                    case = next((c for c in self.cases if c["case_id"] == cid), None)
+                    if not case:
+                        print(f"Case {cid} not found in benchmark!")
+                        continue
+
+                    prompt = PromptBuilder.build_case_prompt(case)
+                    shot_path = self.screenshots_dir / f"gemini_consist_{cid}_t{trial}_v2.png"
+
+                    print(f"\n>>> Executing Gemini consistency trial: {cid} Trial {trial}...")
+                    attempts = 0
+                    max_attempts = 2
+                    res = None
+                    verdict, parsed_json, status = None, None, "NOT_RUN"
+
+                    while attempts < max_attempts:
+                        attempts += 1
+                        res = self.session_manager.execute_gemini_case(
+                            context=context,
+                            prompt=prompt,
+                            screenshot_path=shot_path,
+                            timeout_seconds=120,
+                        )
+                        verdict, parsed_json, status = VerdictParser.parse(res["raw_response"])
+                        if status == "VALID_JSON":
+                            break
+                        print(f"  Attempt {attempts} produced {status}. Retrying in 4s...")
+                        time.sleep(4)
+
+                    record = {
+                        "model_name": "Gemini",
+                        "model_version": res["model_version"] if res else "Google Gemini (Web UI)",
+                        "case_id": cid,
+                        "trial": trial,
+                        "expected_verdict": case["expected_verdict"],
+                        "parsed_verdict": verdict,
+                        "validity_status": status,
+                        "is_correct": verdict == case["expected_verdict"],
+                        "response_time_ms": res["response_time_ms"] if res else 0.0,
+                        "success": res["success"] if res else False,
+                        "error": res["error"] if res else "Unknown execution failure",
+                        "recorded_at_utc": utcnow_str(),
+                        "raw_response": res["raw_response"] if res else "",
+                        "parsed_json": parsed_json,
+                    }
+
+                    by_key[("Gemini", cid, trial)] = record
+                    print(
+                        f"  [RESULT] {cid} T{trial}: verdict={verdict} (Expected: {case['expected_verdict']}) "
+                        f"| status={status} | time={record['response_time_ms']}ms"
+                    )
+                    time.sleep(3)
+
+                # Re-write consistency_records.jsonl sorted
+                all_records = list(by_key.values())
+                with consistency_file.open("w", encoding="utf-8") as f:
+                    for rec in all_records:
+                        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+                print(f"\nUpdated {consistency_file} with {len(all_records)} total records.")
+            finally:
+                context.close()
+
 
 # ==============================================================================
 # Metrics & Artifact Generation (Task 9, 10, 11)
@@ -1055,7 +1255,27 @@ class MetricsCalculator:
     ) -> Dict[str, Any]:
         total = len(case_map)
         attempted = len(records_by_case)
-        valid = [r for r in records_by_case.values() if r.get("parsed_verdict") in LABELS]
+        valid = []
+        for r in records_by_case.values():
+            v = r.get("parsed_verdict")
+            st = r.get("validity_status")
+            pj = r.get("parsed_json")
+            if not pj and r.get("raw_response"):
+                parsed_v, parsed_pj, parsed_st = VerdictParser.parse(r.get("raw_response", ""))
+                if parsed_st == "VALID_JSON":
+                    v = parsed_v
+                    st = parsed_st
+                    pj = parsed_pj
+                    r["parsed_verdict"] = v
+                    r["validity_status"] = st
+                    r["parsed_json"] = pj
+            if st == "VALID_JSON" and v in LABELS and pj:
+                valid.append(r)
+
+        invalid_attempts = [
+            r for r in records_by_case.values()
+            if r not in valid
+        ]
         valid_count = len(valid)
 
         correct = sum(
@@ -1065,7 +1285,7 @@ class MetricsCalculator:
         accuracy_over_valid = (correct / valid_count) * 100.0 if valid_count > 0 else 0.0
         accuracy_over_total = (correct / total) * 100.0 if total > 0 else 0.0
 
-        # Confusion Matrix
+        # Confusion Matrix (over strict-valid responses)
         cm = {act: {pred: 0 for pred in LABELS} for act in LABELS}
         for r in valid:
             act = case_map[r["case_id"]]["expected_verdict"]
@@ -1107,11 +1327,14 @@ class MetricsCalculator:
             "total_cases": total,
             "attempted_cases": attempted,
             "valid_structured_count": valid_count,
+            "invalid_attempt_count": len(invalid_attempts),
+            "invalid_cases": [r.get("case_id") for r in invalid_attempts],
             "correct_count": correct,
             "accuracy_over_valid_pct": round(accuracy_over_valid, 2),
             "accuracy_over_total_pct": round(accuracy_over_total, 2),
             "macro_f1": round(macro_f1, 4),
             "weighted_f1": round(weighted_f1, 4),
+            "ineligible_valid_count": len(ineligible_valid),
             "false_eligible_count": false_eligible,
             "false_acceptance_rate_pct": round(far, 2),
             "confusion_matrix": cm,
@@ -1133,28 +1356,69 @@ class MetricsCalculator:
 
         out = {}
         for model, cases in by_model.items():
-            perfect_agreement_count = 0
-            distinct_verdicts_total = 0
             case_details = {}
+            complete_cases = 0
+            stable_cases = 0
+            consistently_correct = 0
+            consistently_wrong = []
 
             for cid, trials in cases.items():
-                verdicts = [t["parsed_verdict"] for t in trials if t.get("parsed_verdict") in LABELS]
+                # Filter to strict valid JSON trials
+                valid_trials = []
+                for t in trials:
+                    v = t.get("parsed_verdict")
+                    st = t.get("validity_status")
+                    pj = t.get("parsed_json")
+                    if not pj and t.get("raw_response"):
+                        parsed_v, parsed_pj, parsed_st = VerdictParser.parse(t.get("raw_response", ""))
+                        if parsed_st == "VALID_JSON":
+                            v = parsed_v
+                            st = parsed_st
+                            pj = parsed_pj
+                            t["parsed_verdict"] = v
+                            t["validity_status"] = st
+                            t["parsed_json"] = pj
+                    if st == "VALID_JSON" and v in LABELS and pj:
+                        valid_trials.append(t)
+                verdicts = [t["parsed_verdict"] for t in valid_trials]
                 unique_v = set(verdicts)
-                distinct_verdicts_total += len(unique_v)
-                is_consistent = len(unique_v) == 1
-                if is_consistent:
-                    perfect_agreement_count += 1
+                exp = case_map[cid]["expected_verdict"]
+
+                is_complete = len(valid_trials) == 3
+                is_stable = is_complete and len(unique_v) == 1
+                is_correct = is_stable and verdicts[0] == exp
+
+                if is_complete:
+                    complete_cases += 1
+                if is_stable:
+                    stable_cases += 1
+                    if is_correct:
+                        consistently_correct += 1
+                    else:
+                        consistently_wrong.append(cid)
+
                 case_details[cid] = {
-                    "expected": case_map[cid]["expected_verdict"],
+                    "expected": exp,
+                    "valid_trials_count": len(valid_trials),
                     "verdicts_observed": verdicts,
-                    "is_consistent": is_consistent,
-                    "unique_verdicts_count": len(unique_v),
+                    "is_complete_triplicate": is_complete,
+                    "is_stable": is_stable,
+                    "is_correct": is_correct,
+                    "notes": "Trial 1 sourced from primary evaluation; Trials 2-3 executed as independent sessions.",
                 }
+
+            consistency_rate = (
+                round((stable_cases / complete_cases) * 100.0, 2)
+                if complete_cases > 0 else 0.0
+            )
 
             out[model] = {
                 "total_cases_evaluated": len(cases),
-                "perfect_agreement_cases": perfect_agreement_count,
-                "consistency_rate_pct": round((perfect_agreement_count / len(cases)) * 100.0, 2) if cases else 0.0,
+                "complete_triplicate_cases": complete_cases,
+                "stable_cases_count": stable_cases,
+                "consistency_rate_over_complete_pct": consistency_rate,
+                "consistently_correct_count": consistently_correct,
+                "consistently_wrong_cases": consistently_wrong,
                 "case_details": case_details,
             }
         return out
@@ -1222,6 +1486,14 @@ class MetricsCalculator:
         # 3. classification_metrics.json
         (output_dir / "classification_metrics.json").write_text(json.dumps(metrics_out, indent=2), encoding="utf-8")
 
+        # 3b. Formatted JSON dumps of raw responses for reviewer access
+        (output_dir / "chatgpt_raw_responses.json").write_text(
+            json.dumps(list(cg_records.values()), indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        (output_dir / "gemini_raw_responses.json").write_text(
+            json.dumps(list(gm_records.values()), indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+
         # 4. confusion_matrices.json
         cms = {m: metrics_out[m]["confusion_matrix"] for m in metrics_out}
         (output_dir / "confusion_matrices.json").write_text(json.dumps(cms, indent=2), encoding="utf-8")
@@ -1247,6 +1519,20 @@ class MetricsCalculator:
             },
         }
         (output_dir / "timing_results.json").write_text(json.dumps(timings, indent=2), encoding="utf-8")
+
+        # 6b. execution_errors.json
+        errors = {
+            "DSS": [],
+            "ChatGPT": [
+                {"case_id": cid, "error": r.get("error")}
+                for cid, r in cg_records.items() if not r.get("success") or r.get("error")
+            ],
+            "Gemini": [
+                {"case_id": cid, "error": r.get("error")}
+                for cid, r in gm_records.items() if not r.get("success") or r.get("error")
+            ],
+        }
+        (output_dir / "execution_errors.json").write_text(json.dumps(errors, indent=2), encoding="utf-8")
 
         # 7. case_level_comparison.csv
         csv_path = output_dir / "case_level_comparison.csv"
@@ -1283,6 +1569,147 @@ class MetricsCalculator:
 
 
 # ==============================================================================
+# Seed V2 Directory & Reconciliation
+# ==============================================================================
+
+def seed_v2_directory(v1_dir: Path, v2_dir: Path, benchmark_cases: List[Dict[str, Any]]) -> None:
+    """Seed exp05_verified_v2 directory with audited records and preservation changelog."""
+    v2_dir.mkdir(parents=True, exist_ok=True)
+    screenshots_dir = v2_dir / "screenshots"
+    screenshots_dir.mkdir(parents=True, exist_ok=True)
+
+    # Copy screenshots from v1
+    v1_shots = v1_dir / "screenshots"
+    if v1_shots.exists():
+        for s in v1_shots.glob("*.png"):
+            dest = screenshots_dir / s.name
+            if not dest.exists():
+                shutil.copy2(s, dest)
+
+    # 1. ChatGPT primary: All 50 cases are verified strict valid
+    v1_cg_file = v1_dir / "chatgpt_raw_responses.jsonl"
+    v2_cg_file = v2_dir / "chatgpt_raw_responses.jsonl"
+    cg_records = []
+    if v1_cg_file.exists():
+        for line in v1_cg_file.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                rec["model_version"] = "ChatGPT (Web UI, exact version unverified)"
+                v, p_json, st = VerdictParser.parse(rec.get("raw_response", ""))
+                rec["parsed_verdict"] = v
+                rec["validity_status"] = st
+                rec["parsed_json"] = p_json
+                cg_records.append(rec)
+        with v2_cg_file.open("w", encoding="utf-8") as f:
+            for rec in cg_records:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        print(f"[SEED V2] Copied {len(cg_records)} validated ChatGPT primary records.")
+
+    # 2. Gemini primary: Copy the 48 strict-valid cases; omit CASE_027 (refusal) and CASE_041 (prompt echo)
+    v1_gm_file = v1_dir / "gemini_raw_responses.jsonl"
+    v2_gm_file = v2_dir / "gemini_raw_responses.jsonl"
+    gm_records = []
+    excluded_primary = []
+    if v1_gm_file.exists():
+        for line in v1_gm_file.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                cid = rec["case_id"]
+                if cid in ("CASE_027", "CASE_041"):
+                    excluded_primary.append(cid)
+                    continue
+                rec["model_version"] = "Google Gemini (Web UI, exact snapshot unverified)"
+                v, p_json, st = VerdictParser.parse(rec.get("raw_response", ""))
+                rec["parsed_verdict"] = v
+                rec["validity_status"] = st
+                rec["parsed_json"] = p_json
+                gm_records.append(rec)
+        with v2_gm_file.open("w", encoding="utf-8") as f:
+            for rec in gm_records:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        print(
+            f"[SEED V2] Copied {len(gm_records)} validated Gemini primary records. "
+            f"Excluded for live rerun: {excluded_primary}"
+        )
+
+    # 3. Consistency records: Copy all 30 ChatGPT trials; copy 23 valid Gemini trials, omit 7 invalid/echo trials
+    v1_consist_file = v1_dir / "consistency_records.jsonl"
+    v2_consist_file = v2_dir / "consistency_records.jsonl"
+    excluded_trials = [
+        ("CASE_005", 3),
+        ("CASE_010", 3),
+        ("CASE_015", 3),
+        ("CASE_022", 3),
+        ("CASE_030", 2),
+        ("CASE_030", 3),
+        ("CASE_035", 2),
+    ]
+    consist_records = []
+    if v1_consist_file.exists():
+        for line in v1_consist_file.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                m = rec.get("model_name") or rec.get("model")
+                cid = rec["case_id"]
+                t = rec["trial"]
+                if m == "ChatGPT":
+                    rec["model_version"] = "ChatGPT (Web UI, exact version unverified)"
+                    consist_records.append(rec)
+                else:  # Gemini
+                    if (cid, t) in excluded_trials:
+                        continue
+                    rec["model_version"] = "Google Gemini (Web UI, exact snapshot unverified)"
+                    v, p_json, st = VerdictParser.parse(rec.get("raw_response", ""))
+                    rec["parsed_verdict"] = v
+                    rec["validity_status"] = st
+                    rec["parsed_json"] = p_json
+                    consist_records.append(rec)
+        with v2_consist_file.open("w", encoding="utf-8") as f:
+            for rec in consist_records:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        print(
+            f"[SEED V2] Copied {len(consist_records)} consistency trials (30 ChatGPT, 23 Gemini). "
+            f"Excluded 7 Gemini trials for live rerun: {excluded_trials}"
+        )
+
+    # 4. Write RECONCILIATION_CHANGELOG.md
+    changelog = [
+        "# EXP-05 V2 Reconciliation Changelog & Audit Manifest",
+        "",
+        f"**Generated Date:** {utcnow_str()}",
+        "**Reference Audit Document:** `docs/chapter4/EXP05_EVIDENCE_INTEGRITY_AUDIT_2026_11_07.md`",
+        "",
+        "## Summary of Evidence Integrity Actions",
+        "",
+        "1. **Historical Evidence Preserved:** The original EXP-05 dataset remains frozen under "
+        "`data/experiments/exp05_llm_comparison/` as primary historical audit evidence.",
+        "2. **Strict Verdict Parser Enforced:** `VerdictParser` was updated to require schema-conforming JSON "
+        "(`validity_status == 'VALID_JSON'`). Any regex mining from prompt schema examples or unstructured text "
+        "was strictly eliminated.",
+        "3. **DOM Selector Guard:** Fallback to `page.inner_text('main')` was eliminated to prevent accidental capture "
+        "of submitted prompts when assistant streaming takes longer than expected.",
+        "4. **Model Identifiers Corrected:** Model labels were conservatively updated to "
+        "`ChatGPT (Web UI, exact version unverified)` and `Google Gemini (Web UI, exact snapshot unverified)` "
+        "in accordance with academic reporting standards.",
+        "5. **Excluded Defective Primary Records:**",
+        "   - `CASE_027` (Gemini): Transient refusal ('I encountered an error...') marked `INVALID_RESPONSE` in v1.",
+        "   - `CASE_041` (Gemini): Prompt echo captured during timeout; falsely parsed as ELIGIBLE in v1.",
+        "6. **Excluded Incomplete Consistency Trials (7 trials):**",
+        "   - `CASE_005` Trial 3: Transient error response in v1.",
+        "   - `CASE_010` Trial 3: Prompt echo in v1.",
+        "   - `CASE_015` Trial 3: Transient error response in v1.",
+        "   - `CASE_022` Trial 3: Prompt echo in v1.",
+        "   - `CASE_030` Trials 2 & 3: Prompt echoes in v1.",
+        "   - `CASE_035` Trial 2: Transient refusal in v1.",
+        "7. **Live Targeted Reruns:** All 2 primary cases and 7 consistency trials are executed via authenticated "
+        "Chrome sessions to establish genuine model decisions and complete 3-trial triplicates.",
+        "",
+    ]
+    (v2_dir / "RECONCILIATION_CHANGELOG.md").write_text("\n".join(changelog), encoding="utf-8")
+    print(f"[SEED V2] Wrote {v2_dir / 'RECONCILIATION_CHANGELOG.md'}")
+
+
+# ==============================================================================
 # CLI Entrypoint
 # ==============================================================================
 
@@ -1300,8 +1727,8 @@ def main():
     )
     parser.add_argument(
         "--output-dir",
-        default="data/experiments/exp05_llm_comparison",
-        help="Directory to save experimental artifacts",
+        default="data/experiments/exp05_verified_v2",
+        help="Directory to save experimental artifacts (defaults to data/experiments/exp05_verified_v2)",
     )
     parser.add_argument(
         "--profile-dir",
@@ -1318,18 +1745,35 @@ def main():
     parser.add_argument("--pilot", action="store_true", help="Execute 3-case pilot on ChatGPT and Gemini")
     parser.add_argument("--full", action="store_true", help="Execute full 50-case benchmark")
     parser.add_argument("--consistency", action="store_true", help="Execute 10-case 3x consistency evaluation")
+    parser.add_argument("--seed-v2", action="store_true", help="Seed exp05_verified_v2 folder from audited v1 dataset")
+    parser.add_argument(
+        "--rerun-gemini-primary",
+        action="store_true",
+        help="Rerun Gemini primary cases CASE_027 and CASE_041",
+    )
+    parser.add_argument(
+        "--rerun-gemini-consistency",
+        action="store_true",
+        help="Rerun incomplete Gemini consistency trials (CASE_005, 010, 015, 022, 030, 035)",
+    )
     parser.add_argument("--evaluate", action="store_true", help="Compute metrics and write all summary reports")
     parser.add_argument("--headless", action="store_true", help="Run in headless browser mode")
 
     args = parser.parse_args()
 
+    output_dir = Path(args.output_dir)
     coordinator = ExperimentCoordinator(
         benchmark_path=Path(args.benchmark),
-        output_dir=Path(args.output_dir),
+        output_dir=output_dir,
         profile_dir=Path(args.profile_dir) if args.profile_dir else None,
         headed=not args.headless,
         cdp_url=args.cdp,
     )
+
+    if args.seed_v2:
+        v1_dir = Path("data/experiments/exp05_llm_comparison")
+        seed_v2_directory(v1_dir=v1_dir, v2_dir=output_dir, benchmark_cases=coordinator.cases)
+        return
 
     if args.login:
         coordinator.session_manager.interactive_login(args.login)
@@ -1357,12 +1801,18 @@ def main():
     if args.consistency:
         coordinator.run_consistency()
 
+    if args.rerun_gemini_primary:
+        coordinator.run_targeted_gemini_primary(case_ids=["CASE_027", "CASE_041"])
+
+    if args.rerun_gemini_consistency:
+        coordinator.run_targeted_gemini_consistency()
+
     if args.evaluate:
         print("\nComputing comparative metrics and compiling Chapter 4 artifacts...")
         metrics = MetricsCalculator.compute_all(
             benchmark_cases=coordinator.cases,
             dss_results_path=Path(args.dss_results),
-            output_dir=Path(args.output_dir),
+            output_dir=output_dir,
         )
         print("\n" + "=" * 65)
         print("COMPARATIVE EVALUATION SUMMARY (EXP-05)")
@@ -1370,15 +1820,17 @@ def main():
         print(f"{'Metric':<30} | {'DSS':<10} | {'ChatGPT':<10} | {'Gemini':<10}")
         print("-" * 65)
         for metric, key in [
-            ("Accuracy (%)", "accuracy_pct"),
+            ("Accuracy Over Valid (%)", "accuracy_over_valid_pct"),
+            ("Accuracy Over Total (%)", "accuracy_over_total_pct"),
+            ("Valid Structured Count", "valid_structured_count"),
             ("Macro F1-Score", "macro_f1"),
             ("Weighted F1-Score", "weighted_f1"),
             ("False Acceptance Rate (%)", "false_acceptance_rate_pct"),
             ("Mean Response Time (ms)", "mean_response_time_ms"),
         ]:
-            dss_val = metrics["DSS"].get(key, metrics["DSS"].get("accuracy_over_valid_pct", "-"))
-            cg_val = metrics["ChatGPT"].get(key, metrics["ChatGPT"].get("accuracy_over_valid_pct", "-"))
-            gm_val = metrics["Gemini"].get(key, metrics["Gemini"].get("accuracy_over_valid_pct", "-"))
+            dss_val = metrics["DSS"].get(key, metrics["DSS"].get("accuracy_pct", "-"))
+            cg_val = metrics["ChatGPT"].get(key, "-")
+            gm_val = metrics["Gemini"].get(key, "-")
             print(f"{metric:<30} | {str(dss_val):<10} | {str(cg_val):<10} | {str(gm_val):<10}")
         print("=" * 65)
 
