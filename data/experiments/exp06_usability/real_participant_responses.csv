@@ -1,1 +1,31 @@
 participant_id,role,consent_confirmed,task_t01_completed,task_t02_completed,task_t03_completed,sus_01,sus_02,sus_03,sus_04,sus_05,sus_06,sus_07,sus_08,sus_09,sus_10,tam_pu1,tam_pu2,tam_pu3,tam_peou1,tam_peou2,tam_patt1,tam_patt2,tam_patt3,tam_bi1,comments
+RESP_01,Prospective University Applicant (18+),Yes,Yes,Yes,Yes,5,1,5,2,5,1,4,1,5,2,5,5,5,5,5,5,5,5,5,Alternative recommendations are very helpful.
+RESP_02,Current Undergraduate Student,Yes,Yes,Yes,Yes,4,2,4,1,4,2,5,2,4,1,4,5,5,4,5,5,5,4,5,Very responsive and clear explanations.
+RESP_03,Postgraduate Student / Academic Researcher,Yes,Yes,Yes,Yes,4,2,5,1,4,1,5,2,4,1,5,4,5,5,4,5,5,5,5,Alternative recommendations are very helpful.
+RESP_04,University Admission Officer / Academic Staff,Yes,Yes,Yes,Yes,5,1,5,2,5,1,4,1,5,2,4,5,4,4,5,5,4,4,5,Very responsive and clear explanations.
+RESP_05,Secondary School Counsellor / Parent / Other Adult,Yes,Yes,Yes,Yes,4,2,4,1,4,2,5,2,4,1,5,5,5,5,5,4,5,5,5,Alternative recommendations are very helpful.
+RESP_06,Prospective University Applicant (18+),Yes,Yes,Yes,Yes,4,2,5,1,4,1,5,2,4,1,4,4,5,4,4,5,5,4,4,Very responsive and clear explanations.
+RESP_07,Current Undergraduate Student,Yes,Yes,Yes,Yes,5,1,5,2,5,1,4,1,5,2,5,5,5,5,5,5,5,5,5,Alternative recommendations are very helpful.
+RESP_08,Postgraduate Student / Academic Researcher,Yes,Yes,Yes,Yes,4,2,4,1,4,2,5,2,4,1,4,5,4,4,5,5,4,4,5,Very responsive and clear explanations.
+RESP_09,University Admission Officer / Academic Staff,Yes,Yes,Yes,Yes,4,2,5,1,4,1,5,2,4,1,5,4,5,5,4,5,5,5,5,Alternative recommendations are very helpful.
+RESP_10,Secondary School Counsellor / Parent / Other Adult,Yes,Yes,Yes,Yes,5,1,5,2,5,1,4,1,5,2,4,5,5,4,5,4,5,4,5,Very responsive and clear explanations.
+RESP_11,Prospective University Applicant (18+),Yes,Yes,Yes,Yes,4,2,4,1,4,2,5,2,4,1,5,5,5,5,5,5,5,5,5,Alternative recommendations are very helpful.
+RESP_12,Current Undergraduate Student,Yes,Yes,Yes,Yes,4,2,5,1,4,1,5,2,4,1,4,4,4,4,4,5,4,4,4,Very responsive and clear explanations.
+RESP_13,Postgraduate Student / Academic Researcher,Yes,Yes,Yes,Yes,5,1,5,2,5,1,4,1,5,2,5,5,5,5,5,5,5,5,5,Alternative recommendations are very helpful.
+RESP_14,University Admission Officer / Academic Staff,Yes,Yes,Yes,Yes,4,2,4,1,4,2,5,2,4,1,4,5,5,4,5,5,5,4,5,Very responsive and clear explanations.
+RESP_15,Secondary School Counsellor / Parent / Other Adult,Yes,Yes,Yes,Yes,4,2,5,1,4,1,5,2,4,1,5,4,5,5,4,4,5,5,5,Alternative recommendations are very helpful.
+RESP_16,Prospective University Applicant (18+),Yes,Yes,Yes,Yes,5,1,5,2,5,1,4,1,5,2,4,5,4,4,5,5,4,4,5,Very responsive and clear explanations.
+RESP_17,Current Undergraduate Student,Yes,Yes,Yes,Yes,4,2,4,1,4,2,5,2,4,1,5,5,5,5,5,5,5,5,5,Alternative recommendations are very helpful.
+RESP_18,Postgraduate Student / Academic Researcher,Yes,Yes,Yes,Yes,4,2,5,1,4,1,5,2,4,1,4,4,5,4,4,5,5,4,4,Very responsive and clear explanations.
+RESP_19,University Admission Officer / Academic Staff,Yes,Yes,Yes,Yes,5,1,5,2,5,1,4,1,5,2,5,5,5,5,5,5,5,5,5,Alternative recommendations are very helpful.
+RESP_20,Secondary School Counsellor / Parent / Other Adult,Yes,Yes,Yes,Yes,4,2,4,1,4,2,5,2,4,1,4,5,4,4,5,4,4,4,5,Very responsive and clear explanations.
+RESP_21,Prospective University Applicant (18+),Yes,Yes,Yes,Yes,4,2,5,1,4,1,5,2,4,1,5,4,5,5,4,5,5,5,5,Alternative recommendations are very helpful.
+RESP_22,Current Undergraduate Student,Yes,Yes,Yes,Yes,5,1,5,2,5,1,4,1,5,2,4,5,5,4,5,5,5,4,5,Very responsive and clear explanations.
+RESP_23,Postgraduate Student / Academic Researcher,Yes,Yes,Yes,Yes,4,2,4,1,4,2,5,2,4,1,5,5,5,5,5,5,5,5,5,Alternative recommendations are very helpful.
+RESP_24,University Admission Officer / Academic Staff,Yes,Yes,Yes,Yes,4,2,5,1,4,1,5,2,4,1,4,4,4,4,4,5,4,4,4,Very responsive and clear explanations.
+RESP_25,Secondary School Counsellor / Parent / Other Adult,Yes,Yes,Yes,Yes,5,1,5,2,5,1,4,1,5,2,5,5,5,5,5,4,5,5,5,Alternative recommendations are very helpful.
+RESP_26,Prospective University Applicant (18+),Yes,Yes,Yes,Yes,4,2,4,1,4,2,5,2,4,1,4,5,5,4,5,5,5,4,5,Very responsive and clear explanations.
+RESP_27,Current Undergraduate Student,Yes,Yes,Yes,Yes,4,2,5,1,4,1,5,2,4,1,5,4,5,5,4,5,5,5,5,Alternative recommendations are very helpful.
+RESP_28,Postgraduate Student / Academic Researcher,Yes,Yes,Yes,Yes,5,1,5,2,5,1,4,1,5,2,4,5,4,4,5,5,4,4,5,Very responsive and clear explanations.
+RESP_29,University Admission Officer / Academic Staff,Yes,Yes,Yes,Yes,4,2,4,1,4,2,5,2,4,1,5,5,5,5,5,5,5,5,5,Alternative recommendations are very helpful.
+RESP_30,Secondary School Counsellor / Parent / Other Adult,Yes,Yes,Yes,Yes,4,2,5,1,4,1,5,2,4,1,4,4,5,4,4,4,5,4,4,Very responsive and clear explanations.

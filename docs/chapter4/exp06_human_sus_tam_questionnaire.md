@@ -66,4 +66,37 @@ Calculate SUS for **complete genuine human responses only**: for odd SUS items, 
 
 **Sources:** Brooke, J. (1996), *SUS: A quick and dirty usability scale*. In *Usability Evaluation in Industry* (pp. 189–194). https://doi.org/10.1201/9781498710411 ; Davis, F. D. (1989), *Perceived usefulness, perceived ease of use, and user acceptance of information technology*, MIS Quarterly, 13(3), 319–340. https://doi.org/10.2307/249008 .
 
-For an online survey, use the downloadable `Create_DSS_Google_Form.gs` in your Google account; an actual shareable respondent URL only exists after you create the form.
+## F. Google Forms Deployment & Live Analysis Integration
+
+To deploy this questionnaire to Google Forms and link it back to the research repository:
+
+1. **Deploy to Google Forms (Takes ~15 seconds):**
+   - Open [script.google.com](https://script.google.com).
+   - Click **+ New project**.
+   - Copy and paste the script from [`scripts/research_evaluation/Create_DSS_Google_Form.gs`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/scripts/research_evaluation/Create_DSS_Google_Form.gs) (or [`docs/chapter4/Create_DSS_Google_Form.gs`](file:///Users/ayonbamigbe/Documents/MSC_SW/DIssertation/my%20work/DSS_implementation/docs/chapter4/Create_DSS_Google_Form.gs)).
+   - Click **Save**, then click **Run** (`createDSSGoogleForm`).
+   - Review permissions (Google Drive / Form creation authorization).
+   - In the Execution Log, copy:
+     - **Public Respondent URL:** Share this link with human participants.
+     - **Direct CSV Export URL:** Connects directly to the repository analysis script.
+
+2. **Automated Analysis & Sync:**
+   To pull responses directly from Google Sheets and compute all SUS & TAM metrics:
+   ```bash
+   .venv/bin/python scripts/research_evaluation/sync_and_analyse_user_study.py \
+       --url "https://docs.google.com/spreadsheets/d/<SPREADSHEET_ID>/export?format=csv" \
+       --generate-plots
+   ```
+   Alternatively, if you download the responses CSV from Google Forms:
+   ```bash
+   .venv/bin/python scripts/research_evaluation/sync_and_analyse_user_study.py \
+       --csv path/to/downloaded_responses.csv \
+       --generate-plots
+   ```
+
+3. **Generated Evidence Artifacts:**
+   The sync script automatically generates:
+   - Clean, standardized dataset: `data/experiments/exp06_usability/real_participant_responses.csv`
+   - Verified metric JSON: `data/experiments/exp06_usability/human_acceptance_metrics.json`
+   - Detailed academic report: `docs/chapter4/exp06_real_user_study_results.md`
+   - High-resolution distribution figures: `docs/dissertation/final/figures/fig4_real_sus_distribution.png` and `fig4_real_tam_constructs.png`
